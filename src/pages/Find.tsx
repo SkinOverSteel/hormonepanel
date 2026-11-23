@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Page, PageHeader, Callout, Card } from '../components/ui'
 import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
+import { useSeo } from '../lib/seo'
 
 // Transparency score is derived from published, checkable criteria only —
 // never from affiliate payout. Each point is something a buyer can verify.
@@ -33,6 +34,12 @@ function transparencyScore(p: (typeof PANELS)[number]): { score: number; reasons
 }
 
 export function Find() {
+  useSeo({
+    title: 'Find a testing option',
+    description:
+      'A directory of hormone testing options ranked by a transparency score built from verifiable criteria — lab accreditation, upfront pricing, disclosed contents. Never ranked by affiliate payout.',
+    path: '/find',
+  })
   const ranked = useMemo(() => {
     return [...PANELS]
       .map((p) => ({ panel: p, ...transparencyScore(p) }))

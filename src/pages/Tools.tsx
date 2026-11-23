@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Page, PageHeader, Card } from '../components/ui'
 import { MedicalDisclaimer } from '../components/Disclosure'
+import { useSeo } from '../lib/seo'
 
 const TOOLS = [
   {
@@ -30,6 +31,12 @@ const TOOLS = [
 ]
 
 export function Tools() {
+  useSeo({
+    title: 'Hormone panel tools',
+    description:
+      'Browser-only tools that stay on your device: a bioavailable testosterone calculator, a panel completeness checker, a timing & prep checklist, and a results worksheet for your clinician.',
+    path: '/tools',
+  })
   return (
     <Page>
       <PageHeader

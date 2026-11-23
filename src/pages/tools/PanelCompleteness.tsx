@@ -5,10 +5,18 @@ import { MedicalDisclaimer } from '../../components/Disclosure'
 import { GradeBadge } from '../../components/GradeBadge'
 import { MARKERS, MARKERS_BY_ID } from '../../data/markers'
 import { CONCERNS, CONCERNS_BY_ID } from '../../data/concerns'
+import { useSeo } from '../../lib/seo'
 
 export function PanelCompleteness() {
   const [concernId, setConcernId] = useState(CONCERNS[0].id)
   const [selected, setSelected] = useState<Set<string>>(new Set())
+
+  useSeo({
+    title: 'Panel completeness checker',
+    description:
+      'Pick your concern and tick a panel’s markers to see what’s covered, what’s missing, and where a panel is padded with low-yield tests. Opinionated and documented, never a verdict on a product.',
+    path: '/tools/panel-completeness',
+  })
 
   const concern = CONCERNS_BY_ID[concernId]
 

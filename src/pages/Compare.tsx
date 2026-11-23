@@ -5,6 +5,7 @@ import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
 import { CONCERNS } from '../data/concerns'
 import { markerName } from '../data/markers'
+import { useSeo } from '../lib/seo'
 
 function priceLabel(p: (typeof PANELS)[number]): string {
   if (p.priceUsd == null) return '—'
@@ -14,6 +15,12 @@ function priceLabel(p: (typeof PANELS)[number]): string {
 export function Compare() {
   const [concern, setConcern] = useState<string>('all')
   const [collection, setCollection] = useState<string>('all')
+  useSeo({
+    title: 'Compare hormone panels & prices',
+    description:
+      'A filterable comparison of popular hormone panels — markers, collection method, price, turnaround, and trust signals — built from each seller’s own listing. Ranked by nothing you need to second-guess.',
+    path: '/compare',
+  })
 
   const rows = useMemo(() => {
     return PANELS.filter((p) => {

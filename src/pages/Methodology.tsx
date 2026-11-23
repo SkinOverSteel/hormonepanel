@@ -1,10 +1,17 @@
 import { Page, PageHeader } from '../components/ui'
 import { GradeBadge } from '../components/GradeBadge'
 import { GRADE_META, type EvidenceGrade } from '../data/types'
+import { useSeo } from '../lib/seo'
 
 const GRADES: EvidenceGrade[] = ['A', 'B', 'C', 'D']
 
 export function Methodology() {
+  useSeo({
+    title: 'Methodology & standards',
+    description:
+      'How hormonepanel decides what to tell you: the evidence grading rubric, comparison rules, transparency-based ranking criteria, update cadence, and the full affiliate policy.',
+    path: '/methodology',
+  })
   return (
     <Page className="max-w-none">
       <div className="mx-auto max-w-reading">
