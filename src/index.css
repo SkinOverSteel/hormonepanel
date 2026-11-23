@@ -22,7 +22,7 @@
 
 @layer components {
   .prose-reading {
-    @apply max-w-reading text-[1.0625rem] leading-[1.75] text-ink-soft;
+    @apply max-w-reading text-[1.125rem] leading-[1.78] text-ink-soft;
   }
   .prose-reading p {
     @apply mb-5;

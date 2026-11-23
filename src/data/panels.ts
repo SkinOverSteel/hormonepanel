@@ -71,6 +71,7 @@ export const PANELS: Panel[] = [
     affiliate: false,
     sourceUrl: 'https://www.ondemand.labcorp.com/lab-tests/comprehensive-testosterone-test',
     lastVerified: '2025-11-23',
+    assay: { freeT: 'calculated' },
     notes:
       'Measures total testosterone, albumin and SHBG, and calculates free testosterone — the right ingredients to read a borderline total. Free T is calculated, not directly measured. Pause high-dose biotin 72h before. Morning draw recommended. AMAB only.',
   },
@@ -144,6 +145,7 @@ export const PANELS: Panel[] = [
     affiliate: true,
     sourceUrl: 'https://marekdiagnostics.com/products/total-health-panel-comprehensive',
     lastVerified: '2025-11-23',
+    assay: { totalT: 'lc-ms', freeT: 'equilibrium-dialysis', estradiol: 'sensitive-lc-ms' },
     notes:
       '80+ biomarkers. Notably uses the better assays where it counts: total T by LC/MS, free T by equilibrium dialysis, and sensitive estradiol by LC-MS/MS — the methods we recommend. In-person blood draw at partnered labs (2,000+ US locations). Not available in NY, NJ, RI, HI. Optional paid coaching add-on.',
   },
@@ -163,6 +165,7 @@ export const PANELS: Panel[] = [
     affiliate: true,
     sourceUrl: 'https://marekdiagnostics.com/products/basic-male-panel-package',
     lastVerified: '2025-11-23',
+    assay: { totalT: 'immunoassay', freeT: 'calculated', estradiol: 'standard-immunoassay' },
     notes:
       'A foundational male panel. Uses the standard (ECLIA) estradiol assay and a calculated free T — the page itself flags that sensitive estradiol is preferable for males. Includes LH/FSH and SHBG. No prolactin or DHEA-S. In-person draw at partnered labs.',
   },
