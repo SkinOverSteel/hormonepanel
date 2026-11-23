@@ -50,3 +50,20 @@
     @apply font-semibold text-ink;
   }
 }
+
+.coverage-progress {
+  appearance: none;
+  background-color: theme('colors.line');
+}
+
+.coverage-progress::-webkit-progress-bar {
+  background-color: theme('colors.line');
+}
+
+.coverage-progress::-webkit-progress-value {
+  background-color: theme('colors.brand.DEFAULT');
+}
+
+.coverage-progress::-moz-progress-bar {
+  background-color: theme('colors.brand.DEFAULT');
+}

@@ -123,12 +123,12 @@ export function PanelCompleteness() {
                 {analysis.coverage}%
               </span>
             </div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-line">
-              <div
-                className="h-full rounded-full bg-brand transition-all"
-                style={{ width: `${analysis.coverage}%` }}
-              />
-            </div>
+            <progress
+              aria-label="Coverage for this concern"
+              className="coverage-progress mt-2 block h-2 w-full overflow-hidden rounded-full"
+              value={analysis.coverage}
+              max={100}
+            />
 
             <ResultList
               title="Core markers covered"
