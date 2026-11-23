@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import type { RouteObject } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { Home } from './pages/Home'
 import { Understand } from './pages/Understand'
@@ -15,7 +15,7 @@ import { Find } from './pages/Find'
 import { Methodology } from './pages/Methodology'
 import { NotFound } from './pages/NotFound'
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: '/',
     element: <Layout />,
@@ -36,4 +36,4 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-])
+]

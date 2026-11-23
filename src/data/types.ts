@@ -62,7 +62,12 @@ export interface Marker {
   units?: string
 }
 
-export type CollectionMethod = 'at-home finger-stick' | 'at-home saliva' | 'lab blood draw' | 'lab draw or at-home'
+export type CollectionMethod =
+  | 'at-home finger-stick'
+  | 'at-home finger-stick and saliva'
+  | 'at-home saliva'
+  | 'lab blood draw'
+  | 'lab draw or at-home'
 
 // Assay methods, from strongest (reference-grade) to weakest, where the seller
 // discloses them. Most consumer panels do NOT disclose method — that silence is
@@ -86,6 +91,7 @@ export interface Panel {
   collection: CollectionMethod
   // Price as listed by the seller, in USD. Null when it varies / unpublished.
   priceUsd: number | null
+  requiredFeeUsd?: number
   priceNote?: string
   turnaround: string
   physicianReview: boolean

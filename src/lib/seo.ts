@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 
 export const SITE = {
   name: 'hormonepanel',
@@ -17,6 +17,7 @@ interface SeoInput {
   description?: string
   /** Route path, e.g. "/compare" — used for canonical + og:url. */
   path: string
+  noindex?: boolean
   type?: 'website' | 'article'
   /** Optional JSON-LD structured data object. */
   jsonLd?: Record<string, unknown>
@@ -60,7 +61,12 @@ function setJsonLd(data?: Record<string, unknown>) {
   if (!existing) document.head.appendChild(el)
 }
 
-export function useSeo({ title, description, path, type = 'website', jsonLd }: SeoInput) {
+export const SeoContext = createContext<((input: SeoInput) => void) | null>(null)
+
+export function useSeo(input: SeoInput) {
+  const record = useContext(SeoContext)
+  record?.(input)
+  const { title, description, path, type = 'website', jsonLd, noindex } = input
   const fullTitle = title ? `${title} · ${SITE.name}` : SITE.defaultTitle
   const desc = description ?? SITE.defaultDescription
   const url = SITE.url + path
@@ -79,8 +85,14 @@ export function useSeo({ title, description, path, type = 'website', jsonLd }: S
     upsertMeta('name', 'twitter:title', title ?? SITE.defaultTitle)
     upsertMeta('name', 'twitter:description', desc)
     upsertMeta('name', 'twitter:image', SITE.ogImage)
-    upsertLink('canonical', url)
+    if (noindex) {
+      upsertMeta('name', 'robots', 'noindex')
+      document.head.querySelector('link[rel="canonical"]')?.remove()
+    } else {
+      document.head.querySelector('meta[name="robots"]')?.remove()
+      upsertLink('canonical', url)
+    }
     setJsonLd(jsonLd)
     // jsonLdStr is included so the effect re-runs when the structured data changes.
-  }, [fullTitle, desc, title, type, url, jsonLd, jsonLdStr])
+  }, [fullTitle, desc, title, type, url, jsonLd, jsonLdStr, noindex])
 }

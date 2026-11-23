@@ -1,15 +1,7 @@
-# Netlify deploy config for hormonepanel (static SPA).
+# Netlify deploy config for hormonepanel (pre-rendered static site).
 [build]
   command = "npm run build"
   publish = "dist"
-
-# SPA fallback: every unmatched path serves index.html so client-side routing
-# works on deep links / refreshes. (public/_redirects does the same; this is
-# the explicit, version-controlled equivalent.)
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
 
 [[headers]]
   for = "/assets/*"

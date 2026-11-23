@@ -66,7 +66,7 @@ export function Methodology() {
             scores a specific product as good or bad; it only maps coverage.
           </p>
 
-          <h2 id="assay">Assay quality</h2>
+          <h2 id="assay" className="scroll-mt-24">Assay quality</h2>
           <p>
             Two panels can list the same marker and measure it with very different methods — and the
             method decides whether a borderline result is trustworthy. We surface this separately from
@@ -123,7 +123,7 @@ export function Methodology() {
             labeled on every entry so you can weigh it yourself.
           </p>
 
-          <h2 id="updates">Update cadence</h2>
+          <h2 id="updates" className="scroll-mt-24">Update cadence</h2>
           <ul>
             <li>
               <strong>Prices &amp; panel contents:</strong> re-verified on a rolling schedule and
@@ -139,7 +139,7 @@ export function Methodology() {
             </li>
           </ul>
 
-          <h2 id="affiliate">Affiliate policy</h2>
+          <h2 id="affiliate" className="scroll-mt-24">Affiliate policy</h2>
           <p>
             hormonepanel earns revenue through affiliate links to reputable testing services. Here is
             exactly how we keep that honest:

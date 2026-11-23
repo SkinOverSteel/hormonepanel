@@ -1,3 +1,4 @@
+import { track } from '@vercel/analytics'
 import { Link, useParams } from 'react-router-dom'
 import { Page } from '../components/ui'
 import { GradeBadge } from '../components/GradeBadge'
@@ -10,29 +11,31 @@ import { NotFound } from './NotFound'
 
 export function ArticlePage() {
   const { slug } = useParams()
-  const article = slug ? ARTICLES_BY_SLUG[slug] : undefined
+  const article = slug && Object.prototype.hasOwnProperty.call(ARTICLES_BY_SLUG, slug)
+    ? ARTICLES_BY_SLUG[slug]
+    : undefined
 
+  return article ? <ArticleContent article={article} /> : <NotFound />
+}
+
+function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string] }) {
   useSeo({
-    title: article ? article.title : 'Article not found',
-    description: article?.summary,
-    path: `/understand/${slug ?? ''}`,
+    title: article.title,
+    description: article.summary,
+    path: `/understand/${article.slug}`,
     type: 'article',
-    jsonLd: article
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: article.title,
-          description: article.summary,
-          datePublished: article.updated,
-          dateModified: article.updated,
-          author: { '@type': 'Organization', name: SITE.name },
-          publisher: { '@type': 'Organization', name: SITE.name },
-          mainEntityOfPage: `${SITE.url}/understand/${article.slug}`,
-        }
-      : undefined,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.title,
+      description: article.summary,
+      datePublished: article.updated,
+      dateModified: article.updated,
+      author: { '@type': 'Organization', name: SITE.name },
+      publisher: { '@type': 'Organization', name: SITE.name },
+      mainEntityOfPage: `${SITE.url}/understand/${article.slug}`,
+    },
   })
-
-  if (!article) return <NotFound />
 
   const related = (article.relatedMarkers ?? [])
     .map((id) => MARKERS_BY_ID[id])
@@ -59,6 +62,26 @@ export function ArticlePage() {
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">{article.summary}</p>
 
         <hr className="my-8 border-line" />
+
+        {article.slug === 'is-a-full-panel-worth-it' && (
+          <nav aria-label="Compare testing options" className="mb-8 rounded-xl border border-line bg-surface p-5">
+            <h2 className="font-serif text-xl font-semibold text-ink">Compare by the question you want to answer</h2>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <li>
+                <Link to="/compare?concern=low-t-men" className="text-brand-dark underline"
+                  onClick={() => track('Guide to comparison click', { guide: article.slug, option: 'testosterone' })}>
+                  Single-marker and broader testosterone tests
+                </Link>
+              </li>
+              <li>
+                <Link to="/compare?concern=perimenopause" className="text-brand-dark underline"
+                  onClick={() => track('Guide to comparison click', { guide: article.slug, option: 'perimenopause' })}>
+                  Perimenopause panels
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        )}
 
         <ArticleBody blocks={article.body} />
 
@@ -97,7 +120,8 @@ export function ArticlePage() {
               </Link>
             </li>
             <li>
-              <Link to="/compare" className="text-brand-dark hover:underline">
+              <Link to="/compare" className="text-brand-dark hover:underline"
+                onClick={() => track('Guide to comparison click', { guide: article.slug, option: 'all' })}>
                 Compare panels and prices →
               </Link>
             </li>
