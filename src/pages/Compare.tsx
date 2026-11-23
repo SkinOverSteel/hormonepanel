@@ -14,8 +14,119 @@ function priceLabel(p: (typeof PANELS)[number]): string {
   return `$${p.priceUsd + (p.requiredFeeUsd ?? 0)}`
 }
 
+type Panel = (typeof PANELS)[number]
+
+function Price({ panel }: { panel: Panel }) {
+  return (
+    <>
+      <p className="font-semibold text-ink">{priceLabel(panel)}</p>
+      {panel.priceNote && <p className="mt-1 text-ink-muted">{panel.priceNote}</p>}
+    </>
+  )
+}
+
+function SellerLink({ panel }: { panel: Panel }) {
+  return (
+    <>
+      <a
+        href={panel.sourceUrl}
+        target="_blank"
+        rel={panel.affiliate ? 'noopener noreferrer nofollow sponsored' : 'noopener noreferrer'}
+        className="inline-block py-2 font-medium text-brand-dark underline decoration-brand-light underline-offset-4"
+        onClick={() => track('Comparison seller click', { panel: panel.id })}
+      >
+        View listing at {panel.seller.split(' / ')[0]}
+      </a>
+      {panel.affiliate && (
+        <p className="text-sm text-ink-muted">We may earn a referral fee on qualifying purchases.</p>
+      )}
+    </>
+  )
+}
+
+function SideBySide({ panels, remove }: { panels: Panel[]; remove: (id: string) => void }) {
+  const markers = [...new Set(panels.flatMap((panel) => panel.markers))]
+  const shared = markers.filter((marker) => panels.every((panel) => panel.markers.includes(marker)))
+  const rows = [
+    { label: 'Listed total', render: (panel: Panel) => <Price panel={panel} /> },
+    { label: 'Collection', render: (panel: Panel) => panel.collection },
+    { label: 'Turnaround', render: (panel: Panel) => panel.turnaround },
+    {
+      label: 'Assay disclosure',
+      render: (panel: Panel) => {
+        const assay = assessAssay(panel)
+        return (
+          <>
+            <AssayBadge tier={assay.tier} label={assay.label} />
+            {assay.caveats[0] && <p className="mt-1 text-ink-muted">{assay.caveats[0]}</p>}
+          </>
+        )
+      },
+    },
+    { label: 'Last checked', render: (panel: Panel) => <time dateTime={panel.lastVerified}>{panel.lastVerified}</time> },
+    {
+      label: 'Markers listed for this panel only',
+      render: (panel: Panel) => panel.markers.filter((marker) => !shared.includes(marker)).map(markerName).join(', ') || 'None shown',
+    },
+    { label: 'Seller listing', render: (panel: Panel) => <SellerLink panel={panel} /> },
+  ]
+
+  return (
+    <section id="side-by-side" aria-labelledby="comparison-heading" className="mb-8 scroll-mt-24">
+      <h2 id="comparison-heading" className="mb-3 font-serif text-2xl font-semibold text-ink">Side-by-side comparison</h2>
+      <p className="mb-4 text-sm text-ink-soft">
+        <strong>Markers listed for both:</strong> {shared.map(markerName).join(', ') || 'None shown'}
+      </p>
+      <div className="rounded-xl border border-line bg-surface">
+        <table aria-labelledby="comparison-heading" className="w-full table-fixed break-words text-left text-sm">
+          <thead>
+            <tr>
+              <th scope="col" className="w-[25%] p-2 align-top sm:p-4">Detail</th>
+              {panels.map((panel) => (
+                <th key={panel.id} scope="col" className="p-2 align-top sm:p-4">
+                  <span className="block text-ink">{panel.name}</span>
+                  <span className="block font-normal text-ink-muted">{panel.seller.split(' / ')[0]}</span>
+                  <button type="button" onClick={() => remove(panel.id)}
+                    aria-label={`Remove ${panel.name} by ${panel.seller.split(' / ')[0]} from comparison`}
+                    className="mt-1 min-h-10 font-medium text-brand-dark underline">
+                    Remove
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ label, render }) => (
+              <tr key={label} className="border-t border-line">
+                <th scope="row" className="bg-paper p-2 align-top text-ink sm:p-4">{label}</th>
+                {panels.map((panel) => (
+                  <td key={panel.id} className="p-2 align-top text-ink-soft sm:p-4">{render(panel)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
 export function Compare() {
   const [params, setParams] = useSearchParams()
+  const selectedIds = [...new Set(params.getAll('panel'))]
+  const selected = selectedIds
+    .flatMap((id) => PANELS.filter((panel) => panel.id === id))
+    .slice(0, 2)
+
+  function togglePanel(id: string) {
+    const ids = selected.map((panel) => panel.id)
+    const next = ids.includes(id) ? ids.filter((value) => value !== id) : [...ids, id].slice(0, 2)
+    const updated = new URLSearchParams(params)
+    updated.delete('panel')
+    next.forEach((value) => updated.append('panel', value))
+    setParams(updated, { preventScrollReset: true })
+  }
+
   const concern = CONCERNS.find(({ id }) => id === params.get('concern'))?.id ?? 'all'
   const collectionParam = params.get('collection')
   const assayParam = params.get('assay')
@@ -107,7 +218,7 @@ export function Compare() {
         </label>
         {filtersActive && (
           <button
-            onClick={() => setParams({}, { preventScrollReset: true })}
+            onClick={() => setParams(new URLSearchParams(selected.map(({ id }) => ['panel', id])), { preventScrollReset: true })}
             className="self-end rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-ink-soft hover:border-brand-light"
           >
             Clear filters
@@ -126,6 +237,23 @@ export function Compare() {
         </p>
       )}
 
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-brand-wash p-4">
+        <p role="status" className="text-sm text-ink-soft">
+          {selected.length === 0 && 'Select two panels to compare them side by side.'}
+          {selected.length === 1 && <><strong>{selected[0].name}</strong> selected. Choose one more.</>}
+          {selected.length === 2 && 'Two panels selected. Remove one to compare another.'}
+        </p>
+        {selected.length === 1 && (
+          <button type="button" onClick={() => togglePanel(selected[0].id)} className="min-h-10 text-sm font-medium text-brand-dark underline">
+            Clear selection
+          </button>
+        )}
+        {selected.length === 2 && (
+          <a href="#side-by-side" className="py-2 text-sm font-semibold text-brand-dark underline">View comparison</a>
+        )}
+      </div>
+      {selected.length === 2 && <SideBySide panels={selected} remove={togglePanel} />}
+
       <p className="mb-3 text-sm text-ink-muted" role="status">
         {rows.length === 1 ? '1 panel' : `${rows.length} panels`} · Regular prices include listed required fees.
         Check the seller for promotions and optional services.
@@ -133,15 +261,21 @@ export function Compare() {
       <ul className="grid gap-4 lg:grid-cols-2">
         {rows.map((p) => {
           const assessment = assessAssay(p)
+          const isSelected = selected.some(({ id }) => id === p.id)
           return (
             <li key={p.id} className="flex min-w-0 flex-col rounded-xl border border-line bg-surface p-5">
               <p className="text-sm text-ink-muted">{p.seller}</p>
               <h2 className="mt-1 font-serif text-xl font-semibold text-ink">{p.name}</h2>
+              <label className="mt-2 flex min-h-10 w-fit items-center gap-2 text-sm text-ink-soft has-[:disabled]:text-ink-muted">
+                <input type="checkbox" checked={isSelected} disabled={!isSelected && selected.length === 2}
+                  aria-label={`Compare ${p.name} by ${p.seller.split(' / ')[0]}`}
+                  onChange={() => togglePanel(p.id)} className="h-4 w-4 accent-brand" />
+                Compare this panel
+              </label>
               <dl className="mt-4 grid grid-cols-2 gap-4 rounded-lg bg-paper p-3 text-sm">
                 <div>
                   <dt className="text-ink-muted">Listed total</dt>
-                  <dd className="font-semibold text-ink">{priceLabel(p)}</dd>
-                  {p.priceNote && <dd className="mt-1 text-ink-muted">{p.priceNote}</dd>}
+                  <dd><Price panel={p} /></dd>
                 </div>
                 <div>
                   <dt className="text-ink-muted">Collection</dt>
@@ -168,18 +302,7 @@ export function Compare() {
                 </div>
               </details>
               <div className="mt-auto border-t border-line pt-3">
-                <a
-                  href={p.sourceUrl}
-                  target="_blank"
-                  rel={p.affiliate ? 'noopener noreferrer nofollow sponsored' : 'noopener noreferrer'}
-                  className="inline-block py-2 font-medium text-brand-dark underline decoration-brand-light underline-offset-4"
-                  onClick={() => track('Comparison seller click', { panel: p.id })}
-                >
-                  View listing at {p.seller.split(' / ')[0]}
-                </a>
-                {p.affiliate && (
-                  <p className="text-sm text-ink-muted">We may earn a referral fee on qualifying purchases.</p>
-                )}
+                <SellerLink panel={p} />
               </div>
             </li>
           )
