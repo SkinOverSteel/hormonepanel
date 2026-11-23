@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Page, Card } from '../components/ui'
 import { ARTICLES } from '../data/articles'
+import { DATA_IS_PLACEHOLDER, PANELS } from '../data/panels'
+import { markerName } from '../data/markers'
+import { panelPriceLabel } from '../lib/panelPrice'
 import { GradeBadge } from '../components/GradeBadge'
 import { useSeo, SITE } from '../lib/seo'
 
@@ -30,6 +33,61 @@ const SECTIONS = [
     cta: 'Browse options',
   },
 ]
+
+const LISTING_EXAMPLE = DATA_IS_PLACEHOLDER
+  ? undefined
+  : PANELS.find(({ id, affiliate }) => id === 'quest-total-t' && !affiliate)
+
+function ListingReviewFigure() {
+  const listing = LISTING_EXAMPLE
+
+  return (
+    <figure className="flex min-w-0 flex-col overflow-hidden border-t border-white/[0.15] bg-paper md:border-l md:border-t-0">
+      <img
+        src="/images/listing-source-review-540.webp"
+        srcSet="/images/listing-source-review-540.webp 540w, /images/listing-source-review-1080.webp 1080w"
+        sizes="(min-width: 72rem) 500px, (min-width: 48rem) 45vw, calc(100vw - 2rem)"
+        alt=""
+        width={1080}
+        height={540}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[2/1] w-full object-cover"
+      />
+      {listing && (
+        <figcaption className="flex flex-1 flex-col p-5 sm:p-7">
+          <p className="text-sm font-medium text-brand-dark">Example from our comparison</p>
+          <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">{listing.name}</p>
+          <p className="mt-1 text-sm text-ink-muted">{listing.seller.split(' / ')[0]}</p>
+          <dl className="my-4 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-3 text-sm">
+            <div>
+              <dt className="text-ink-muted">Listed total</dt>
+              <dd className="font-semibold text-ink">{panelPriceLabel(listing)}</dd>
+              {listing.requiredFeeUsd ? (
+                <dd className="text-ink-muted">Includes ${listing.requiredFeeUsd} required fee</dd>
+              ) : null}
+            </div>
+            <div>
+              <dt className="text-ink-muted">Collection</dt>
+              <dd className="text-ink">{listing.collection}</dd>
+            </div>
+            <div>
+              <dt className="text-ink-muted">Markers shown</dt>
+              <dd className="text-ink">{listing.markers.map(markerName).join(', ')}</dd>
+            </div>
+            <div>
+              <dt className="text-ink-muted">Last checked</dt>
+              <dd className="text-ink"><time dateTime={listing.lastVerified}>{listing.lastVerified}</time></dd>
+            </div>
+          </dl>
+          <a href={listing.sourceUrl} className="mt-auto self-start py-2 text-sm font-semibold text-brand-dark underline underline-offset-4">
+            Check the seller’s listing
+          </a>
+        </figcaption>
+      )}
+    </figure>
+  )
+}
 
 export function Home() {
   const featured = ARTICLES.slice(0, 3)
@@ -182,17 +240,7 @@ export function Home() {
                 </Link>
               </div>
             </div>
-            <figure className="relative min-w-0 border-t border-white/[0.15] md:border-l md:border-t-0">
-              <img
-                src="/images/lab-listing-review.webp"
-                alt=""
-                width={900}
-                height={1080}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/3] w-full object-cover object-[center_46%] md:absolute md:inset-0 md:h-full"
-              />
-            </figure>
+            <ListingReviewFigure />
           </div>
         </section>
       </Page>
