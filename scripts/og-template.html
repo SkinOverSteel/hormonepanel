@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; }
+      body {
+        font-family: 'Inter', sans-serif;
+        background: #fbfaf7;
+        color: #1a2027;
+        position: relative;
+        overflow: hidden;
+      }
+      /* soft brand wash in the corner */
+      .wash {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(900px 500px at 85% -10%, #ecfdf5 0%, rgba(236, 253, 245, 0) 60%),
+          radial-gradient(700px 500px at -10% 115%, #ecfdf5 0%, rgba(236, 253, 245, 0) 55%);
+      }
+      .frame {
+        position: absolute;
+        inset: 0;
+        border: 14px solid #0f766e;
+      }
+      .content {
+        position: relative;
+        height: 100%;
+        padding: 72px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .brand { display: flex; align-items: center; gap: 16px; }
+      .mark {
+        width: 56px; height: 56px; border-radius: 12px;
+        background: #0f766e; display: grid; place-items: center;
+      }
+      .mark svg { width: 34px; height: 34px; }
+      .wordmark { font-family: 'Newsreader', serif; font-weight: 600; font-size: 34px; }
+      .wordmark .accent { color: #0b5a53; }
+      .headline {
+        font-family: 'Newsreader', serif;
+        font-weight: 600;
+        font-size: 76px;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        max-width: 960px;
+      }
+      .headline .accent { color: #0b5a53; }
+      .footer { display: flex; align-items: center; justify-content: space-between; }
+      .pills { display: flex; gap: 14px; }
+      .pill {
+        border: 2px solid #5eead4;
+        background: #ffffff;
+        color: #0b5a53;
+        font-weight: 600;
+        font-size: 24px;
+        padding: 12px 22px;
+        border-radius: 999px;
+      }
+      .url { font-weight: 600; font-size: 26px; color: #6b7680; }
+    </style>
+  </head>
+  <body>
+    <div class="wash"></div>
+    <div class="frame"></div>
+    <div class="content">
+      <div class="brand">
+        <span class="mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+            <path d="M4 18V9m5 9V5m5 13v-6m5 6V8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="wordmark">hormone<span class="accent">panel</span></span>
+      </div>
+
+      <h1 class="headline">
+        Understand your hormone panel<br /><span class="accent">before you pay for one.</span>
+      </h1>
+
+      <div class="footer">
+        <div class="pills">
+          <span class="pill">Evidence-graded</span>
+          <span class="pill">Sells nothing</span>
+          <span class="pill">Discloses every fee</span>
+        </div>
+        <span class="url">hormonepanel.com</span>
+      </div>
+    </div>
+  </body>
+</html>
