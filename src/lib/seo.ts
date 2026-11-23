@@ -6,6 +6,7 @@ export const SITE = {
   defaultTitle: 'hormonepanel — Understand your hormone panel before you pay for one',
   defaultDescription:
     'Evidence-graded, plain-language guidance on hormone panels: what each marker means, how timing and collection change results, and an honest price-and-contents comparison of popular lab options. We sell nothing and disclose every referral fee.',
+  ogImage: 'https://hormonepanel.com/og-image.png',
 }
 
 type MetaAttr = 'name' | 'property'
@@ -73,9 +74,11 @@ export function useSeo({ title, description, path, type = 'website', jsonLd }: S
     upsertMeta('property', 'og:type', type)
     upsertMeta('property', 'og:url', url)
     upsertMeta('property', 'og:site_name', SITE.name)
+    upsertMeta('property', 'og:image', SITE.ogImage)
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', title ?? SITE.defaultTitle)
     upsertMeta('name', 'twitter:description', desc)
+    upsertMeta('name', 'twitter:image', SITE.ogImage)
     upsertLink('canonical', url)
     setJsonLd(jsonLd)
     // jsonLdStr is included so the effect re-runs when the structured data changes.
