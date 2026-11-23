@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Page, PageHeader, Callout } from '../components/ui'
 import { MedicalDisclaimer } from '../components/Disclosure'
-import { CrossLink } from '../components/CrossLink'
 import { MetabolicPanelCard } from '../components/MetabolicPanel'
 import { GradeBadge } from '../components/GradeBadge'
 import { METABOLIC_PANELS } from '../data/metabolicPanels'
@@ -67,12 +66,6 @@ export function Metabolic() {
           estimates HOMA-IR and the triglyceride-to-HDL ratio in your browser — nothing is uploaded.
         </p>
       </section>
-
-      <CrossLink
-        body="Metabolic health and testosterone move together, especially in men. Our sibling site skinoversteel.com covers the deeper testosterone, body-composition and men's-health conversation that sits downstream of these numbers."
-        href="https://skinoversteel.com"
-        cta="Read the metabolic & testosterone guides on skinoversteel.com"
-      />
 
       <p className="mt-8 text-sm text-ink-muted">
         Looking for a specific hormone concern instead?{' '}

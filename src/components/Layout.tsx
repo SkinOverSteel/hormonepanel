@@ -115,18 +115,6 @@ function Footer() {
               Understand hormone panels before you pay for one. Evidence-graded, plain language, no
               products of our own.
             </p>
-            <p className="mt-3 text-sm text-ink-muted">
-              A companion to{' '}
-              <a
-                href="https://skinoversteel.com"
-                className="underline hover:text-brand-dark"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                skinoversteel.com
-              </a>
-              .
-            </p>
           </div>
           <div>
             <p className="mb-2 text-sm font-semibold text-ink">Explore</p>
