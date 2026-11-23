@@ -8,18 +8,14 @@ import { markerName } from '../data/markers'
 import { assessAssay } from '../lib/assay'
 import { AssayBadge } from '../components/AssayBadge'
 import { useSeo } from '../lib/seo'
-
-function priceLabel(p: (typeof PANELS)[number]): string {
-  if (p.priceUsd == null) return 'Check seller for price'
-  return `$${p.priceUsd + (p.requiredFeeUsd ?? 0)}`
-}
+import { panelPriceLabel } from '../lib/panelPrice'
 
 type Panel = (typeof PANELS)[number]
 
 function Price({ panel }: { panel: Panel }) {
   return (
     <>
-      <p className="font-semibold text-ink">{priceLabel(panel)}</p>
+      <p className="font-semibold text-ink">{panelPriceLabel(panel)}</p>
       {panel.priceNote && <p className="mt-1 text-ink-muted">{panel.priceNote}</p>}
     </>
   )
