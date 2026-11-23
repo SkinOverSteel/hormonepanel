@@ -1,7 +1,6 @@
 # hormonepanel
 
-A high-trust, evidence-graded educational companion for understanding hormone panels — a sibling to
-[skinoversteel.com](https://skinoversteel.com). It explains what markers mean, when a panel is useful
+A high-trust, evidence-graded educational companion for understanding hormone panels. It explains what markers mean, when a panel is useful
 versus marketing, how collection and timing change results, and compares popular options honestly.
 It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
 
