@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { Page, PageHeader, Callout, Card } from '../components/ui'
 import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
+import { assessAssay } from '../lib/assay'
+import { AssayBadge } from '../components/AssayBadge'
 import { useSeo } from '../lib/seo'
 
 // Transparency score is derived from published, checkable criteria only —
@@ -61,6 +63,11 @@ export function Find() {
         <Link to="/methodology#ranking" className="underline">
           Full ranking criteria
         </Link>
+        . Each option also shows an <strong>assay-quality</strong> signal — how the hormones are
+        actually measured — which is informational and does <strong>not</strong> affect the order.{' '}
+        <Link to="/methodology#assay" className="underline">
+          How assay quality is assessed
+        </Link>
         .
       </Callout>
 
@@ -92,6 +99,27 @@ export function Find() {
                     </li>
                   ))}
                 </ul>
+                {(() => {
+                  const a = assessAssay(panel)
+                  return (
+                    <div className="mt-3">
+                      <AssayBadge tier={a.tier} label={a.label} />
+                      {(a.strengths.length > 0 || a.caveats.length > 0 || a.notes.length > 0) && (
+                        <ul className="mt-1.5 space-y-0.5 text-xs text-ink-muted">
+                          {a.strengths.map((s) => (
+                            <li key={s}>+ {s}</li>
+                          ))}
+                          {a.notes.map((n) => (
+                            <li key={n}>· {n}</li>
+                          ))}
+                          {a.caveats.map((c) => (
+                            <li key={c}>− {c}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )
+                })()}
                 {panel.notes && <p className="mt-2 max-w-xl text-sm text-ink-muted">{panel.notes}</p>}
               </div>
             </div>

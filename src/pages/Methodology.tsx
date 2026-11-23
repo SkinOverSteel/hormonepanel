@@ -66,6 +66,36 @@ export function Methodology() {
             scores a specific product as good or bad; it only maps coverage.
           </p>
 
+          <h2 id="assay">Assay quality</h2>
+          <p>
+            Two panels can list the same marker and measure it with very different methods — and the
+            method decides whether a borderline result is trustworthy. We surface this separately from
+            price and ranking, using only what each seller discloses:
+          </p>
+          <ul>
+            <li>
+              <strong>Reference-grade</strong> — uses a reference method where it matters: total
+              testosterone by LC-MS, free testosterone by equilibrium dialysis, or sensitive estradiol
+              by LC-MS/MS.
+            </li>
+            <li>
+              <strong>Mixed</strong> — combines a reference method with a weaker one.
+            </li>
+            <li>
+              <strong>Standard</strong> — discloses methods, but they are standard immunoassays (or a
+              calculated free T, which is appropriate when SHBG and albumin are included).
+            </li>
+            <li>
+              <strong>Methods not disclosed</strong> — the most common case. The seller doesn&apos;t
+              say how it measures, so you can&apos;t know. We show that silence rather than assume.
+            </li>
+          </ul>
+          <p>
+            The assay signal is <strong>informational only</strong> — it never changes the directory
+            order. It exists so a reader can ask the one question sellers rarely volunteer: how is this
+            actually measured?
+          </p>
+
           <h2 id="comparison">Comparison tables</h2>
           <p>
             Comparison data is drawn from what each seller publishes on their own product page: markers

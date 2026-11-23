@@ -45,7 +45,7 @@ export function Home() {
   })
   return (
     <>
-      <section className="border-b border-line bg-gradient-to-b from-brand-wash/60 to-paper">
+      <section className="border-b border-line bg-gradient-to-br from-brand-wash via-paper to-plum-wash">
         <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-light bg-surface px-3 py-1 text-sm font-medium text-brand-dark">
             Evidence-graded · Sells nothing · Discloses every fee
@@ -73,6 +73,10 @@ export function Home() {
               Compare panels &amp; prices
             </Link>
           </div>
+          <p className="mt-6 text-sm text-ink-muted">
+            Written for women and men navigating midlife hormone questions — testosterone, menopause,
+            thyroid, and everything the word &ldquo;comprehensive&rdquo; leaves undefined.
+          </p>
         </div>
       </section>
 
