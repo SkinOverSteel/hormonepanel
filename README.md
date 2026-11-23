@@ -39,7 +39,14 @@ npm run dev
 npm run build      # typecheck + production build to dist/
 npm run preview    # serve the production build
 npm run typecheck  # types only
+npm test           # run unit tests once (Vitest)
+npm run test:watch # run unit tests in watch mode
 ```
+
+Unit tests cover the pure calculators in `src/lib/` (bioavailable testosterone,
+HOMA-IR / TG:HDL, assay-quality assessment) and live beside the code as
+`*.test.ts`. CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, and a
+production build on every push to `main` and every pull request.
 
 The app is a static SPA. `public/_redirects` rewrites all routes to `index.html` for SPA hosting
 (Netlify-style); on other hosts configure an equivalent catch-all rewrite.
