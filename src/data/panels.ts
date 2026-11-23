@@ -34,7 +34,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['low-t-men', 'general-wellness'],
     affiliate: false,
     sourceUrl: 'https://www.questhealth.com/product/testosterone-test/15983M.html',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     notes:
       'Total testosterone only — no SHBG, so free T cannot be calculated from this test alone. In-person draw at a Quest location (not in AZ, HI, PR). Morning, fasting 8–12h required. Ages 18–100.',
   },
@@ -52,7 +52,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['low-t-men'],
     affiliate: false,
     sourceUrl: 'https://www.ondemand.labcorp.com/lab-tests/total-testosterone-blood-test',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     notes:
       'Total testosterone only; reports up to 1500 ng/dL (anything higher shows as ">1500"). In-person draw at a Labcorp location. Clinically offered for individuals assigned male at birth. Fast turnaround.',
   },
@@ -70,7 +70,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['low-t-men'],
     affiliate: false,
     sourceUrl: 'https://www.ondemand.labcorp.com/lab-tests/comprehensive-testosterone-test',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     assay: { freeT: 'calculated' },
     notes:
       'Measures total testosterone, albumin and SHBG, and calculates free testosterone — the right ingredients to read a borderline total. Free T is calculated, not directly measured. Pause high-dose biotin 72h before. Morning draw recommended. AMAB only.',
@@ -81,9 +81,9 @@ export const PANELS: Panel[] = [
     name: "Men's Health Test",
     markers: ['total-t', 'cortisol', 'dhea-s', 'estradiol'],
     collection: 'at-home finger-stick',
-    priceUsd: 249,
+    priceUsd: null,
     priceNote:
-      '+ $15 per-request clinician review fee (or Lab Pass membership). Price did not render as text on the live page on our last check; confirm at checkout.',
+      'Price is rendered client-side and did not appear as text on the live page on our last check; confirm at checkout. Clinician-reviewed results are stated; no separate review fee is shown on the page.',
     turnaround: 'Typically 10–14 days after you order, including shipping',
     physicianReview: true,
     hsaFsaEligible: 'yes',
@@ -91,7 +91,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['low-t-men', 'general-wellness'],
     affiliate: true,
     sourceUrl: 'https://www.everlywell.com/products/mens-health-test/',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     notes:
       'At-home collection using a saliva AND finger-prick sample — note that salivary hormone measurement differs from a venous blood draw, which matters for how results compare to clinic labs. Does not include SHBG, so free T is not calculated. For men 18+, not available in NY.',
   },
@@ -110,7 +110,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['low-t-men'],
     affiliate: true,
     sourceUrl: 'https://www.everlywell.com/everywhere/kits/testosterone-test/',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     notes:
       'Single-marker total testosterone from one at-home morning finger-prick. No SHBG, so no calculated free T. Convenient, but a single at-home total is a screen, not a confirmation.',
   },
@@ -144,7 +144,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['low-t-men', 'thyroid-plus-hormones', 'general-wellness'],
     affiliate: true,
     sourceUrl: 'https://marekdiagnostics.com/products/total-health-panel-comprehensive',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     assay: { totalT: 'lc-ms', freeT: 'equilibrium-dialysis', estradiol: 'sensitive-lc-ms' },
     notes:
       '80+ biomarkers. Notably uses the better assays where it counts: total T by LC/MS, free T by equilibrium dialysis, and sensitive estradiol by LC-MS/MS — the methods we recommend. In-person blood draw at partnered labs (2,000+ US locations). Not available in NY, NJ, RI, HI. Optional paid coaching add-on.',
@@ -153,7 +153,7 @@ export const PANELS: Panel[] = [
     id: 'marek-base',
     seller: 'Marek Diagnostics / marekdiagnostics.com',
     name: 'Base Lab Panel (male)',
-    markers: ['total-t', 'free-t', 'shbg', 'estradiol', 'lh', 'fsh', 'tsh', 'free-t4', 'hba1c', 'psa'],
+    markers: ['total-t', 'free-t', 'shbg', 'estradiol', 'lh', 'fsh', 'tsh', 'free-t4', 'hba1c', 'fasting-insulin', 'psa'],
     collection: 'lab blood draw',
     priceUsd: 250,
     priceNote: 'Regular price; promotional discounts appear from time to time at checkout.',
@@ -164,10 +164,10 @@ export const PANELS: Panel[] = [
     marketedFor: ['low-t-men', 'general-wellness'],
     affiliate: true,
     sourceUrl: 'https://marekdiagnostics.com/products/basic-male-panel-package',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     assay: { totalT: 'immunoassay', freeT: 'calculated', estradiol: 'standard-immunoassay' },
     notes:
-      'A foundational male panel. Uses the standard (ECLIA) estradiol assay and a calculated free T — the page itself flags that sensitive estradiol is preferable for males. Includes LH/FSH and SHBG. No prolactin or DHEA-S. In-person draw at partnered labs.',
+      'A foundational male panel. Uses the standard (ECLIA) estradiol assay and a calculated free T — the page itself flags that sensitive estradiol is preferable for males. Includes LH/FSH, SHBG, and fasting insulin. No prolactin or DHEA-S. In-person draw at partnered labs.',
   },
   {
     id: 'quest-menopause',
@@ -185,7 +185,7 @@ export const PANELS: Panel[] = [
     affiliate: false,
     sourceUrl:
       'https://www.questhealth.com/product/menopause-perimenopause-assessment-test-panel/12570M.html',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     notes:
       'Five hormones: estradiol, FSH, LH, TSH, prolactin (free T4 added only as a reflex if TSH is abnormal). For women 40+. If you are still cycling, collect on cycle day 2–4. In-person draw at a Quest location (not AZ, HI, PR). Not for people who are pregnant or using hormones.',
   },
@@ -203,7 +203,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['perimenopause'],
     affiliate: false,
     sourceUrl: 'https://www.ondemand.labcorp.com/lab-tests/menopause-test',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     notes:
       'Four hormones: estradiol, FSH, LH, progesterone. Marketed for women 45+ (the page also states an 18–100 range). If still menstruating, test on cycle day 3. In-person draw at a Labcorp location. Avoid if on tamoxifen, leuprolide, hormone therapy, or hormonal contraception.',
   },
@@ -223,7 +223,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['perimenopause', 'general-wellness'],
     affiliate: true,
     sourceUrl: 'https://www.everlywell.com/products/womens-health-test/',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     notes:
       'Ten biomarkers on the listing (also includes salivary DHEA and TPO antibodies, which are outside our glossary). At-home finger-prick AND saliva collection, with cortisol collected four times across the day — note salivary measurement differs from a venous draw. No SHBG, so no calculated free T. Collection is timed to your cycle if you have one.',
   },
@@ -242,7 +242,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['fertility-women', 'perimenopause'],
     affiliate: true,
     sourceUrl: 'https://www.everlywell.com/products/womens-fertility-test/',
-    lastVerified: '2025-11-23',
+    lastVerified: '2026-11-23',
     notes:
       'Despite the "fertility" name, this does NOT include AMH (ovarian reserve) — it measures estradiol, LH, FSH, TSH, and total testosterone from an at-home finger-prick. A useful teaching example that a product name is not its contents. Was listed Out of Stock when checked.',
   },
