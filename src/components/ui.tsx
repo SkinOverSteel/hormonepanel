@@ -51,12 +51,16 @@ export function Card({
   children,
   className = '',
   as: As = 'div',
+  id,
 }: {
   children: ReactNode
   className?: string
   as?: 'div' | 'article' | 'li'
+  id?: string
 }) {
   return (
-    <As className={`rounded-xl border border-line bg-surface p-5 ${className}`}>{children}</As>
+    <As id={id} className={`rounded-xl border border-line bg-surface p-5 ${className}`}>
+      {children}
+    </As>
   )
 }
