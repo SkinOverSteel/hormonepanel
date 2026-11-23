@@ -19,7 +19,7 @@ function Logo() {
           <path d="M4 18V9m5 9V5m5 13v-6m5 6V8" strokeLinecap="round" />
         </svg>
       </span>
-      <span className="font-serif text-lg font-semibold text-ink">
+      <span className="font-serif text-xl font-semibold text-ink">
         hormone<span className="text-brand-dark">panel</span>
       </span>
     </Link>
@@ -43,8 +43,8 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
           <Logo />
           <nav className="hidden items-center gap-1 md:flex">
             {NAV.map((n) => (
@@ -106,7 +106,7 @@ export function Layout() {
 
 function Footer() {
   return (
-    <footer className="mt-16 border-t border-line bg-surface">
+    <footer className="mt-16 border-t border-line bg-brand-wash">
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="grid gap-8 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>

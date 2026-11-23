@@ -45,63 +45,71 @@ export function Home() {
   })
   return (
     <>
-      <section className="border-b border-line bg-gradient-to-br from-brand-wash via-paper to-plum-wash">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-light bg-surface px-3 py-1 text-sm font-medium text-brand-dark">
-            Evidence-graded · Sells nothing · Discloses every fee
-          </p>
-          <h1 className="max-w-3xl text-4xl font-semibold leading-tight text-ink md:text-5xl">
-            Understand your hormone panel{' '}
-            <span className="text-brand-dark">before you pay for one.</span>
-          </h1>
-          <p className="mt-5 max-w-reading text-lg leading-relaxed text-ink-soft">
-            The conversation about hormone panels that most sites skip: what the markers mean, when a
-            panel is useful versus marketing, and which options include what at what price. We sell no
-            tests of our own, and we rank nothing by who pays us.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/understand"
-              className="rounded-lg bg-brand px-5 py-3 font-medium text-surface transition-colors hover:bg-brand-dark"
-            >
-              I have labs — help me read them
-            </Link>
-            <Link
-              to="/compare"
-              className="rounded-lg border border-line bg-surface px-5 py-3 font-medium text-ink transition-colors hover:border-brand-light"
-            >
-              Compare panels &amp; prices
-            </Link>
+      <section className="hero-panel border-b border-editorial bg-editorial">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-20">
+          <div>
+            <p className="mb-4 text-sm font-semibold text-brand-light">
+              Evidence-graded · Sells nothing · Discloses every fee
+            </p>
+            <h1 className="max-w-[15ch] text-5xl font-semibold leading-[0.98] text-white sm:text-6xl">
+              Understand your hormone panel{' '}
+              <span className="text-[#c4e9dd]">before you pay for one.</span>
+            </h1>
+            <p className="mt-5 max-w-reading text-lg leading-relaxed text-emerald-50">
+              Learn what your markers mean, when testing can help, and how panels compare on coverage and price.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                to="/understand"
+                className="rounded-lg bg-white px-5 py-3 font-semibold text-editorial transition-colors hover:bg-brand-wash focus-visible:ring-brand-light focus-visible:ring-offset-editorial"
+              >
+                Help me read my results
+              </Link>
+              <Link
+                to="/compare"
+                className="rounded-lg border border-white/50 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:ring-brand-light focus-visible:ring-offset-editorial"
+              >
+                Compare panels &amp; prices
+              </Link>
+            </div>
+            <p className="mt-6 max-w-lg text-sm leading-relaxed text-emerald-100">
+              Written for women and men navigating midlife hormone questions — testosterone, menopause,
+              thyroid, and everything the word &ldquo;comprehensive&rdquo; leaves undefined.
+            </p>
           </div>
-          <p className="mt-6 text-sm text-ink-muted">
-            Written for women and men navigating midlife hormone questions — testosterone, menopause,
-            thyroid, and everything the word &ldquo;comprehensive&rdquo; leaves undefined.
-          </p>
+          <figure className="overflow-hidden rounded-2xl border border-white/[0.15] bg-editorial shadow-xl">
+            <img
+              src="/images/lab-report-review.webp"
+              alt="A person reviewing an example lab report at a desk"
+              width={1080}
+              height={720}
+              className="aspect-[3/2] w-full object-cover"
+            />
+          </figure>
         </div>
       </section>
 
       <Page>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SECTIONS.map((s) => (
-            <Card key={s.to} className="flex flex-col">
+            <Card key={s.to} className="flex flex-col border-t-2 border-t-brand">
               <h2 className="text-xl font-semibold text-ink">{s.title}</h2>
               <p className="mt-2 flex-1 text-ink-soft">{s.body}</p>
               <Link
                 to={s.to}
-                className="mt-4 inline-flex items-center gap-1 font-medium text-brand-dark hover:gap-2"
+                className="mt-4 font-semibold text-brand-dark underline-offset-4 hover:underline"
               >
                 {s.cta}
-                <span aria-hidden>→</span>
               </Link>
             </Card>
           ))}
         </div>
 
         <section className="mt-16">
-          <div className="mb-6 flex items-end justify-between">
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-2xl font-semibold text-ink">Start with your situation</h2>
             <Link to="/understand" className="text-sm font-medium text-brand-dark hover:underline">
-              All articles →
+              All articles
             </Link>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
@@ -125,9 +133,9 @@ export function Home() {
           </div>
         </section>
 
-        <section className="mt-16 rounded-2xl border border-line bg-surface p-6 md:p-10">
-          <div className="grid gap-6 md:grid-cols-[2fr_1fr] md:items-center">
-            <div>
+        <section className="mt-16 overflow-hidden rounded-2xl border border-line bg-brand-wash">
+          <div className="grid md:grid-cols-[1.4fr_1fr]">
+            <div className="self-center p-6 md:p-10">
               <h2 className="text-2xl font-semibold text-ink">Why trust this site?</h2>
               <p className="mt-3 max-w-reading text-ink-soft">
                 Because the incentives are on the table. Our value is education and honest comparison;
@@ -135,13 +143,22 @@ export function Home() {
                 disclosed, rankings use published criteria, and each claim carries an evidence grade so
                 you can see how solid it is.
               </p>
+              <Link
+                to="/methodology"
+                className="mt-5 inline-block font-semibold text-brand-dark underline underline-offset-4"
+              >
+                Read our methodology
+              </Link>
             </div>
-            <Link
-              to="/methodology"
-              className="inline-flex items-center justify-center rounded-lg border border-brand-light bg-brand-wash px-5 py-3 font-medium text-brand-dark hover:bg-brand-light/30"
-            >
-              Read our methodology →
-            </Link>
+            <img
+              src="/images/evidence-notebook.webp"
+              alt=""
+              width={720}
+              height={480}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[2/1] h-full w-full object-cover md:aspect-[3/2]"
+            />
           </div>
         </section>
       </Page>

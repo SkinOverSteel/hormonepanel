@@ -59,7 +59,7 @@ export function Card({
   id?: string
 }) {
   return (
-    <As id={id} className={`rounded-xl border border-line bg-surface p-5 ${className}`}>
+    <As id={id} className={`rounded-xl border border-line bg-surface p-5 shadow-sm ${className}`}>
       {children}
     </As>
   )

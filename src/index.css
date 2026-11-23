@@ -21,6 +21,10 @@
 }
 
 @layer components {
+  .hero-panel {
+    background-image: radial-gradient(ellipse at top right, #225447 0%, transparent 66%);
+  }
+
   .prose-reading {
     @apply max-w-reading text-[1.125rem] leading-[1.78] text-ink-soft;
   }
