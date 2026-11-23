@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Page } from '../components/ui'
+import { useSeo } from '../lib/seo'
 
 export function NotFound() {
+  useSeo({ title: 'Page not found', path: '/404' })
   return (
     <Page>
       <div className="mx-auto max-w-reading py-10 text-center">

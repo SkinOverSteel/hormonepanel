@@ -4,6 +4,7 @@ import { GradeBadge } from '../components/GradeBadge'
 import { MedicalDisclaimer } from '../components/Disclosure'
 import { ARTICLES } from '../data/articles'
 import { MARKERS } from '../data/markers'
+import { useSeo } from '../lib/seo'
 
 const GROUP_LABELS: Record<string, string> = {
   androgens: 'Androgens',
@@ -17,6 +18,12 @@ const GROUP_LABELS: Record<string, string> = {
 
 export function Understand() {
   const groups = Array.from(new Set(MARKERS.map((m) => m.group)))
+  useSeo({
+    title: 'Understand hormone panels',
+    description:
+      'Start where you actually are: situational guides to reading hormone results, plus a plain-language glossary of every marker with an evidence grade.',
+    path: '/understand',
+  })
   return (
     <Page>
       <PageHeader

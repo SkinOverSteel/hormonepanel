@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Page, Card } from '../components/ui'
 import { ARTICLES } from '../data/articles'
 import { GradeBadge } from '../components/GradeBadge'
+import { useSeo, SITE } from '../lib/seo'
 
 const SECTIONS = [
   {
@@ -32,6 +33,16 @@ const SECTIONS = [
 
 export function Home() {
   const featured = ARTICLES.slice(0, 3)
+  useSeo({
+    path: '/',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+      description: SITE.defaultDescription,
+    },
+  })
   return (
     <>
       <section className="border-b border-line bg-gradient-to-b from-brand-wash/60 to-paper">

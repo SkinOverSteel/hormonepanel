@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page, Callout, Card } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
+import { useSeo } from '../../lib/seo'
 
 interface ChecklistItem {
   text: string
@@ -15,6 +16,13 @@ export function TimingChecklist() {
   const [testingThyroid, setTestingThyroid] = useState(false)
   const [testingCortisol, setTestingCortisol] = useState(false)
   const [atHome, setAtHome] = useState(false)
+
+  useSeo({
+    title: 'Timing & prep checklist',
+    description:
+      'Bad timing is the most common reason a hormone result is uninterpretable. Answer a few questions and get a tailored checklist to prepare for your blood draw.',
+    path: '/tools/timing-prep',
+  })
 
   const items = useMemo<ChecklistItem[]>(() => {
     const list: ChecklistItem[] = []

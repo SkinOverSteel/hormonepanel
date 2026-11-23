@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Page, Callout } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
 import { MARKERS } from '../../data/markers'
+import { useSeo } from '../../lib/seo'
 
 interface Row {
   markerId: string
@@ -34,6 +35,13 @@ export function ResultsWorksheet() {
   const [symptoms, setSymptoms] = useState(initial?.symptoms ?? '')
   const [goal, setGoal] = useState(initial?.goal ?? '')
   const [when, setWhen] = useState(initial?.when ?? '')
+
+  useSeo({
+    title: 'Results interpretation worksheet',
+    description:
+      'Turn your hormone results and symptoms into a one-page summary to print or bring to a clinician. Everything stays in your browser; nothing is uploaded.',
+    path: '/tools/results-worksheet',
+  })
 
   useEffect(() => {
     try {

@@ -3,18 +3,54 @@ import { Page } from '../components/ui'
 import { GradeBadge } from '../components/GradeBadge'
 import { ArticleBody } from '../components/ArticleBody'
 import { MedicalDisclaimer } from '../components/Disclosure'
+import { CrossLink } from '../components/CrossLink'
 import { ARTICLES_BY_SLUG } from '../data/articles'
 import { MARKERS_BY_ID } from '../data/markers'
+import { useSeo, SITE } from '../lib/seo'
 import { NotFound } from './NotFound'
+
+// Article-specific cross-links into skinoversteel.com's deeper coverage.
+const CROSS_LINKS: Record<string, { body: string; cta: string }> = {
+  'labs-in-hand-no-context': {
+    body: 'Working through your own results? skinoversteel.com’s "read your labs" content walks through testosterone and related markers in depth, from a men’s-health angle.',
+    cta: 'Read your labs on skinoversteel.com',
+  },
+  'mens-t-vs-broader-panel': {
+    body: 'skinoversteel.com owns the deeper men’s testosterone and ED conversation — what a confirmed low result means and the options for acting on it.',
+    cta: 'Explore testosterone & ED on skinoversteel.com',
+  },
+}
 
 export function ArticlePage() {
   const { slug } = useParams()
   const article = slug ? ARTICLES_BY_SLUG[slug] : undefined
+
+  useSeo({
+    title: article ? article.title : 'Article not found',
+    description: article?.summary,
+    path: `/understand/${slug ?? ''}`,
+    type: 'article',
+    jsonLd: article
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: article.title,
+          description: article.summary,
+          datePublished: article.updated,
+          dateModified: article.updated,
+          author: { '@type': 'Organization', name: SITE.name },
+          publisher: { '@type': 'Organization', name: SITE.name },
+          mainEntityOfPage: `${SITE.url}/understand/${article.slug}`,
+        }
+      : undefined,
+  })
+
   if (!article) return <NotFound />
 
   const related = (article.relatedMarkers ?? [])
     .map((id) => MARKERS_BY_ID[id])
     .filter(Boolean)
+  const cross = CROSS_LINKS[article.slug]
 
   return (
     <Page className="max-w-none">
@@ -56,6 +92,8 @@ export function ArticlePage() {
             </div>
           </section>
         )}
+
+        {cross && <CrossLink body={cross.body} href="https://skinoversteel.com" cta={cross.cta} />}
 
         <div className="mt-12">
           <MedicalDisclaimer />

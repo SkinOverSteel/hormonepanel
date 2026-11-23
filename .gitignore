@@ -1,5 +1,9 @@
 node_modules
 dist
+
+# Generated at build time by scripts/gen-sitemap.mjs
+public/sitemap.xml
+public/robots.txt
 dist-ssr
 *.local
 .DS_Store
