@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { Page, Callout, Card } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
 import { calcBioavailableT, ngdlToNmol, freeTpgml } from '../../lib/testosterone'
-import { CrossLink } from '../../components/CrossLink'
 import { useSeo } from '../../lib/seo'
 
 type TUnit = 'ngdl' | 'nmoll'
@@ -157,12 +156,6 @@ export function BioavailableT() {
             compare against the range on your own report rather than a fixed cutoff.
           </p>
         </div>
-
-        <CrossLink
-          body="Low testosterone often shows up alongside low libido or erectile symptoms. Our sibling site skinoversteel.com covers the deeper men's sexual-health and testosterone conversation, including how to act on a confirmed low result."
-          href="https://skinoversteel.com"
-          cta="Read the testosterone & ED guides on skinoversteel.com"
-        />
 
         <div className="mt-8">
           <MedicalDisclaimer />

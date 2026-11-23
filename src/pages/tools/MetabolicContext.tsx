@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page, Callout, Card } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
-import { CrossLink } from '../../components/CrossLink'
 import { useSeo } from '../../lib/seo'
 import {
   calcHomaIr,
@@ -200,12 +199,6 @@ export function MetabolicContext() {
             use a properly fasted sample.
           </p>
         </div>
-
-        <CrossLink
-          body="Metabolic health and testosterone move together, especially in men. skinoversteel.com covers the deeper body-composition and testosterone conversation downstream of these numbers."
-          href="https://skinoversteel.com"
-          cta="Read the metabolic & testosterone guides on skinoversteel.com"
-        />
 
         <div className="mt-8">
           <MedicalDisclaimer />

@@ -6,7 +6,7 @@ It sells nothing of its own, discloses every referral fee, and ranks nothing by 
 
 ## What's here
 
-Five sections, mirroring skinoversteel's clarity:
+Five sections:
 
 1. **Understand** (`/understand`) — situational entry points and a plain-language marker glossary,
    with an evidence grade on every claim.
