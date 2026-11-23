@@ -3,7 +3,7 @@ import { Page } from '../components/ui'
 import { useSeo } from '../lib/seo'
 
 export function NotFound() {
-  useSeo({ title: 'Page not found', path: '/404' })
+  useSeo({ title: 'Page not found', path: '/404', noindex: true })
   return (
     <Page>
       <div className="mx-auto max-w-reading py-10 text-center">

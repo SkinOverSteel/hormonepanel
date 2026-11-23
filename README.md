@@ -48,8 +48,8 @@ HOMA-IR / TG:HDL, assay-quality assessment) and live beside the code as
 `*.test.ts`. CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, and a
 production build on every push to `main` and every pull request.
 
-The app is a static SPA. `public/_redirects` rewrites all routes to `index.html` for SPA hosting
-(Netlify-style); on other hosts configure an equivalent catch-all rewrite.
+The production build pre-renders public routes and generates the sitemap and robots.txt in `dist/`.
+Serve extensionless URLs from the matching HTML files and use `404.html` for missing paths.
 
 ## Data & integrity
 

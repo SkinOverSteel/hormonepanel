@@ -28,12 +28,14 @@ function Logo() {
 
 export function Layout() {
   const [open, setOpen] = useState(false)
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
     setOpen(false)
-    window.scrollTo(0, 0)
-  }, [pathname])
+    const section = hash && document.getElementById(hash.slice(1))
+    if (section) section.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -104,57 +106,67 @@ export function Layout() {
   )
 }
 
+const FOOTER_GROUPS = [
+  {
+    label: 'Learn',
+    links: [
+      { to: '/understand', label: 'Hormone guides' },
+      { to: '/metabolic', label: 'Metabolic markers' },
+      { to: '/understand/is-a-full-panel-worth-it', label: 'Is a full panel worth it?' },
+    ],
+  },
+  {
+    label: 'Plan your test',
+    links: [
+      { to: '/compare', label: 'Compare prices and panels' },
+      { to: '/tools/timing-prep', label: 'Timing and prep checklist' },
+      { to: '/tools/results-worksheet', label: 'Results worksheet' },
+      { to: '/tools', label: 'All tools' },
+      { to: '/find', label: 'Testing directory' },
+    ],
+  },
+  {
+    label: 'How we work',
+    links: [
+      { to: '/methodology', label: 'Evidence and methodology' },
+      { to: '/methodology#affiliate', label: 'Affiliate policy' },
+      { to: '/methodology#updates', label: 'Update schedule' },
+    ],
+  },
+]
+
 function Footer() {
   return (
-    <footer className="mt-16 border-t border-line bg-brand-wash">
-      <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="grid gap-8 md:grid-cols-[1.5fr_1fr_1fr]">
+    <footer className="mt-16 border-t border-line bg-brand-wash print:hidden">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
+        <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-12">
           <div>
             <Logo />
-            <p className="mt-3 max-w-sm text-sm text-ink-muted">
-              Understand hormone panels before you pay for one. Evidence-graded, plain language, no
-              products of our own.
+            <p className="mt-4 max-w-xs leading-relaxed text-ink-soft">
+              Plain-language guides to hormone tests. Compare what panels include, what they cost,
+              and what to ask your clinician.
             </p>
           </div>
-          <div>
-            <p className="mb-2 text-sm font-semibold text-ink">Explore</p>
-            <ul className="space-y-1.5 text-sm text-ink-soft">
-              {NAV.map((n) => (
-                <li key={n.to}>
-                  <Link to={n.to} className="hover:text-brand-dark">
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="mb-2 text-sm font-semibold text-ink">Trust</p>
-            <ul className="space-y-1.5 text-sm text-ink-soft">
-              <li>
-                <Link to="/methodology" className="hover:text-brand-dark">
-                  Evidence grading
-                </Link>
-              </li>
-              <li>
-                <Link to="/methodology#affiliate" className="hover:text-brand-dark">
-                  Affiliate policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/methodology#updates" className="hover:text-brand-dark">
-                  Update cadence
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3">
+            {FOOTER_GROUPS.map(({ label, links }) => (
+              <div key={label}>
+                <h2 className="mb-2 text-sm font-semibold text-ink">{label}</h2>
+                <ul className="text-sm text-ink-soft">
+                  {links.map(({ to, label }) => (
+                    <li key={to}>
+                      <Link to={to} className="inline-block py-1.5 hover:text-brand-dark hover:underline">
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
-        <div className="mt-8 space-y-3 border-t border-line pt-6">
+        <div className="mt-8 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:justify-between">
           <MedicalDisclaimer compact />
-          <p className="text-xs text-ink-muted">
-            © {new Date().getFullYear()} hormonepanel. Educational use only. We sell no tests or
-            supplements.
-          </p>
+          <p className="shrink-0 text-xs text-ink-muted">© {new Date().getFullYear()} hormonepanel</p>
         </div>
       </div>
     </footer>
