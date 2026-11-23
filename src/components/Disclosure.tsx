@@ -39,7 +39,7 @@ export function MedicalDisclaimer({ compact = false }: { compact?: boolean }) {
     )
   }
   return (
-    <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+    <div className="rounded-lg border border-clay-light bg-clay-wash p-4 text-sm text-clay-dark">
       <p className="mb-1 font-medium">Not medical advice</p>
       <p>
         hormonepanel is an educational resource. Nothing here diagnoses, treats, or recommends

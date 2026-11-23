@@ -2,9 +2,9 @@ import { GRADE_META, type EvidenceGrade } from '../data/types'
 
 const STYLES: Record<EvidenceGrade, string> = {
   A: 'bg-brand-wash text-brand-dark border-brand-light',
-  B: 'bg-sky-50 text-sky-800 border-sky-200',
-  C: 'bg-amber-50 text-amber-800 border-amber-200',
-  D: 'bg-rose-50 text-rose-800 border-rose-200',
+  B: 'bg-plum-wash text-plum-dark border-plum-light',
+  C: 'bg-clay-wash text-clay-dark border-clay-light',
+  D: 'bg-garnet-wash text-garnet-dark border-garnet-light',
 }
 
 export function GradeBadge({

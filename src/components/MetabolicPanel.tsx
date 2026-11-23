@@ -44,7 +44,7 @@ export function MetabolicPanelCard({ panel }: { panel: PanelDef }) {
         ))}
       </ul>
 
-      <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+      <div className="mt-4 rounded-lg border border-clay-light bg-clay-wash px-3 py-2 text-sm text-clay-dark">
         <span className="mb-0.5 block text-xs font-semibold uppercase tracking-wide opacity-80">
           What it doesn&apos;t tell you
         </span>
