@@ -33,7 +33,7 @@ export function Callout({
 }) {
   const styles = {
     note: 'border-line bg-surface text-ink-soft',
-    caution: 'border-amber-200 bg-amber-50 text-amber-900',
+    caution: 'border-clay-light bg-clay-wash text-clay-dark',
     key: 'border-brand-light bg-brand-wash text-brand-dark',
   }[tone]
   const label = { note: 'Note', caution: 'Caution', key: 'Key idea' }[tone]

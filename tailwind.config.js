@@ -32,12 +32,22 @@ export default {
           light: '#d9b8d0',
           wash: '#f7eff5',
         },
-        // Clay — a warm accent for labels and gentle emphasis.
+        // Clay — a warm terracotta for caution and gentle emphasis.
         clay: {
           DEFAULT: '#b0693f',
           dark: '#8a4f2e',
           light: '#e6c6ac',
           wash: '#f8f0e8',
+        },
+        // Garnet — a warm brick red for the weakest-evidence / problem states,
+        // tuned to the paper so it signals "take care" without the cold alarm
+        // of a stock red. Completes the four-step warm semantic ramp:
+        // brand (strong) → plum (moderate) → clay (limited) → garnet (weak).
+        garnet: {
+          DEFAULT: '#b14434',
+          dark: '#8f3528',
+          light: '#e8b4aa',
+          wash: '#fbede9',
         },
         accent: '#a85d32',
       },

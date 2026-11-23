@@ -105,7 +105,7 @@ export function PanelCompleteness() {
                         </span>
                       )}
                       {role === 'supporting' && (
-                        <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[0.65rem] font-medium uppercase text-sky-700">
+                        <span className="rounded bg-plum-wash px-1.5 py-0.5 text-[0.65rem] font-medium uppercase text-plum-dark">
                           support
                         </span>
                       )}
@@ -179,9 +179,9 @@ function ResultList({
 }) {
   const dot = {
     good: 'text-brand-dark',
-    bad: 'text-rose-600',
-    ok: 'text-sky-600',
-    note: 'text-amber-600',
+    bad: 'text-garnet-dark',
+    ok: 'text-plum-dark',
+    note: 'text-clay-dark',
   }[tone]
   return (
     <div className="mt-5">

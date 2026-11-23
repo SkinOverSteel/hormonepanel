@@ -112,7 +112,7 @@ export function ResultsWorksheet() {
                 </select>
                 <button
                   onClick={() => remove(i)}
-                  className="rounded-lg border border-line px-2 py-2 text-sm text-ink-muted hover:text-rose-600"
+                  className="rounded-lg border border-line px-2 py-2 text-sm text-ink-muted hover:text-garnet-dark"
                   aria-label="Remove row"
                 >
                   ✕
