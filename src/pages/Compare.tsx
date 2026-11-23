@@ -17,6 +17,7 @@ function priceLabel(p: (typeof PANELS)[number]): string {
 export function Compare() {
   const [concern, setConcern] = useState<string>('all')
   const [collection, setCollection] = useState<string>('all')
+  const [assay, setAssay] = useState<string>('all')
   useSeo({
     title: 'Compare hormone panels & prices',
     description:
@@ -29,9 +30,21 @@ export function Compare() {
       if (concern !== 'all' && !p.marketedFor.includes(concern)) return false
       if (collection === 'at-home' && !p.collection.includes('home')) return false
       if (collection === 'lab' && !p.collection.includes('lab')) return false
+      if (assay !== 'all') {
+        const tier = assessAssay(p).tier
+        if (assay === 'reference' && tier !== 'reference') return false
+        if (assay === 'disclosed' && tier === 'undisclosed') return false
+      }
       return true
     })
-  }, [concern, collection])
+  }, [concern, collection, assay])
+
+  const filtersActive = concern !== 'all' || collection !== 'all' || assay !== 'all'
+  const clearFilters = () => {
+    setConcern('all')
+    setCollection('all')
+    setAssay('all')
+  }
 
   return (
     <Page>
@@ -77,7 +90,38 @@ export function Compare() {
             <option value="lab">Lab draw</option>
           </select>
         </label>
+        <label className="text-sm">
+          <span className="mb-1 block font-medium text-ink">Assay quality</span>
+          <select
+            value={assay}
+            onChange={(e) => setAssay(e.target.value)}
+            className="rounded-lg border border-line bg-surface px-3 py-2"
+          >
+            <option value="all">Any assay quality</option>
+            <option value="reference">Reference-grade only</option>
+            <option value="disclosed">Discloses its methods</option>
+          </select>
+        </label>
+        {filtersActive && (
+          <button
+            onClick={clearFilters}
+            className="self-end rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-ink-soft hover:border-brand-light"
+          >
+            Clear filters
+          </button>
+        )}
       </div>
+
+      {assay !== 'all' && (
+        <p className="mb-4 max-w-reading text-sm text-ink-muted">
+          Filtering by assay quality narrows to how hormones are measured — many sellers don&apos;t
+          disclose their method, so a short list here often means the information simply isn&apos;t
+          published.{' '}
+          <Link to="/methodology#assay" className="text-brand-dark hover:underline">
+            How assay quality is assessed
+          </Link>
+        </p>
+      )}
 
       <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-[820px] border-collapse text-sm">
