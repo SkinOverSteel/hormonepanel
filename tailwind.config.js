@@ -14,9 +14,10 @@ export default {
           soft: '#434c56',
           muted: '#5c6670',
         },
-        paper: '#faf7f2',
+        paper: '#f9f7f1',
+        editorial: '#10362f',
         surface: '#ffffff',
-        line: '#e7e2d9',
+        line: '#dedfd5',
         // Teal — the trust anchor (kept from the original).
         brand: {
           DEFAULT: '#0f766e',
