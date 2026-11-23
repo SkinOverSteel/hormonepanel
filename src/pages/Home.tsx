@@ -133,32 +133,66 @@ export function Home() {
           </div>
         </section>
 
-        <section className="mt-16 overflow-hidden rounded-2xl border border-line bg-brand-wash">
-          <div className="grid md:grid-cols-[1.4fr_1fr]">
-            <div className="self-center p-6 md:p-10">
-              <h2 className="text-2xl font-semibold text-ink">Why trust this site?</h2>
-              <p className="mt-3 max-w-reading text-ink-soft">
-                Because the incentives are on the table. Our value is education and honest comparison;
-                affiliate fees are a byproduct of being useful, not the lead. Every referral link is
-                disclosed, rankings use published criteria, and each claim carries an evidence grade so
-                you can see how solid it is.
+        <section
+          aria-labelledby="why-trust"
+          className="mt-16 overflow-hidden rounded-2xl border border-editorial bg-editorial"
+        >
+          <div className="grid md:grid-cols-[1.2fr_1fr]">
+            <div className="p-6 sm:p-9 lg:p-12">
+              <h2 id="why-trust" className="font-serif text-4xl font-semibold leading-tight text-white">
+                Why trust this site?
+              </h2>
+              <p className="mt-3 max-w-lg leading-relaxed text-emerald-50">
+                We organize direct-to-consumer hormone tests so you can see what’s included,
+                what it costs, and where to order before choosing a seller.
               </p>
-              <Link
-                to="/methodology"
-                className="mt-5 inline-block font-semibold text-brand-dark underline underline-offset-4"
-              >
-                Read our methodology
-              </Link>
+              <dl className="mt-6 divide-y divide-white/[0.15] border-y border-white/[0.15]">
+                <div className="py-3">
+                  <dt className="font-semibold text-white">See what you’re paying for</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-emerald-100">
+                    Compare included markers, collection methods, and listed prices with required fees.
+                  </dd>
+                </div>
+                <div className="py-3">
+                  <dt className="font-semibold text-white">Go directly to the source</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-emerald-100">
+                    Each comparison shows when we last checked it and links to the seller’s listing,
+                    where you can confirm availability and order.
+                  </dd>
+                </div>
+                <div className="py-3">
+                  <dt className="font-semibold text-white">Know how links are funded</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-emerald-100">
+                    We label referral links beside the listing. Referral fees contribute zero to the directory score.
+                  </dd>
+                </div>
+              </dl>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <Link
+                  to="/find"
+                  className="inline-flex min-h-11 items-center rounded-lg bg-white px-4 py-2.5 font-semibold text-editorial hover:bg-brand-wash focus-visible:ring-brand-light focus-visible:ring-offset-editorial"
+                >
+                  Browse testing options
+                </Link>
+                <Link
+                  to="/methodology"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-brand-light underline-offset-4 focus-visible:ring-brand-light focus-visible:ring-offset-editorial"
+                >
+                  How we evaluate listings
+                </Link>
+              </div>
             </div>
-            <img
-              src="/images/evidence-notebook.webp"
-              alt=""
-              width={720}
-              height={480}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[2/1] h-full w-full object-cover md:aspect-[3/2]"
-            />
+            <figure className="relative min-w-0 border-t border-white/[0.15] md:border-l md:border-t-0">
+              <img
+                src="/images/lab-listing-review.webp"
+                alt=""
+                width={900}
+                height={1080}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] w-full object-cover object-[center_46%] md:absolute md:inset-0 md:h-full"
+              />
+            </figure>
           </div>
         </section>
       </Page>
