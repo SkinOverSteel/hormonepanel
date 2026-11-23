@@ -1,6 +1,8 @@
 import { track } from '@vercel/analytics'
 import { Link, useParams } from 'react-router-dom'
 import { Page } from '../components/ui'
+import { GuideCitation } from '../components/GuideCitation'
+import { SOURCES } from '../data/sources'
 import { GradeBadge } from '../components/GradeBadge'
 import { ArticleBody } from '../components/ArticleBody'
 import { MedicalDisclaimer } from '../components/Disclosure'
@@ -19,21 +21,27 @@ export function ArticlePage() {
 }
 
 function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string] }) {
+  const path = `/understand/${article.slug}`
+  const url = SITE.url + path
+  const sourceIds = [...new Set(article.body.flatMap((block) => block.sources ?? []))]
+  const headings = article.body.filter((block) => block.type === 'h2' || block.type === 'h3')
+  const citation = `${SITE.name}. “${article.title}” Updated ${article.updated}. ${url}`
+
   useSeo({
     title: article.title,
     description: article.summary,
-    path: `/understand/${article.slug}`,
+    path,
     type: 'article',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: article.title,
       description: article.summary,
-      datePublished: article.updated,
       dateModified: article.updated,
       author: { '@type': 'Organization', name: SITE.name },
       publisher: { '@type': 'Organization', name: SITE.name },
-      mainEntityOfPage: `${SITE.url}/understand/${article.slug}`,
+      mainEntityOfPage: url,
+      citation: sourceIds.map((id) => SOURCES[id].url),
     },
   })
 
@@ -50,7 +58,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <GradeBadge grade={article.grade} size="md" />
           <span className="text-sm text-ink-muted">
-            {article.readMinutes} min read · updated {article.updated}
+            {article.readMinutes} min read · updated <time dateTime={article.updated}>{article.updated}</time>
           </span>
         </div>
         <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-brand-dark">
@@ -61,7 +69,18 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">{article.summary}</p>
 
-        <hr className="my-8 border-line" />
+        <GuideCitation key={article.slug} url={url} citation={citation} />
+        <nav aria-label="On this page" className="my-8 border-y border-line py-4">
+          <p className="text-sm font-semibold text-ink">On this page</p>
+          <ul className="mt-2 space-y-1 text-sm">
+            {headings.map((heading) => (
+              <li key={heading.id} className={heading.type === 'h3' ? 'pl-4' : undefined}>
+                <a href={`#${heading.id}`} className="inline-block py-1 text-brand-dark hover:underline">{heading.text}</a>
+              </li>
+            ))}
+            <li><a href="#sources" className="inline-block py-1 text-brand-dark hover:underline">Sources</a></li>
+          </ul>
+        </nav>
 
         {article.slug === 'is-a-full-panel-worth-it' && (
           <nav aria-label="Compare testing options" className="mb-8 rounded-xl border border-line bg-surface p-5">
@@ -83,20 +102,35 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
           </nav>
         )}
 
-        <ArticleBody blocks={article.body} />
+        <ArticleBody blocks={article.body} sourceIds={sourceIds} />
+
+        <section id="sources" aria-labelledby="sources-heading" className="mt-10 scroll-mt-24 border-t border-line pt-6">
+          <h2 id="sources-heading" className="font-serif text-2xl font-semibold text-ink">Sources</h2>
+          <ol className="mt-4 list-decimal space-y-4 pl-5 text-sm text-ink-soft">
+            {sourceIds.map((id) => (
+              <li key={id} id={`source-${id}`} className="scroll-mt-24 pl-1">
+                <span className="block text-ink-muted">{SOURCES[id].publisher}</span>
+                <a href={SOURCES[id].url} className="font-medium text-brand-dark underline underline-offset-4">
+                  {SOURCES[id].title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         {related.length > 0 && (
           <section className="mt-12">
             <h2 className="mb-3 font-serif text-xl font-semibold text-ink">Markers referenced here</h2>
             <div className="flex flex-wrap gap-2">
               {related.map((m) => (
-                <span
+                <Link
+                  to={`/understand#marker-${m.id}`}
                   key={m.id}
                   className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink-soft"
                 >
                   {m.name}
                   <GradeBadge grade={m.grade} withLabel={false} />
-                </span>
+                </Link>
               ))}
             </div>
           </section>

@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom'
 import { Page, PageHeader, Card } from '../components/ui'
 import { GradeBadge } from '../components/GradeBadge'
 import { MedicalDisclaimer } from '../components/Disclosure'
-import { ARTICLES } from '../data/articles'
+import { ARTICLES_BY_SLUG } from '../data/articles'
 import { MARKERS } from '../data/markers'
 import { useSeo } from '../lib/seo'
 
 const GROUP_LABELS: Record<string, string> = {
   androgens: 'Androgens',
-  estrogens: 'Estrogens & female markers',
+  estrogens: 'Estrogens & reproductive markers',
   pituitary: 'Pituitary signals',
   thyroid: 'Thyroid',
   adrenal: 'Adrenal',
@@ -16,57 +16,81 @@ const GROUP_LABELS: Record<string, string> = {
   metabolic: 'Metabolic / safety',
 }
 
+const GUIDE_PATHS = [
+  {
+    id: 'read-results',
+    title: 'Make sense of results',
+    slugs: ['labs-in-hand-no-context'],
+  },
+  {
+    id: 'testing-questions',
+    title: 'Explore a testing question',
+    slugs: ['mens-t-vs-broader-panel', 'womens-cycle-perimenopause-panels', 'thyroid-and-hormones-together'],
+  },
+  {
+    id: 'choose-a-panel',
+    title: 'Decide what to pay for',
+    slugs: ['is-a-full-panel-worth-it', 'what-comprehensive-really-means'],
+  },
+]
+
 export function Understand() {
   const groups = Array.from(new Set(MARKERS.map((m) => m.group)))
   useSeo({
     title: 'Understand hormone panels',
     description:
-      'Start where you actually are: situational guides to reading hormone results, plus a plain-language glossary of every marker with an evidence grade.',
+      'Source-linked guides to reading hormone results, choosing what to test, and looking up individual markers. Start with your question or situation.',
     path: '/understand',
   })
   return (
     <Page>
       <PageHeader
         eyebrow="Understand"
-        title="Start where you actually are"
-        lead="Pick the situation that matches you. Each path explains what the markers mean, how timing and collection change the numbers, and the clinical caveats — with an evidence grade on every claim."
+        title="Understand hormone tests"
+        lead="Start with your question. Find a guide to reading your results, exploring a specific concern, or deciding what to pay for."
       />
 
-      <div className="mb-10">
-        <MedicalDisclaimer />
+      <nav aria-label="Guide topics" className="mb-8 flex flex-wrap gap-2">
+        {GUIDE_PATHS.map(({ id, title }) => (
+          <a key={title} href={`#${id}`} className="inline-flex min-h-10 items-center rounded-md border border-line px-3 text-sm font-medium text-brand-dark hover:bg-brand-wash">
+            {title}
+          </a>
+        ))}
+        <a href="#marker-reference" className="inline-flex min-h-10 items-center rounded-md border border-line px-3 text-sm font-medium text-brand-dark hover:bg-brand-wash">
+          Look up a marker
+        </a>
+      </nav>
+
+      <p className="mb-10 max-w-reading text-sm text-ink-soft">
+        Age, cycle stage, medications and hormone therapy can change how results are interpreted.
+        Use the topics that apply to your situation.
+      </p>
+
+      <div className="space-y-10">
+        {GUIDE_PATHS.map(({ id, title, slugs }) => (
+          <section key={title} id={`${id}`} className="scroll-mt-24" aria-labelledby={`${id}-heading`}>
+            <h2 id={`${id}-heading`} className="mb-4 text-2xl font-semibold text-ink">{title}</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {slugs.map((slug) => {
+                const guide = ARTICLES_BY_SLUG[slug]
+                return (
+                  <Card as="article" key={slug} className="flex flex-col">
+                    <h3 className="font-serif text-xl font-semibold text-ink">
+                      <Link to={`/understand/${slug}`} className="text-brand-dark underline decoration-brand-light underline-offset-4">
+                        {guide.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 flex-1 text-ink-soft">{guide.summary}</p>
+                    <p className="mt-3 text-sm text-ink-muted">{guide.readMinutes} min read · Sources included</p>
+                  </Card>
+                )
+              })}
+            </div>
+          </section>
+        ))}
       </div>
 
-      <section>
-        <h2 className="mb-5 text-2xl font-semibold text-ink">Situational entry points</h2>
-        <div className="grid gap-5 md:grid-cols-2">
-          {ARTICLES.map((a) => (
-            <Card as="article" key={a.slug} className="flex flex-col">
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <span className="rounded-full bg-brand-wash px-2.5 py-1 text-xs font-medium text-brand-dark">
-                  {a.entryPoint}
-                </span>
-                <GradeBadge grade={a.grade} />
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-ink">
-                <Link to={`/understand/${a.slug}`} className="hover:text-brand-dark">
-                  {a.title}
-                </Link>
-              </h3>
-              <p className="mt-2 flex-1 text-ink-soft">{a.summary}</p>
-              <div className="mt-4 flex items-center justify-between text-sm">
-                <Link to={`/understand/${a.slug}`} className="font-medium text-brand-dark hover:underline">
-                  Read →
-                </Link>
-                <span className="text-ink-muted">
-                  {a.readMinutes} min · updated {a.updated}
-                </span>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-16">
+      <section id="marker-reference" className="mt-16 scroll-mt-24">
         <h2 className="mb-2 text-2xl font-semibold text-ink">Marker reference</h2>
         <p className="mb-6 max-w-reading text-ink-soft">
           A plain-language glossary of the markers that show up on hormone panels — what each measures,
@@ -110,6 +134,7 @@ export function Understand() {
           ))}
         </div>
       </section>
+      <div className="mt-10"><MedicalDisclaimer /></div>
     </Page>
   )
 }
