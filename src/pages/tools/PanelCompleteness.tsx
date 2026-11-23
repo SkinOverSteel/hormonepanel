@@ -5,6 +5,7 @@ import { MedicalDisclaimer } from '../../components/Disclosure'
 import { GradeBadge } from '../../components/GradeBadge'
 import { MARKERS, MARKERS_BY_ID } from '../../data/markers'
 import { CONCERNS, CONCERNS_BY_ID } from '../../data/concerns'
+import { analyzeCompleteness } from '../../lib/completeness'
 import { useSeo } from '../../lib/seo'
 
 export function PanelCompleteness() {
@@ -28,18 +29,7 @@ export function PanelCompleteness() {
       return next
     })
 
-  const analysis = useMemo(() => {
-    const coreHave = concern.coreMarkers.filter((m) => selected.has(m))
-    const coreMissing = concern.coreMarkers.filter((m) => !selected.has(m))
-    const supportHave = concern.supportingMarkers.filter((m) => selected.has(m))
-    const extras = Array.from(selected).filter(
-      (m) => !concern.coreMarkers.includes(m) && !concern.supportingMarkers.includes(m),
-    )
-    const coverage = concern.coreMarkers.length
-      ? Math.round((coreHave.length / concern.coreMarkers.length) * 100)
-      : 0
-    return { coreHave, coreMissing, supportHave, extras, coverage }
-  }, [concern, selected])
+  const analysis = useMemo(() => analyzeCompleteness(concern, selected), [concern, selected])
 
   const relevantMarkers = MARKERS.filter(
     (m) => concern.sex === 'any' || m.relevantFor === 'any' || m.relevantFor === concern.sex,
