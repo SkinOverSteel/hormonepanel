@@ -14,12 +14,14 @@ const SITE = 'https://hormonepanel.com'
 const STATIC_ROUTES = [
   '/',
   '/understand',
+  '/metabolic',
   '/compare',
   '/tools',
   '/tools/bioavailable-testosterone',
   '/tools/panel-completeness',
   '/tools/timing-prep',
   '/tools/results-worksheet',
+  '/tools/metabolic-context',
   '/find',
   '/methodology',
 ]

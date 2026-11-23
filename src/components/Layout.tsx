@@ -4,6 +4,7 @@ import { MedicalDisclaimer } from './Disclosure'
 
 const NAV = [
   { to: '/understand', label: 'Understand' },
+  { to: '/metabolic', label: 'Metabolic' },
   { to: '/compare', label: 'Compare' },
   { to: '/tools', label: 'Tools' },
   { to: '/find', label: 'Find' },

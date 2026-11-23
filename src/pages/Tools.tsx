@@ -28,6 +28,12 @@ const TOOLS = [
     body: 'Turn your numbers and symptoms into a one-page summary to bring to a clinician. Everything stays in your browser; nothing is uploaded.',
     tag: 'Worksheet',
   },
+  {
+    to: '/tools/metabolic-context',
+    title: 'Metabolic context calculator',
+    body: 'Estimate HOMA-IR from fasting glucose and insulin, and the triglyceride-to-HDL ratio — the metabolic surrogates people ask about in the GLP-1 era. Runs entirely in your browser.',
+    tag: 'Calculator',
+  },
 ]
 
 export function Tools() {

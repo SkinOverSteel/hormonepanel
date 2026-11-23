@@ -81,7 +81,7 @@ export function Understand() {
               </h3>
               <div className="grid gap-4 md:grid-cols-2">
                 {MARKERS.filter((m) => m.group === g).map((m) => (
-                  <Card key={m.id} className="text-sm">
+                  <Card key={m.id} id={`marker-${m.id}`} className="scroll-mt-24 text-sm">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="font-serif text-base font-semibold text-ink">{m.name}</p>
