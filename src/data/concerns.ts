@@ -59,6 +59,15 @@ export const CONCERNS: ConcernProfile[] = [
     coreMarkers: ['total-t', 'shbg', 'tsh'],
     supportingMarkers: ['estradiol', 'free-t', 'hba1c', 'dhea-s'],
   },
+  {
+    id: 'metabolic-glp1',
+    label: 'Metabolic baseline (the GLP-1 era)',
+    sex: 'any',
+    description:
+      'Tracking metabolic health — often prompted by interest in GLP-1 medications. This is educational context, not a readiness test or a prescription: whether a medication is right for you is a clinician decision.',
+    coreMarkers: ['fasting-glucose', 'hba1c', 'triglycerides', 'hdl-c'],
+    supportingMarkers: ['fasting-insulin', 'homa-ir', 'shbg', 'total-t'],
+  },
 ]
 
 export const CONCERNS_BY_ID: Record<string, ConcernProfile> = Object.fromEntries(
