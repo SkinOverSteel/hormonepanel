@@ -5,6 +5,8 @@ import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
 import { CONCERNS } from '../data/concerns'
 import { markerName } from '../data/markers'
+import { assessAssay } from '../lib/assay'
+import { AssayBadge } from '../components/AssayBadge'
 import { useSeo } from '../lib/seo'
 
 function priceLabel(p: (typeof PANELS)[number]): string {
@@ -82,7 +84,7 @@ export function Compare() {
           <thead>
             <tr className="bg-surface text-left text-ink">
               <th className="p-3 font-semibold">Panel</th>
-              <th className="p-3 font-semibold">Markers</th>
+              <th className="p-3 font-semibold">Markers &amp; assay</th>
               <th className="p-3 font-semibold">Collection</th>
               <th className="p-3 font-semibold">Price</th>
               <th className="p-3 font-semibold">Turnaround</th>
@@ -109,6 +111,19 @@ export function Compare() {
                       </span>
                     ))}
                   </div>
+                  {(() => {
+                    const a = assessAssay(p)
+                    return (
+                      <div className="mt-2">
+                        <AssayBadge tier={a.tier} label={a.label} />
+                        {a.caveats.length > 0 && (
+                          <p className="mt-1 max-w-[16rem] text-[0.7rem] leading-snug text-ink-muted">
+                            {a.caveats[0]}
+                          </p>
+                        )}
+                      </div>
+                    )
+                  })()}
                 </td>
                 <td className="p-3 text-ink-soft">{p.collection}</td>
                 <td className="p-3">

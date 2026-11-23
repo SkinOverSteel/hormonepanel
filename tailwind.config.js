@@ -8,21 +8,38 @@ export default {
         serif: ['Newsreader', 'ui-serif', 'Georgia', 'serif'],
       },
       colors: {
+        // Warm, readable neutrals (higher contrast for a 40–65 audience).
         ink: {
-          DEFAULT: '#1a2027',
-          soft: '#3d4852',
-          muted: '#6b7680',
+          DEFAULT: '#22272e',
+          soft: '#434c56',
+          muted: '#5c6670',
         },
-        paper: '#fbfaf7',
+        paper: '#faf7f2',
         surface: '#ffffff',
-        line: '#e6e3dc',
+        line: '#e7e2d9',
+        // Teal — the trust anchor (kept from the original).
         brand: {
           DEFAULT: '#0f766e',
           dark: '#0b5a53',
           light: '#5eead4',
           wash: '#ecfdf5',
         },
-        accent: '#b45309',
+        // Plum — a muted mauve secondary. Neither blue- nor pink-coded, so the
+        // palette reads welcoming across sexes rather than clinical or gendered.
+        plum: {
+          DEFAULT: '#8a5a7d',
+          dark: '#6d4462',
+          light: '#d9b8d0',
+          wash: '#f7eff5',
+        },
+        // Clay — a warm accent for labels and gentle emphasis.
+        clay: {
+          DEFAULT: '#b0693f',
+          dark: '#8a4f2e',
+          light: '#e6c6ac',
+          wash: '#f8f0e8',
+        },
+        accent: '#a85d32',
       },
       maxWidth: {
         reading: '46rem',

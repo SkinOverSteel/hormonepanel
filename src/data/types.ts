@@ -64,6 +64,19 @@ export interface Marker {
 
 export type CollectionMethod = 'at-home finger-stick' | 'at-home saliva' | 'lab blood draw' | 'lab draw or at-home'
 
+// Assay methods, from strongest (reference-grade) to weakest, where the seller
+// discloses them. Most consumer panels do NOT disclose method — that silence is
+// itself informative, so we model it explicitly rather than guessing.
+export type TotalTMethod = 'lc-ms' | 'immunoassay' | 'undisclosed'
+export type FreeTMethod = 'equilibrium-dialysis' | 'calculated' | 'direct-analog' | 'not-included' | 'undisclosed'
+export type EstradiolMethod = 'sensitive-lc-ms' | 'standard-immunoassay' | 'not-included' | 'undisclosed'
+
+export interface AssayInfo {
+  totalT?: TotalTMethod
+  freeT?: FreeTMethod
+  estradiol?: EstradiolMethod
+}
+
 export interface Panel {
   id: string
   seller: string
@@ -85,6 +98,8 @@ export interface Panel {
   sourceUrl: string
   // When we last checked the listing.
   lastVerified: string
+  // Assay methods where the seller discloses them (drives the assay-quality signal).
+  assay?: AssayInfo
   notes?: string
 }
 
