@@ -1,0 +1,228 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Page, Callout } from '../../components/ui'
+import { MedicalDisclaimer } from '../../components/Disclosure'
+import { MARKERS } from '../../data/markers'
+
+interface Row {
+  markerId: string
+  value: string
+  flag: '' | 'low' | 'high' | 'ok'
+}
+
+const STORAGE_KEY = 'hp_worksheet_v1'
+
+interface Saved {
+  rows: Row[]
+  symptoms: string
+  goal: string
+  when: string
+}
+
+function load(): Saved | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    return raw ? (JSON.parse(raw) as Saved) : null
+  } catch {
+    return null
+  }
+}
+
+export function ResultsWorksheet() {
+  const initial = load()
+  const [rows, setRows] = useState<Row[]>(initial?.rows ?? [{ markerId: 'total-t', value: '', flag: '' }])
+  const [symptoms, setSymptoms] = useState(initial?.symptoms ?? '')
+  const [goal, setGoal] = useState(initial?.goal ?? '')
+  const [when, setWhen] = useState(initial?.when ?? '')
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ rows, symptoms, goal, when }))
+    } catch {
+      /* storage unavailable — worksheet still works for this session */
+    }
+  }, [rows, symptoms, goal, when])
+
+  const addRow = () => setRows((r) => [...r, { markerId: 'shbg', value: '', flag: '' }])
+  const update = (i: number, patch: Partial<Row>) =>
+    setRows((r) => r.map((row, j) => (j === i ? { ...row, ...patch } : row)))
+  const remove = (i: number) => setRows((r) => r.filter((_, j) => j !== i))
+
+  const filled = useMemo(() => rows.filter((r) => r.value.trim() !== ''), [rows])
+
+  return (
+    <Page className="max-w-none">
+      <div className="mx-auto max-w-3xl">
+        <Link to="/tools" className="text-sm font-medium text-brand-dark hover:underline print:hidden">
+          ← Tools
+        </Link>
+        <h1 className="mt-4 text-3xl font-semibold text-ink md:text-4xl">
+          Results interpretation worksheet
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-ink-soft print:hidden">
+          Pull your numbers and symptoms into one page you can print or hand to a clinician. The point
+          is a focused conversation — not a diagnosis you make yourself.
+        </p>
+
+        <Callout tone="key">
+          <span className="print:hidden">
+            Everything stays in your browser (saved locally so you can come back). Nothing is uploaded.
+          </span>
+        </Callout>
+
+        <section className="mt-6 print:hidden">
+          <h2 className="mb-2 font-serif text-lg font-semibold text-ink">1. Your results</h2>
+          <div className="space-y-2">
+            {rows.map((row, i) => (
+              <div key={i} className="flex flex-wrap items-center gap-2">
+                <select
+                  value={row.markerId}
+                  onChange={(e) => update(i, { markerId: e.target.value })}
+                  className="min-w-[12rem] flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                >
+                  {MARKERS.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name} {m.units ? `(${m.units})` : ''}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  value={row.value}
+                  onChange={(e) => update(i, { value: e.target.value })}
+                  placeholder="value"
+                  className="w-28 rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                />
+                <select
+                  value={row.flag}
+                  onChange={(e) => update(i, { flag: e.target.value as Row['flag'] })}
+                  className="rounded-lg border border-line bg-paper px-2 py-2 text-sm"
+                >
+                  <option value="">flag…</option>
+                  <option value="low">Low</option>
+                  <option value="ok">In range</option>
+                  <option value="high">High</option>
+                </select>
+                <button
+                  onClick={() => remove(i)}
+                  className="rounded-lg border border-line px-2 py-2 text-sm text-ink-muted hover:text-rose-600"
+                  aria-label="Remove row"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+          <button
+            onClick={addRow}
+            className="mt-3 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-brand-dark hover:border-brand-light"
+          >
+            + Add a marker
+          </button>
+        </section>
+
+        <section className="mt-6 grid gap-4 print:hidden">
+          <Textarea
+            label="2. Symptoms or reasons you tested"
+            value={symptoms}
+            onChange={setSymptoms}
+            placeholder="e.g. 6 months of low energy and libido; sleep is fine; no weight change"
+          />
+          <Textarea
+            label="3. When and how was blood collected?"
+            value={when}
+            onChange={setWhen}
+            placeholder="e.g. 8:15 a.m., fasting, lab draw, not on any hormones"
+          />
+          <Textarea
+            label="4. Your main question for the clinician"
+            value={goal}
+            onChange={setGoal}
+            placeholder="e.g. Is my testosterone actually low, and what would confirming it involve?"
+          />
+        </section>
+
+        <div className="mt-8 flex gap-3 print:hidden">
+          <button
+            onClick={() => window.print()}
+            className="rounded-lg bg-brand px-4 py-2 font-medium text-surface hover:bg-brand-dark"
+          >
+            Print / save as PDF
+          </button>
+        </div>
+
+        {/* Printable summary */}
+        <section className="mt-10 rounded-xl border border-line bg-surface p-6 print:border-0 print:p-0">
+          <h2 className="font-serif text-xl font-semibold text-ink">Summary for my clinician</h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            Prepared with hormonepanel — educational worksheet, not a diagnosis.
+          </p>
+
+          <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-ink-muted">Results</h3>
+          {filled.length === 0 ? (
+            <p className="mt-1 text-sm text-ink-muted">No results entered yet.</p>
+          ) : (
+            <table className="mt-2 w-full text-sm">
+              <tbody>
+                {filled.map((r, i) => {
+                  const m = MARKERS.find((x) => x.id === r.markerId)
+                  return (
+                    <tr key={i} className="border-b border-line last:border-0">
+                      <td className="py-1.5 pr-3 font-medium text-ink">{m?.name}</td>
+                      <td className="py-1.5 pr-3 text-ink-soft">
+                        {r.value} {m?.units ?? ''}
+                      </td>
+                      <td className="py-1.5 text-ink-muted">{r.flag && r.flag !== 'ok' ? r.flag : ''}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          )}
+
+          <SummaryBlock title="Symptoms / reason tested" text={symptoms} />
+          <SummaryBlock title="Collection details" text={when} />
+          <SummaryBlock title="Main question" text={goal} />
+        </section>
+
+        <div className="mt-8 print:hidden">
+          <MedicalDisclaimer />
+        </div>
+      </div>
+    </Page>
+  )
+}
+
+function Textarea({
+  label,
+  value,
+  onChange,
+  placeholder,
+}: {
+  label: string
+  value: string
+  onChange: (v: string) => void
+  placeholder?: string
+}) {
+  return (
+    <label className="block text-sm">
+      <span className="mb-1 block font-medium text-ink">{label}</span>
+      <textarea
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        rows={2}
+        className="w-full rounded-lg border border-line bg-paper px-3 py-2"
+      />
+    </label>
+  )
+}
+
+function SummaryBlock({ title, text }: { title: string; text: string }) {
+  if (!text.trim()) return null
+  return (
+    <div className="mt-4">
+      <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-muted">{title}</h3>
+      <p className="mt-1 whitespace-pre-wrap text-sm text-ink-soft">{text}</p>
+    </div>
+  )
+}

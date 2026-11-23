@@ -1,0 +1,68 @@
+# hormonepanel
+
+A high-trust, evidence-graded educational companion for understanding hormone panels — a sibling to
+[skinoversteel.com](https://skinoversteel.com). It explains what markers mean, when a panel is useful
+versus marketing, how collection and timing change results, and compares popular options honestly.
+It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
+
+## What's here
+
+Five sections, mirroring skinoversteel's clarity:
+
+1. **Understand** (`/understand`) — situational entry points and a plain-language marker glossary,
+   with an evidence grade on every claim.
+2. **Compare** (`/compare`) — a living, filterable comparison table of panels (markers, collection,
+   price, turnaround, trust signals) built from each seller's own listing.
+3. **Measure / Tools** (`/tools`) — browser-only tools, nothing uploaded:
+   - Bioavailable testosterone calculator (Vermeulen method)
+   - Panel completeness checker (coverage vs. a documented core/supporting set)
+   - Timing & prep checklist generator
+   - Results interpretation worksheet (printable, saved locally)
+4. **Find** (`/find`) — a directory ranked by a transparency score built only from verifiable
+   criteria. Affiliate payout contributes zero to the order.
+5. **Methodology** (`/methodology`) — evidence grading rubric, comparison rules, ranking criteria,
+   update cadence, and the full affiliate policy.
+
+## Tech
+
+- React 18 + TypeScript + Vite
+- React Router (client-side routing)
+- Tailwind CSS
+
+## Develop
+
+```bash
+npm install
+npm run dev
+```
+
+```bash
+npm run build      # typecheck + production build to dist/
+npm run preview    # serve the production build
+npm run typecheck  # types only
+```
+
+The app is a static SPA. `public/_redirects` rewrites all routes to `index.html` for SPA hosting
+(Netlify-style); on other hosts configure an equivalent catch-all rewrite.
+
+## Data & integrity
+
+- `src/data/markers.ts` — marker glossary (illustrative reference ranges; always read against the
+  range on your own report).
+- `src/data/articles.ts` — Understand content as structured, graded blocks.
+- `src/data/concerns.ts` — core/supporting marker sets per concern (drives the completeness checker).
+- `src/data/panels.ts` — comparison/directory listings.
+
+> **Before launch:** `src/data/panels.ts` currently holds **structural placeholders**. Prices and
+> marker lists are illustrative and must be re-verified against each seller's live page. The
+> `DATA_IS_PLACEHOLDER` flag renders a prominent pre-launch banner on `/compare` and `/find`; set it
+> to `false` only once every row's `lastVerified` date reflects a real check.
+
+## Positioning guardrails (do not drift)
+
+- No products of our own. No supplements, no tests.
+- Disclose every affiliate link; never rank by payout.
+- No medical claims or diagnosis; always point to a clinician.
+- Don't overclaim the clinical utility of broad consumer panels. "Full" is not a clinical standard.
+
+Educational use only. Not medical advice.

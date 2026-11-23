@@ -1,0 +1,121 @@
+import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { Page, PageHeader, Callout, Card } from '../components/ui'
+import { AffiliateDisclosure } from '../components/Disclosure'
+import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
+
+// Transparency score is derived from published, checkable criteria only —
+// never from affiliate payout. Each point is something a buyer can verify.
+function transparencyScore(p: (typeof PANELS)[number]): { score: number; reasons: string[] } {
+  const reasons: string[] = []
+  let score = 0
+  if (p.cliaLab) {
+    score += 2
+    reasons.push('Runs in a CLIA-certified lab')
+  }
+  if (p.priceUsd != null) {
+    score += 1
+    reasons.push('Price published up front')
+  }
+  if (p.physicianReview) {
+    score += 1
+    reasons.push('Includes physician review')
+  }
+  if (p.markers.length >= 5) {
+    score += 1
+    reasons.push('Discloses a detailed marker list')
+  }
+  if (p.hsaFsaEligible !== 'varies') {
+    score += 1
+    reasons.push('Clear HSA/FSA eligibility')
+  }
+  return { score, reasons }
+}
+
+export function Find() {
+  const ranked = useMemo(() => {
+    return [...PANELS]
+      .map((p) => ({ panel: p, ...transparencyScore(p) }))
+      .sort((a, b) => b.score - a.score || a.panel.seller.localeCompare(b.panel.seller))
+  }, [])
+
+  return (
+    <Page>
+      <PageHeader
+        eyebrow="Find"
+        title="Testing options, ranked by transparency"
+        lead="A curated directory ordered by published trust criteria — lab accreditation, upfront pricing, disclosed contents — and never by what a seller pays us. Affiliate relationships are labeled on every entry."
+      />
+
+      <Callout tone="key">
+        How the order works: each option earns points only for things you can verify yourself (CLIA
+        lab, published price, disclosed markers, stated HSA/FSA eligibility, physician review).
+        Affiliate status is shown but contributes <strong>zero</strong> to the ranking.{' '}
+        <Link to="/methodology#ranking" className="underline">
+          Full ranking criteria
+        </Link>
+        .
+      </Callout>
+
+      {DATA_IS_PLACEHOLDER && (
+        <Callout tone="caution">
+          <strong>Pre-launch directory.</strong> Entries are placeholders pending verification against
+          each seller&apos;s live page. Treat scores and details as a demonstration of the method, not
+          current fact.
+        </Callout>
+      )}
+
+      <div className="mt-6 space-y-4">
+        {ranked.map(({ panel, score, reasons }, idx) => (
+          <Card key={panel.id} className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="flex gap-4">
+              <div className="grid h-10 w-10 flex-none place-items-center rounded-full bg-brand-wash font-serif text-lg font-semibold text-brand-dark">
+                {idx + 1}
+              </div>
+              <div>
+                <p className="font-serif text-lg font-semibold text-ink">{panel.name}</p>
+                <p className="text-sm text-ink-muted">{panel.seller}</p>
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
+                  {reasons.map((r) => (
+                    <li key={r} className="flex items-center gap-1.5">
+                      <span className="text-brand-dark" aria-hidden>
+                        ✓
+                      </span>
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+                {panel.notes && <p className="mt-2 max-w-xl text-sm text-ink-muted">{panel.notes}</p>}
+              </div>
+            </div>
+            <div className="flex flex-none items-center gap-4 md:flex-col md:items-end">
+              <div className="text-right">
+                <p className="font-serif text-2xl font-semibold text-ink">{score}</p>
+                <p className="text-xs text-ink-muted">transparency pts</p>
+              </div>
+              <div className="text-right">
+                <a
+                  href={panel.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow sponsored"
+                  className="font-medium text-brand-dark hover:underline"
+                >
+                  Visit ↗
+                </a>
+                {panel.affiliate && (
+                  <p className="text-[0.7rem] font-medium uppercase tracking-wide text-accent">
+                    Affiliate link
+                  </p>
+                )}
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <div className="mt-8">
+        <AffiliateDisclosure />
+      </div>
+    </Page>
+  )
+}
