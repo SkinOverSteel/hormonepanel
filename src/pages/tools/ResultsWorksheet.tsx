@@ -5,33 +5,21 @@ import { MedicalDisclaimer } from '../../components/Disclosure'
 import { MARKERS } from '../../data/markers'
 import { useSeo } from '../../lib/seo'
 
-interface Row {
-  markerId: string
-  value: string
-  flag: '' | 'low' | 'high' | 'ok'
-}
+import { parseWorksheetDraft, WORKSHEET_STORAGE_KEY, type WorksheetRow } from '../../lib/worksheetStorage'
 
-const STORAGE_KEY = 'hp_worksheet_v1'
-
-interface Saved {
-  rows: Row[]
-  symptoms: string
-  goal: string
-  when: string
-}
-
-function load(): Saved | null {
+function loadDraft() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? (JSON.parse(raw) as Saved) : null
+    return parseWorksheetDraft(localStorage.getItem(WORKSHEET_STORAGE_KEY))
   } catch {
     return null
   }
 }
 
 export function ResultsWorksheet() {
-  const initial = load()
-  const [rows, setRows] = useState<Row[]>(initial?.rows ?? [{ markerId: 'total-t', value: '', flag: '' }])
+  const [initial] = useState(loadDraft)
+  const [remember, setRemember] = useState(initial !== null)
+  const [storageError, setStorageError] = useState('')
+  const [rows, setRows] = useState<WorksheetRow[]>(initial?.rows ?? [{ markerId: 'total-t', value: '', flag: '' }])
   const [symptoms, setSymptoms] = useState(initial?.symptoms ?? '')
   const [goal, setGoal] = useState(initial?.goal ?? '')
   const [when, setWhen] = useState(initial?.when ?? '')
@@ -39,20 +27,44 @@ export function ResultsWorksheet() {
   useSeo({
     title: 'Results interpretation worksheet',
     description:
-      'Turn your hormone results and symptoms into a one-page summary to print or bring to a clinician. Everything stays in your browser; nothing is uploaded.',
+      'Turn your hormone results and symptoms into a one-page summary to print or bring to a clinician. Your entries stay in the worksheet unless you choose to save a draft on this device.',
     path: '/tools/results-worksheet',
   })
 
   useEffect(() => {
+    if (!remember) return
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ rows, symptoms, goal, when }))
+      localStorage.setItem(WORKSHEET_STORAGE_KEY, JSON.stringify({ rows, symptoms, goal, when }))
     } catch {
-      /* storage unavailable — worksheet still works for this session */
+      setStorageError('Your browser could not save this draft.')
     }
-  }, [rows, symptoms, goal, when])
+  }, [remember, rows, symptoms, goal, when])
+
+  useEffect(() => {
+    function stopSavingRemovedDraft(event: StorageEvent) {
+      if (event.newValue === null && (event.key === WORKSHEET_STORAGE_KEY || event.key === null)) {
+        setRemember(false)
+      }
+    }
+    window.addEventListener('storage', stopSavingRemovedDraft)
+    return () => window.removeEventListener('storage', stopSavingRemovedDraft)
+  }, [])
+
+  function updateRemember(checked: boolean) {
+    setStorageError('')
+    if (!checked) {
+      try {
+        localStorage.removeItem(WORKSHEET_STORAGE_KEY)
+      } catch {
+        setStorageError('Your browser could not remove the saved draft.')
+        return
+      }
+    }
+    setRemember(checked)
+  }
 
   const addRow = () => setRows((r) => [...r, { markerId: 'shbg', value: '', flag: '' }])
-  const update = (i: number, patch: Partial<Row>) =>
+  const update = (i: number, patch: Partial<WorksheetRow>) =>
     setRows((r) => r.map((row, j) => (j === i ? { ...row, ...patch } : row)))
   const remove = (i: number) => setRows((r) => r.filter((_, j) => j !== i))
 
@@ -72,11 +84,25 @@ export function ResultsWorksheet() {
           is a focused conversation — not a diagnosis you make yourself.
         </p>
 
-        <Callout tone="key">
-          <span className="print:hidden">
-            Everything stays in your browser (saved locally so you can come back). Nothing is uploaded.
-          </span>
-        </Callout>
+        <div className="print:hidden">
+          <Callout tone="key">
+            <label className="flex min-h-10 items-center gap-2 font-medium">
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(event) => updateRemember(event.target.checked)}
+                className="h-4 w-4 accent-brand"
+                aria-describedby="worksheet-storage-note"
+              />
+              Save a draft in this browser
+            </label>
+            <p id="worksheet-storage-note" className="mt-1">
+              Your entries stay on this device. Turn saving off to remove the saved copy while you
+              continue working. Anyone using this browser profile may be able to see a saved draft.
+            </p>
+            {storageError && <p role="status" className="mt-2 font-semibold">{storageError}</p>}
+          </Callout>
+        </div>
 
         <section className="mt-6 print:hidden">
           <h2 className="mb-2 font-serif text-lg font-semibold text-ink">1. Your results</h2>
@@ -102,7 +128,7 @@ export function ResultsWorksheet() {
                 />
                 <select
                   value={row.flag}
-                  onChange={(e) => update(i, { flag: e.target.value as Row['flag'] })}
+                  onChange={(e) => update(i, { flag: e.target.value as WorksheetRow['flag'] })}
                   className="rounded-lg border border-line bg-paper px-2 py-2 text-sm"
                 >
                   <option value="">flag…</option>
