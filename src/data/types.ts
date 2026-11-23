@@ -1,3 +1,5 @@
+import type { SourceId } from './sources'
+
 // Shared domain types for hormonepanel.
 //
 // Evidence grading is deliberately coarse and transparent. It describes how
@@ -133,11 +135,12 @@ export interface Article {
   relatedMarkers?: string[]
 }
 
-export type ArticleBlock =
+export type ArticleBlock = (
   | { type: 'p'; text: string }
-  | { type: 'h2'; text: string }
-  | { type: 'h3'; text: string }
+  | { type: 'h2'; id: string; text: string }
+  | { type: 'h3'; id: string; text: string }
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: string[] }
   | { type: 'callout'; tone: 'note' | 'caution' | 'key'; text: string }
   | { type: 'grade'; grade: EvidenceGrade; claim: string }
+) & { sources?: SourceId[] }

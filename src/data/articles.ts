@@ -9,7 +9,7 @@ export const ARTICLES: Article[] = [
       'A calm, order-of-operations way to read a hormone report without spiraling — what to look at first, what the ranges do and don’t tell you, and what to bring to a clinician.',
     grade: 'A',
     readMinutes: 7,
-    updated: '2025-11-01',
+    updated: '2026-11-23',
     relatedMarkers: ['total-t', 'shbg', 'free-t', 'tsh', 'estradiol'],
     body: [
       {
@@ -21,29 +21,31 @@ export const ARTICLES: Article[] = [
         type: 'p',
         text: 'A hormone panel can look like a wall of numbers with scary red flags. Most of the panic comes from two misunderstandings: what a "reference range" actually is, and how much a single draw can swing. Start here.',
       },
-      { type: 'h2', text: 'First: the reference range is not a goal' },
+      { type: 'h2', id: 'reference-ranges', text: 'First: the reference range is not a goal' },
       {
         type: 'p',
-        text: 'The range printed next to each result usually represents the middle 95% of some reference population — often not people your age, and not a definition of "healthy." Being inside it is not a gold star, and being slightly outside it is not automatically a disease. Trends and symptoms matter more than a single value brushing a boundary.',
+        text: 'Use the reference range printed on your own report. Labs can use different methods and ranges. Healthy people can have results outside the range, and a result inside it can still need follow-up if you have symptoms.',
+        sources: ['lab-results'],
       },
       {
         type: 'grade',
         grade: 'A',
         claim:
-          'Clinical hormone diagnoses depend on symptoms plus confirmed, appropriately timed labs — not a lone out-of-range flag.',
+          'A lab value is one part of the clinical picture. For example, diagnosing testosterone deficiency in men requires compatible symptoms or signs and consistently low testosterone.',
+        sources: ['lab-results', 'testosterone-guideline'],
       },
-      { type: 'h2', text: 'Second: one draw is a snapshot, not the truth' },
+      { type: 'h2', id: 'collection-timing', text: 'Second: one draw is a snapshot, not the truth' },
       {
         type: 'p',
         text: 'Testosterone is highest in the morning and varies day to day; LH and FSH pulse; cortisol follows a steep daily rhythm; many female markers only mean something at a specific point in the cycle. If your result was collected at the wrong time, it may be more noise than signal.',
       },
-      { type: 'h3', text: 'A sensible reading order' },
+      { type: 'h3', id: 'reading-order', text: 'A sensible reading order' },
       {
         type: 'ol',
         items: [
           'Note the collection time and whether you fasted. Morning and fasting is standard for testosterone.',
           'Look at testosterone together with SHBG, not alone — SHBG changes what the total number means.',
-          'Check TSH to rule thyroid in or out, since it mimics hormone symptoms.',
+          'Ask whether thyroid testing makes sense if your symptoms overlap.',
           'Treat anything borderline as "repeat and confirm," not "diagnose."',
           'Write down your actual symptoms next to the numbers. That pairing is what a clinician needs.',
         ],
@@ -67,14 +69,14 @@ export const ARTICLES: Article[] = [
       'Broad "comprehensive" panels sound responsible and often are not. When more markers help, when they just add cost and false alarms, and how to decide.',
     grade: 'B',
     readMinutes: 6,
-    updated: '2025-11-01',
+    updated: '2026-11-23',
     relatedMarkers: ['free-t3', 'cortisol', 'amh', 'dhea-s'],
     body: [
       {
         type: 'p',
         text: 'More markers feel safer. In practice, testing hormones with no specific question is one of the easiest ways to generate confusing, borderline, and incidental results that lead nowhere — or lead to more tests.',
       },
-      { type: 'h2', text: 'The case for a broad panel' },
+      { type: 'h2', id: 'when-a-broad-panel-may-help', text: 'The case for a broad panel' },
       {
         type: 'ul',
         items: [
@@ -83,12 +85,12 @@ export const ARTICLES: Article[] = [
           'You are mapping a known condition over time with guidance.',
         ],
       },
-      { type: 'h2', text: 'The case against (most of the time)' },
+      { type: 'h2', id: 'when-a-targeted-test-makes-sense', text: 'The case against (most of the time)' },
       {
         type: 'ul',
         items: [
-          'No symptoms, just curiosity — the base rate of findings that change anything is low.',
-          'The panel pads the marker count with low-yield tests (random cortisol, free T3, untimed progesterone) to look comprehensive.',
+          'If you feel well, ask what a result would change before paying for a broad panel.',
+          'Extra markers may add cost when they do not address the question or require a specific collection time.',
           'Every added marker is another chance at a borderline flag that costs you worry and money to chase.',
         ],
       },
@@ -96,7 +98,8 @@ export const ARTICLES: Article[] = [
         type: 'grade',
         grade: 'C',
         claim:
-          'Broad consumer "wellness" hormone panels improve outcomes in asymptomatic people. Evidence is weak; the main documented effect is more downstream testing.',
+          'The value of testing depends on the clinical question. For example, the USPSTF found insufficient evidence to judge the benefits and harms of thyroid screening in nonpregnant adults without symptoms. This recommendation addresses thyroid screening specifically.',
+        sources: ['thyroid-screening'],
       },
       {
         type: 'callout',
@@ -111,40 +114,40 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'mens-t-vs-broader-panel',
-    title: "Men's testosterone panel vs. a broader hormone panel",
-    entryPoint: 'Men’s testosterone panel vs. broader hormone panel',
+    title: "Evaluating low testosterone in men",
+    entryPoint: 'Low testosterone',
     summary:
       'What a focused testosterone workup should contain, and when it is worth widening to LH/FSH, prolactin, estradiol, and thyroid.',
     grade: 'A',
     readMinutes: 6,
-    updated: '2025-11-01',
+    updated: '2026-11-23',
     relatedMarkers: ['total-t', 'shbg', 'albumin', 'lh', 'fsh', 'estradiol', 'prolactin'],
     body: [
       {
         type: 'p',
-        text: 'If the question is "is my testosterone low and why," a surprising number of cheap "testosterone tests" cannot answer it, because they measure total testosterone alone.',
+        text: 'This guide covers evaluation for suspected testosterone deficiency in adult men. People using prescribed hormones may have different monitoring goals. Discuss timing and interpretation with the clinician managing your treatment.',
       },
-      { type: 'h2', text: 'A defensible men’s testosterone panel' },
+      { type: 'h2', id: 'initial-testosterone-workup', text: 'A defensible men’s testosterone panel' },
       {
         type: 'ul',
         items: [
           'Total testosterone — morning, fasting, confirmed on a second day if low.',
-          'SHBG and albumin — so free/bioavailable testosterone can be calculated accurately.',
-          'LH and FSH — to tell a testicular cause from a pituitary/brain cause.',
+          'SHBG and albumin when a calculated free testosterone result would help interpret total testosterone.',
+          'LH and FSH after low testosterone is confirmed, to help distinguish testicular from pituitary or hypothalamic causes.',
         ],
       },
       {
         type: 'grade',
         grade: 'A',
         claim:
-          'Confirming low testosterone requires a repeat morning draw, and SHBG helps interpret borderline totals.',
+          'The Endocrine Society recommends repeating a low morning fasting total testosterone result. Free testosterone can help when total testosterone is near the lower limit or a condition alters SHBG.',
+        sources: ['testosterone-guideline'],
       },
-      { type: 'h2', text: 'When to widen the panel' },
+      { type: 'h2', id: 'when-to-add-tests', text: 'When to widen the panel' },
       {
         type: 'ul',
         items: [
-          'Prolactin if libido is low or totals are unexpectedly low (a pituitary cause).',
-          'Sensitive estradiol if on or considering testosterone therapy.',
+          'Prolactin may help when results suggest a pituitary or hypothalamic cause.',
           'TSH if fatigue or mood symptoms could be thyroid.',
           'A PSA baseline is a safety/shared-decision item, not a hormone question.',
         ],
@@ -152,47 +155,51 @@ export const ARTICLES: Article[] = [
       {
         type: 'callout',
         tone: 'caution',
-        text: 'Beware the "direct free testosterone" (analog) assay — it is cheap and unreliable. Prefer calculated free T (needs SHBG + albumin) or equilibrium dialysis.',
+        text: 'For free testosterone, the Endocrine Society recommends equilibrium dialysis or a validated calculation using total testosterone, SHBG and albumin. The guideline advises against direct analog immunoassays.',
+        sources: ['testosterone-guideline'],
       },
     ],
   },
   {
     slug: 'womens-cycle-perimenopause-panels',
-    title: "Women's, cycle, and perimenopause panels",
-    entryPoint: 'Women’s / cycle / perimenopause panels',
+    title: "Cycle, perimenopause and menopause testing",
+    entryPoint: 'Cycle changes or perimenopause',
     summary:
-      'Why timing dominates female hormone testing, what FSH/estradiol can and cannot tell you about menopause, and where AMH is oversold.',
+      'How cycle stage affects testing, when labs can help assess menopause, and what AMH can tell you.',
     grade: 'B',
     readMinutes: 7,
-    updated: '2025-11-01',
+    updated: '2026-11-23',
     relatedMarkers: ['fsh', 'lh', 'estradiol', 'progesterone', 'amh', 'tsh'],
     body: [
       {
         type: 'callout',
         tone: 'key',
-        text: 'For most female hormone markers, when you draw the blood matters as much as the result. An untimed panel can be nearly uninterpretable.',
+        text: 'If you have menstrual cycles, tell your clinician which cycle day the sample was taken and whether you use hormonal contraception or hormone therapy. These details can affect how results are interpreted.',
       },
       {
         type: 'p',
-        text: 'Across a menstrual cycle, estrogen, LH, FSH, and progesterone move dramatically. A kit that ignores timing — or that you take on a convenient day — can produce numbers that look abnormal but only reflect the calendar.',
+        text: 'Across a menstrual cycle, estrogen, LH, FSH, and progesterone move dramatically. Use the timing instructions for the specific test and question.',
       },
-      { type: 'h2', text: 'Perimenopause and menopause' },
+      { type: 'h2', id: 'perimenopause-and-menopause', text: 'Perimenopause and menopause' },
       {
         type: 'p',
-        text: 'Menopause is primarily a clinical diagnosis based on symptoms and cycle history. FSH and estradiol can support the picture, but a single FSH in perimenopause bounces around and often will not give a clean answer.',
+        text: 'NICE recommends identifying perimenopause or menopause without lab tests in otherwise healthy people aged 45 or older with typical symptoms. It recommends considering FSH for people aged 40 to 45 with symptoms and cycle changes, or when menopause is suspected before age 40.',
+        sources: ['menopause-guideline'],
       },
       {
         type: 'grade',
         grade: 'B',
         claim:
-          'FSH/estradiol support a menopause assessment but do not replace the clinical history, especially during perimenopause when values fluctuate.',
+          'For people aged 45 or older with typical menopause symptoms, symptoms and cycle history usually guide identification without hormone tests.',
+        sources: ['menopause-guideline'],
       },
-      { type: 'h2', text: 'AMH: useful, but not an "egg timer"' },
+      { type: 'h2', id: 'amh-and-ovarian-reserve', text: 'AMH: useful, but not an "egg timer"' },
       {
         type: 'grade',
         grade: 'C',
         claim:
-          'AMH predicts the timing of menopause or your personal fertility. It estimates ovarian reserve (quantity), not whether or when you can conceive.',
+          'AMH can help estimate ovarian reserve and response to ovarian stimulation. It is a poor predictor of unassisted pregnancy and should not be used as a general fertility test.',
+        sources: ['ovarian-reserve'],
       },
       {
         type: 'callout',
@@ -209,32 +216,33 @@ export const ARTICLES: Article[] = [
       'Thyroid problems masquerade as hormone problems. How to screen sensibly without paying for low-yield thyroid add-ons.',
     grade: 'A',
     readMinutes: 5,
-    updated: '2025-11-01',
+    updated: '2026-11-23',
     relatedMarkers: ['tsh', 'free-t4', 'free-t3'],
     body: [
       {
         type: 'p',
         text: 'Fatigue, low libido, weight change, and mood shifts are exactly where thyroid and sex-hormone symptoms overlap. Screening the thyroid alongside a hormone panel is reasonable — but how you do it matters for cost.',
       },
-      { type: 'h2', text: 'TSH does most of the work' },
+      { type: 'h2', id: 'when-to-start-with-tsh', text: 'TSH does most of the work' },
       {
         type: 'grade',
         grade: 'A',
         claim:
-          'For screening, a normal TSH makes meaningful thyroid disease unlikely; routinely adding free T4/T3 up front rarely changes the result.',
+          'When thyroid dysfunction is suspected in an adult and there is no suspicion of a pituitary cause, NICE recommends starting with TSH. If a pituitary cause is suspected, measure both TSH and free T4.',
+        sources: ['thyroid-guideline'],
       },
       {
         type: 'ul',
         items: [
           'Start with TSH.',
-          'Add free T4 if TSH is abnormal or there is a specific reason.',
-          'Free T3 is largely a low-yield add-on for screening, despite heavy marketing.',
+          'If TSH is high, add free T4. If TSH is low, add free T4 and free T3.',
+          'Ask whether there is a specific reason to measure free T3 upfront.',
         ],
       },
       {
         type: 'callout',
         tone: 'caution',
-        text: 'Panels that lead with free T3 and "reverse T3" are usually selling a story, not a screen. Normal TSH already answers the common question.',
+        text: 'A normal TSH alone does not rule out a pituitary cause. Mention any known pituitary condition when discussing which thyroid tests to order.',
       },
     ],
   },
@@ -246,25 +254,27 @@ export const ARTICLES: Article[] = [
       'There is no clinical definition of a "full" or "comprehensive" hormone panel. The word is marketing. Here is how to read it.',
     grade: 'A',
     readMinutes: 5,
-    updated: '2025-11-01',
+    updated: '2026-11-23',
     body: [
       {
         type: 'p',
-        text: 'Two panels both called "comprehensive" can share almost no markers, use different testosterone assays, and differ threefold in price. The label is a sales word, not a standard.',
+        text: 'Labcorp’s Comprehensive Testosterone Test measures total testosterone, SHBG and albumin and calculates free testosterone. Marek’s Total Health Panel uses the same “comprehensive” label for a wider set of tests. The names alone tell you little about what you get.',
+        sources: ['labcorp-panel', 'marek-panel'],
       },
       {
         type: 'grade',
         grade: 'A',
+        sources: ['labcorp-panel', 'marek-panel'],
         claim:
-          'There is no standardized, clinically agreed definition of a "full" or "comprehensive" hormone panel. Contents are set by each seller.',
+          'Sellers can use “comprehensive” for panels that cover very different sets of markers. Compare the published contents before ordering.',
       },
-      { type: 'h2', text: 'How to translate the marketing' },
+      { type: 'h2', id: 'how-to-read-a-panel-listing', text: 'How to translate the marketing' },
       {
         type: 'ul',
         items: [
           '"Comprehensive" → count the markers yourself against your actual concern.',
           '"Advanced" → often means more low-yield add-ons, not better assays.',
-          '"Doctor-reviewed" → a template review, usually not a relationship or a plan.',
+          '"Doctor-reviewed" → ask whether the service includes interpretation, follow-up, or both.',
           '"Optimization" → a values framework that may not match clinical targets.',
         ],
       },
