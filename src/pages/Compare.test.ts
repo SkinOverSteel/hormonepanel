@@ -12,6 +12,18 @@ function renderComparison(query: string) {
 }
 
 describe('comparison links', () => {
+  it('links the featured comparison to the matching side-by-side panels', () => {
+    const feature = renderComparison('').match(/<section id="perimenopause-comparison"[\s\S]*?<\/section>/)?.[0]
+    expect(feature).toContain('panel=quest-menopause&amp;panel=labcorp-menopause#side-by-side')
+    expect(feature).toContain('https://www.questhealth.com/product/menopause-perimenopause-assessment-test-panel/12570M.html')
+    expect(feature).toContain('https://www.ondemand.labcorp.com/lab-tests/menopause-test')
+
+    const selected = renderComparison('concern=perimenopause&panel=quest-menopause&panel=labcorp-menopause')
+    const table = selected.match(/<table[\s\S]*?<\/table>/)?.[0]
+    expect(table).toContain('$161')
+    expect(table).toContain('$139')
+  })
+
   it('shows selected panels even when the listing filters hide them', () => {
     const html = renderComparison('concern=perimenopause&panel=quest-total-t&panel=labcorp-total-t')
     const table = html.match(/<table[\s\S]*?<\/table>/)?.[0]

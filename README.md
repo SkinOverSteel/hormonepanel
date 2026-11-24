@@ -73,16 +73,19 @@ Serve extensionless URLs from the matching HTML files and use `404.html` for mis
 
 Educational use only. Not medical advice.
 
-### Regenerate homepage images
+### Regenerate content images
 
-Place the untracked originals `hormone-report-review.png` and
-`lab-listing-review.png` in `assets/img/source/`, then run
+Place the untracked originals `hormone-report-review.png`,
+`lab-listing-review.png`, and `perimenopause-comparison.png` in
+`assets/img/source/`, then run
 `npm run images:optimize`. The script reports dimensions and byte sizes for all
-AVIF and WebP variants, and fails if a variant exceeds its budget.
+AVIF and WebP variants, and fails if a variant exceeds its budget. To regenerate
+only one image, pass its name after the revision, for example
+`npm run images:optimize -- v1 perimenopause-comparison`.
 
 For changed originals or encoder settings, run
 `npm run images:optimize -- v2` with the next unused revision and update the
-image URLs in `src/pages/Home.tsx` to match. Commit the optimized outputs.
+image URLs on the corresponding page to match. Commit the optimized outputs.
 Vercel and Netlify serve `/assets/` with one-year immutable caching, so each
 revision gets new URLs. Clean production builds use the committed variants.
 
