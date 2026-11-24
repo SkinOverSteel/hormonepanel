@@ -46,22 +46,33 @@ const LISTING_EXAMPLE = DATA_IS_PLACEHOLDER
   ? undefined
   : PANELS.find(({ id, affiliate }) => id === 'quest-total-t' && !affiliate)
 
+const IMAGE_WIDTHS = [480, 800, 1200, 1920]
+const IMAGE_ROOT = '/assets/img/optimized'
+
+function imageSrcSet(name: string, format: 'avif' | 'webp') {
+  return IMAGE_WIDTHS.map((width) => `${IMAGE_ROOT}/${name}-v1-${width}.${format} ${width}w`).join(', ')
+}
+
 function ListingReviewFigure() {
   const listing = LISTING_EXAMPLE
 
   return (
     <figure className="flex min-w-0 flex-col overflow-hidden border-t border-white/[0.15] bg-paper md:border-l md:border-t-0">
-      <img
-        src="/images/listing-source-review-540.webp"
-        srcSet="/images/listing-source-review-540.webp 540w, /images/listing-source-review-1080.webp 1080w"
-        sizes="(min-width: 72rem) 500px, (min-width: 48rem) 45vw, calc(100vw - 2rem)"
-        alt=""
-        width={1080}
-        height={540}
-        loading="lazy"
-        decoding="async"
-        className="aspect-[2/1] w-full object-cover"
-      />
+      <picture className="block">
+        <source type="image/avif" srcSet={imageSrcSet('lab-listing-review', 'avif')}
+          sizes="(min-width: 72rem) 500px, (min-width: 48rem) 45vw, calc(100vw - 2rem)" />
+        <img
+          src={`${IMAGE_ROOT}/lab-listing-review-v1-480.webp`}
+          srcSet={imageSrcSet('lab-listing-review', 'webp')}
+          sizes="(min-width: 72rem) 500px, (min-width: 48rem) 45vw, calc(100vw - 2rem)"
+          alt="Two lab-test listing sheets and a pencil above a Quest Health testosterone test example"
+          width={1200}
+          height={600}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[2/1] w-full object-cover"
+        />
+      </picture>
       {listing && (
         <figcaption className="flex flex-1 flex-col p-5 sm:p-7">
           <p className="text-sm font-medium text-brand-dark">Example from our comparison</p>
@@ -139,13 +150,21 @@ export function Home() {
             </div>
           </div>
           <figure className="overflow-hidden rounded-2xl border border-white/[0.15] bg-editorial shadow-xl">
-            <img
-              src="/images/lab-report-review.webp"
-              alt="A person reviewing an example lab report at a desk"
-              width={1080}
-              height={720}
-              className="aspect-[3/2] w-full object-cover"
-            />
+            <picture className="block">
+              <source type="image/avif" srcSet={imageSrcSet('hormone-report-review', 'avif')}
+                sizes="(min-width: 72rem) 507px, (min-width: 64rem) 46vw, calc(100vw - 2rem)" />
+              <img
+                src={`${IMAGE_ROOT}/hormone-report-review-v1-800.webp`}
+                srcSet={imageSrcSet('hormone-report-review', 'webp')}
+                sizes="(min-width: 72rem) 507px, (min-width: 64rem) 46vw, calc(100vw - 2rem)"
+                alt="Illustration of a person reviewing hormone blood test results at a desk"
+                width={1200}
+                height={800}
+                loading="eager"
+                {...{ fetchpriority: 'high' }}
+                className="aspect-[3/2] w-full object-cover"
+              />
+            </picture>
           </figure>
         </div>
       </section>
