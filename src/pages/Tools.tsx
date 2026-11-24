@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { Page, PageHeader, Card } from '../components/ui'
-import { MedicalDisclaimer } from '../components/Disclosure'
 import { useSeo } from '../lib/seo'
 
 const TOOLS = [
@@ -50,9 +49,6 @@ export function Tools() {
         title="Browser-only tools"
         lead="Practical tools that run entirely in your browser. Nothing you enter is sent anywhere, stored on a server, or tied to you. They help you prepare, check, and interpret — they do not diagnose."
       />
-      <div className="mb-10">
-        <MedicalDisclaimer />
-      </div>
       <div className="grid gap-5 md:grid-cols-2">
         {TOOLS.map((t) => (
           <Card key={t.to} className="flex flex-col">
