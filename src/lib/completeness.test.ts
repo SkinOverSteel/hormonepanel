@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { analyzeCompleteness } from './completeness'
+import { analyzeCompleteness, analyzePanelForConcern } from './completeness'
 
 const concern = {
   coreMarkers: ['total-t', 'shbg', 'lh'],
@@ -58,5 +58,27 @@ describe('analyzeCompleteness', () => {
   it('preserves core marker order from the concern, not selection order', () => {
     const r = analyzeCompleteness(concern, new Set(['lh', 'total-t']))
     expect(r.coreHave).toEqual(['total-t', 'lh'])
+  })
+})
+
+describe('analyzePanelForConcern', () => {
+  it('computes cost per relevant marker including requiredFeeUsd', () => {
+    const r = analyzePanelForConcern(
+      { markers: ['total-t', 'shbg', 'psa'], priceUsd: 69, requiredFeeUsd: 6 },
+      concern,
+    )
+    expect(r.relevantCount).toBe(2)
+    expect(r.costPerRelevantMarker).toBe(38) // 75 / 2 = 37.5 -> 38
+    expect(r.coreMissing).toEqual(['lh'])
+    expect(r.extras).toEqual(['psa'])
+  })
+
+  it('returns null costPerRelevantMarker when priceUsd is null or no relevant markers', () => {
+    expect(
+      analyzePanelForConcern({ markers: ['total-t'], priceUsd: null }, concern).costPerRelevantMarker,
+    ).toBeNull()
+    expect(
+      analyzePanelForConcern({ markers: ['psa'], priceUsd: 99 }, concern).costPerRelevantMarker,
+    ).toBeNull()
   })
 })

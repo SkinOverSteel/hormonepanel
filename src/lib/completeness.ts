@@ -1,4 +1,4 @@
-import type { ConcernProfile } from '../data/types'
+import type { ConcernProfile, Panel } from '../data/types'
 
 // Pure logic behind the Panel completeness checker (see pages/tools/PanelCompleteness).
 //
@@ -20,6 +20,13 @@ export interface CompletenessAnalysis {
   coverage: number
 }
 
+export interface PanelConcernAnalysis extends CompletenessAnalysis {
+  /** Number of core + supporting markers included in the panel for this concern. */
+  relevantCount: number
+  /** Listed total (priceUsd + requiredFeeUsd) divided by relevantCount, rounded to nearest USD. Null if price is unpublished or relevantCount is 0. */
+  costPerRelevantMarker: number | null
+}
+
 export function analyzeCompleteness(
   concern: Pick<ConcernProfile, 'coreMarkers' | 'supportingMarkers'>,
   selected: ReadonlySet<string>,
@@ -34,4 +41,16 @@ export function analyzeCompleteness(
     ? Math.round((coreHave.length / concern.coreMarkers.length) * 100)
     : 0
   return { coreHave, coreMissing, supportHave, extras, coverage }
+}
+
+export function analyzePanelForConcern(
+  panel: Pick<Panel, 'markers' | 'priceUsd' | 'requiredFeeUsd'>,
+  concern: Pick<ConcernProfile, 'coreMarkers' | 'supportingMarkers'>,
+): PanelConcernAnalysis {
+  const base = analyzeCompleteness(concern, new Set(panel.markers))
+  const relevantCount = base.coreHave.length + base.supportHave.length
+  const totalUsd = panel.priceUsd !== null ? panel.priceUsd + (panel.requiredFeeUsd ?? 0) : null
+  const costPerRelevantMarker =
+    totalUsd !== null && relevantCount > 0 ? Math.round(totalUsd / relevantCount) : null
+  return { ...base, relevantCount, costPerRelevantMarker }
 }
