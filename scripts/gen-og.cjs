@@ -1,24 +1,12 @@
-// Renders scripts/og-template.html to public/og-image.png (1200x630) using the
-// pre-installed Chromium via Playwright. Run with: npm run og
-const { chromium } = require('playwright')
+// Export the SVG artwork as a PNG for social crawlers.
 const { resolve } = require('node:path')
-const { pathToFileURL } = require('node:url')
+const sharp = require('sharp')
 
-;(async () => {
-  const root = resolve(__dirname, '..')
-  const template = pathToFileURL(resolve(__dirname, 'og-template.html')).href
-  const out = resolve(root, 'public/og-image.png')
-
-  const browser = await chromium.launch()
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
-  await page.goto(template, { waitUntil: 'networkidle' })
-  // ensure webfonts are fully applied before snapshot
-  await page.evaluate(() => document.fonts.ready)
-  await page.waitForTimeout(300)
-  await page.screenshot({ path: out, clip: { x: 0, y: 0, width: 1200, height: 630 } })
-  await browser.close()
-  console.log('gen-og: wrote', out)
-})().catch((e) => {
-  console.error(e)
-  process.exit(1)
-})
+sharp(resolve(__dirname, 'og-template.svg'))
+  .png({ palette: true, colours: 96, dither: 0 })
+  .toFile(resolve(__dirname, '../public/og-image.png'))
+  .then(({ width, height, size }) => console.log(`gen-og: ${width}×${height}, ${size} bytes`))
+  .catch((error) => {
+    console.error(error)
+    process.exitCode = 1
+  })
