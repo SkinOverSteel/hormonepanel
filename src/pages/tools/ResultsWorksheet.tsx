@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Page, Callout } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
-import { MARKERS } from '../../data/markers'
+import { MARKERS, markerName } from '../../data/markers'
+import { CONCERNS_BY_ID } from '../../data/concerns'
 import { useSeo } from '../../lib/seo'
 
 import { parseWorksheetDraft, WORKSHEET_STORAGE_KEY, type WorksheetRow } from '../../lib/worksheetStorage'
@@ -16,12 +17,28 @@ function loadDraft() {
 }
 
 export function ResultsWorksheet() {
+  const [params] = useSearchParams()
+  const concernParam = params.get('concern') ?? ''
+  const missingIds = useMemo(
+    () => (params.get('missing') ?? '').split(',').filter(Boolean),
+    [params],
+  )
+  const haveIds = useMemo(
+    () => (params.get('have') ?? '').split(',').filter(Boolean),
+    [params],
+  )
+  const activeConcern = concernParam ? CONCERNS_BY_ID[concernParam] : undefined
+
   const [initial] = useState(loadDraft)
   const [remember, setRemember] = useState(initial !== null)
   const [storageError, setStorageError] = useState('')
-  const [rows, setRows] = useState<WorksheetRow[]>(initial?.rows ?? [{ markerId: 'total-t', value: '', flag: '' }])
+  const [rows, setRows] = useState<WorksheetRow[]>(() => {
+    if (initial?.rows) return initial.rows
+    if (haveIds.length > 0) return haveIds.map((markerId) => ({ markerId, value: '', flag: '' }))
+    return [{ markerId: 'total-t', value: '', flag: '' }]
+  })
   const [symptoms, setSymptoms] = useState(initial?.symptoms ?? '')
-  const [goal, setGoal] = useState(initial?.goal ?? '')
+  const [goal, setGoal] = useState(initial?.goal ?? (activeConcern ? `Evaluate ${activeConcern.label.toLowerCase()}` : ''))
   const [when, setWhen] = useState(initial?.when ?? '')
 
   useSeo({
@@ -79,6 +96,29 @@ export function ResultsWorksheet() {
         <h1 className="mt-4 text-3xl font-semibold text-ink md:text-4xl">
           Results interpretation worksheet
         </h1>
+        {(activeConcern || missingIds.length > 0) && (
+          <div className="mt-5 rounded-xl border border-line bg-surface p-4 text-sm">
+            <p className="font-semibold text-ink">
+              Tailored questions for your clinician
+              {activeConcern ? ` (${activeConcern.label})` : ''}
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
+              {missingIds.length > 0 && (
+                <li>
+                  Ask whether adding{' '}
+                  <span className="font-medium text-ink">
+                    {missingIds.map(markerName).join(', ')}
+                  </span>{' '}
+                  would help complete the picture.
+                </li>
+              )}
+              {haveIds.includes('free-t') && (
+                <li>Confirm whether free testosterone was calculated from SHBG + albumin or measured by direct immunoassay.</li>
+              )}
+              <li>Confirm whether collection timing (morning/fasting or cycle day) matched what these markers require.</li>
+            </ul>
+          </div>
+        )}
         <p className="mt-4 text-lg leading-relaxed text-ink-soft print:hidden">
           Pull your numbers and symptoms into one page you can print or hand to a clinician. The point
           is a focused conversation — not a diagnosis you make yourself.

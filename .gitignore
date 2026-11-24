@@ -17,3 +17,4 @@ yarn-error.log*
 
 # Unpublished image originals
 /assets/img/source/
+.vercel
