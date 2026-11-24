@@ -6,6 +6,7 @@ import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
 import { CONCERNS } from '../data/concerns'
 import { markerName } from '../data/markers'
 import { assessAssay } from '../lib/assay'
+import { analyzePanelForConcern } from '../lib/completeness'
 import { AssayBadge } from '../components/AssayBadge'
 import { useSeo } from '../lib/seo'
 import { panelPriceLabel } from '../lib/panelPrice'
@@ -102,11 +103,41 @@ function PerimenopauseComparison() {
   )
 }
 
-function SideBySide({ panels, remove }: { panels: Panel[]; remove: (id: string) => void }) {
+function SideBySide({
+  panels,
+  remove,
+  activeConcern,
+}: {
+  panels: Panel[]
+  remove: (id: string) => void
+  activeConcern?: (typeof CONCERNS)[number]
+}) {
   const markers = [...new Set(panels.flatMap((panel) => panel.markers))]
   const shared = markers.filter((marker) => panels.every((panel) => panel.markers.includes(marker)))
   const rows = [
     { label: 'Listed total', render: (panel: Panel) => <Price panel={panel} /> },
+    ...(activeConcern
+      ? [
+          {
+            label: `Cost / relevant marker (${activeConcern.label})`,
+            render: (panel: Panel) => {
+              const analysis = analyzePanelForConcern(panel, activeConcern)
+              return analysis.costPerRelevantMarker !== null
+                ? `$${analysis.costPerRelevantMarker} (${analysis.relevantCount} relevant)`
+                : 'N/A'
+            },
+          },
+          {
+            label: `Missing for ${activeConcern.label}`,
+            render: (panel: Panel) => {
+              const analysis = analyzePanelForConcern(panel, activeConcern)
+              return analysis.coreMissing.length > 0
+                ? analysis.coreMissing.map(markerName).join(', ')
+                : 'All core markers included'
+            },
+          },
+        ]
+      : []),
     { label: 'Collection', render: (panel: Panel) => panel.collection },
     { label: 'Turnaround', render: (panel: Panel) => panel.turnaround },
     {
@@ -185,11 +216,21 @@ export function Compare() {
     setParams(updated, { preventScrollReset: true })
   }
 
-  const concern = CONCERNS.find(({ id }) => id === params.get('concern'))?.id ?? 'all'
+  const activeConcern = CONCERNS.find(({ id }) => id === params.get('concern'))
+  const concern = activeConcern?.id ?? 'all'
   const collectionParam = params.get('collection')
   const assayParam = params.get('assay')
-  const collection = collectionParam === 'at-home' || collectionParam === 'lab' ? collectionParam : 'all'
-  const assay = assayParam === 'reference' || assayParam === 'disclosed' ? assayParam : 'all'
+  const collection =
+    collectionParam === 'lab' || collectionParam === 'finger-stick' || collectionParam === 'saliva'
+      ? collectionParam
+      : 'all'
+  const assay =
+    assayParam === 'reference' ||
+    assayParam === 'calculated-free-t' ||
+    assayParam === 'disclosed' ||
+    assayParam === 'undisclosed'
+      ? assayParam
+      : 'all'
 
   function setFilter(key: string, value: string) {
     const updated = new URLSearchParams(params)
@@ -207,12 +248,15 @@ export function Compare() {
 
   const rows = PANELS.filter((p) => {
     if (concern !== 'all' && !p.marketedFor.includes(concern)) return false
-    if (collection === 'at-home' && !p.collection.includes('home')) return false
     if (collection === 'lab' && !p.collection.includes('lab')) return false
+    if (collection === 'finger-stick' && !p.collection.includes('finger-stick')) return false
+    if (collection === 'saliva' && !p.collection.includes('saliva')) return false
     if (assay !== 'all') {
       const tier = assessAssay(p).tier
       if (assay === 'reference' && tier !== 'reference') return false
+      if (assay === 'calculated-free-t' && p.assay?.freeT !== 'calculated') return false
       if (assay === 'disclosed' && tier === 'undisclosed') return false
+      if (assay === 'undisclosed' && tier !== 'undisclosed') return false
     }
     return true
   })
@@ -260,8 +304,9 @@ export function Compare() {
             className="w-full rounded-lg border border-line bg-surface px-3 py-2 sm:w-auto"
           >
             <option value="all">Any method</option>
-            <option value="at-home">At-home</option>
-            <option value="lab">Lab draw</option>
+            <option value="lab">Lab blood draw</option>
+            <option value="finger-stick">At-home finger-stick</option>
+            <option value="saliva">Includes saliva</option>
           </select>
         </label>
         <label className="min-w-0 w-full text-sm sm:w-auto">
@@ -272,8 +317,10 @@ export function Compare() {
             className="w-full rounded-lg border border-line bg-surface px-3 py-2 sm:w-auto"
           >
             <option value="all">Any assay quality</option>
-            <option value="reference">Reference-grade only</option>
+            <option value="reference">Reference-grade (LC/MS)</option>
+            <option value="calculated-free-t">Calculated free T</option>
             <option value="disclosed">Discloses its methods</option>
+            <option value="undisclosed">Methods not disclosed</option>
           </select>
         </label>
         {filtersActive && (
@@ -312,7 +359,9 @@ export function Compare() {
           <a href="#side-by-side" className="py-2 text-sm font-semibold text-brand-dark underline">View comparison</a>
         )}
       </div>
-      {selected.length === 2 && <SideBySide panels={selected} remove={togglePanel} />}
+      {selected.length === 2 && (
+        <SideBySide panels={selected} remove={togglePanel} activeConcern={activeConcern} />
+      )}
 
       <p className="mb-3 text-sm text-ink-muted" role="status">
         {rows.length === 1 ? '1 panel' : `${rows.length} panels`} · Regular prices include listed required fees.
@@ -322,10 +371,16 @@ export function Compare() {
         {rows.map((p) => {
           const assessment = assessAssay(p)
           const isSelected = selected.some(({ id }) => id === p.id)
+          const concernAnalysis = activeConcern ? analyzePanelForConcern(p, activeConcern) : null
           return (
             <li key={p.id} className="flex min-w-0 flex-col rounded-xl border border-line bg-surface p-5">
-              <p className="text-sm text-ink-muted">{p.seller}</p>
-              <h2 className="mt-1 font-serif text-xl font-semibold text-ink">{p.name}</h2>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <p className="text-sm text-ink-muted">{p.seller}</p>
+                  <h2 className="mt-1 font-serif text-xl font-semibold text-ink">{p.name}</h2>
+                </div>
+                <AssayBadge tier={assessment.tier} label={assessment.label} />
+              </div>
               <label className="mt-2 flex min-h-10 w-fit items-center gap-2 text-sm text-ink-soft has-[:disabled]:text-ink-muted">
                 <input type="checkbox" checked={isSelected} disabled={!isSelected && selected.length === 2}
                   aria-label={`Compare ${p.name} by ${p.seller.split(' / ')[0]}`}
@@ -344,6 +399,28 @@ export function Compare() {
                   <dd><time dateTime={p.lastVerified}>{p.lastVerified}</time></dd>
                 </div>
               </dl>
+              {concernAnalysis && activeConcern && (
+                <div className="mt-3 rounded-lg border border-line bg-paper p-3 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-ink">
+                      {concernAnalysis.coreHave.length}/{activeConcern.coreMarkers.length} core markers
+                    </span>
+                    {concernAnalysis.costPerRelevantMarker !== null && (
+                      <span className="rounded-full bg-brand-wash px-2.5 py-0.5 text-xs font-semibold text-brand-dark">
+                        ${concernAnalysis.costPerRelevantMarker} / relevant marker
+                      </span>
+                    )}
+                  </div>
+                  {concernAnalysis.coreMissing.length > 0 ? (
+                    <p className="mt-1.5 text-ink-soft">
+                      <span className="font-medium text-ink">Missing for {activeConcern.label}:</span>{' '}
+                      {concernAnalysis.coreMissing.map(markerName).join(', ')}
+                    </p>
+                  ) : (
+                    <p className="mt-1.5 text-ink-soft">Covers all core markers for {activeConcern.label}.</p>
+                  )}
+                </div>
+              )}
               <h3 className="mt-4 text-sm font-semibold text-ink">Markers covered here</h3>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {p.markers.map((marker) => (

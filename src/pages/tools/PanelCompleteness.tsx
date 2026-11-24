@@ -5,12 +5,15 @@ import { MedicalDisclaimer } from '../../components/Disclosure'
 import { GradeBadge } from '../../components/GradeBadge'
 import { MARKERS, MARKERS_BY_ID } from '../../data/markers'
 import { CONCERNS, CONCERNS_BY_ID } from '../../data/concerns'
-import { analyzeCompleteness } from '../../lib/completeness'
+import { PANELS } from '../../data/panels'
+import { analyzeCompleteness, analyzePanelForConcern } from '../../lib/completeness'
+import { panelPriceLabel } from '../../lib/panelPrice'
 import { useSeo } from '../../lib/seo'
 
 export function PanelCompleteness() {
   const [concernId, setConcernId] = useState(CONCERNS[0].id)
   const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [panelId, setPanelId] = useState<string>('')
 
   useSeo({
     title: 'Panel completeness checker',
@@ -20,16 +23,23 @@ export function PanelCompleteness() {
   })
 
   const concern = CONCERNS_BY_ID[concernId]
+  const selectedPanel = PANELS.find((p) => p.id === panelId)
 
-  const toggle = (id: string) =>
+  const toggle = (id: string) => {
+    setPanelId('')
     setSelected((prev) => {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
       else next.add(id)
       return next
     })
+  }
 
   const analysis = useMemo(() => analyzeCompleteness(concern, selected), [concern, selected])
+  const panelAnalysis = useMemo(
+    () => (selectedPanel ? analyzePanelForConcern(selectedPanel, concern) : null),
+    [selectedPanel, concern],
+  )
 
   const relevantMarkers = MARKERS.filter(
     (m) => concern.sex === 'any' || m.relevantFor === 'any' || m.relevantFor === concern.sex,
@@ -78,6 +88,27 @@ export function PanelCompleteness() {
             </label>
             <p className="mt-2 text-sm text-ink-muted">{concern.description}</p>
 
+            <label className="mt-4 block text-sm">
+              <span className="mb-1 block font-medium text-ink">Pre-fill from a listed panel (optional)</span>
+              <select
+                value={panelId}
+                onChange={(e) => {
+                  const nextId = e.target.value
+                  setPanelId(nextId)
+                  const found = PANELS.find((p) => p.id === nextId)
+                  setSelected(found ? new Set(found.markers) : new Set())
+                }}
+                className="w-full rounded-lg border border-line bg-surface px-3 py-2"
+              >
+                <option value="">Custom marker selection</option>
+                {PANELS.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.seller.split(' / ')[0]} — {p.name} ({panelPriceLabel(p)})
+                  </option>
+                ))}
+              </select>
+            </label>
+
             <div className="mt-5">
               <p className="mb-2 text-sm font-medium text-ink">Markers in the panel</p>
               <div className="max-h-[22rem] space-y-1.5 overflow-y-auto rounded-lg border border-line bg-surface p-3">
@@ -123,6 +154,20 @@ export function PanelCompleteness() {
                 {analysis.coverage}%
               </span>
             </div>
+            {selectedPanel && panelAnalysis && (
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-paper px-3 py-2 text-sm">
+                <span className="text-ink-soft">
+                  {selectedPanel.seller.split(' / ')[0]} · {panelPriceLabel(selectedPanel)}
+                </span>
+                {panelAnalysis.costPerRelevantMarker !== null ? (
+                  <span className="rounded-full bg-brand-wash px-2.5 py-0.5 text-xs font-semibold text-brand-dark">
+                    ${panelAnalysis.costPerRelevantMarker} / relevant marker ({panelAnalysis.relevantCount} relevant)
+                  </span>
+                ) : (
+                  <span className="text-xs text-ink-muted">Cost/marker unavailable</span>
+                )}
+              </div>
+            )}
             <progress
               aria-label="Coverage for this concern"
               className="coverage-progress mt-2 block h-2 w-full overflow-hidden rounded-full"
