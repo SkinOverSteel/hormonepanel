@@ -4,6 +4,7 @@ import { Page } from '../components/ui'
 import { GuideCitation } from '../components/GuideCitation'
 import { SOURCES } from '../data/sources'
 import { GradeBadge } from '../components/GradeBadge'
+import { GRADE_META } from '../data/types'
 import { ArticleBody } from '../components/ArticleBody'
 import { MedicalDisclaimer } from '../components/Disclosure'
 import { ARTICLES_BY_SLUG } from '../data/articles'
@@ -68,6 +69,24 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
           {article.title}
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">{article.summary}</p>
+
+        <section
+          aria-label="Evidence grade summary"
+          className="mt-6 rounded-xl border border-line bg-surface p-4 text-sm"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <GradeBadge grade={article.grade} />
+              <span className="font-semibold text-ink">
+                Overall guide evidence: {GRADE_META[article.grade].label}
+              </span>
+            </div>
+            <Link to="/methodology#grades" className="text-brand-dark hover:underline">
+              How we grade A–D →
+            </Link>
+          </div>
+          <p className="mt-2 text-ink-soft">{GRADE_META[article.grade].blurb}</p>
+        </section>
 
         <GuideCitation key={article.slug} url={url} citation={citation} />
         <nav aria-label="On this page" className="my-8 border-y border-line py-4">

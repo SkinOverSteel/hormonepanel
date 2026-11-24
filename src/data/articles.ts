@@ -285,6 +285,180 @@ export const ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: 'when-to-test-progesterone-amh-fsh-lh',
+    title: 'When to test progesterone, AMH, FSH, and LH',
+    entryPoint: 'Cycle timing & fertility markers',
+    summary:
+      'Why a "low" progesterone or "high" FSH is often just a timing error — when each marker is actually meaningful across the menstrual cycle, and when AMH is cycle-independent.',
+    grade: 'A',
+    readMinutes: 6,
+    updated: '2026-11-24',
+    relatedMarkers: ['progesterone', 'amh', 'fsh', 'lh', 'estradiol'],
+    body: [
+      {
+        type: 'callout',
+        tone: 'key',
+        text: 'Cycle-dependent hormones cannot be interpreted without the date of your last menstrual period (and ideally ovulation timing). A single random draw often creates false alarms.',
+      },
+      { type: 'h2', id: 'progesterone-luteal', text: 'Progesterone: mid-luteal phase (~7 days after ovulation)' },
+      {
+        type: 'p',
+        text: 'Progesterone stays low during the follicular phase and rises sharply only after ovulation. Testing on day 3 or during an anovulatory cycle will read low by definition.',
+      },
+      {
+        type: 'grade',
+        grade: 'A',
+        claim:
+          'A mid-luteal serum progesterone (typically ~7 days before your expected next period, or ~7 days after a positive LH surge) confirms whether ovulation occurred.',
+      },
+      { type: 'h2', id: 'fsh-lh-day3', text: 'FSH and LH: early follicular phase (cycle days 2–4)' },
+      {
+        type: 'p',
+        text: 'Baseline FSH and LH are normally evaluated on cycle days 2–4 alongside estradiol. Estradiol suppresses FSH, so an elevated estradiol can mask a rising FSH if they are not read together.',
+        sources: ['menopause-guideline'],
+      },
+      { type: 'h2', id: 'amh-timing', text: 'AMH: relatively stable across the cycle' },
+      {
+        type: 'grade',
+        grade: 'B',
+        claim:
+          'AMH reflects ovarian reserve (egg quantity, not egg quality) and varies far less across the menstrual cycle than FSH, though hormonal contraception can temporarily suppress it.',
+        sources: ['ovarian-reserve'],
+      },
+      {
+        type: 'grade',
+        grade: 'D',
+        claim:
+          'Using AMH alone to predict natural fertility or exact age of menopause in someone not undergoing fertility treatment is not supported by guidelines.',
+        sources: ['ovarian-reserve'],
+      },
+    ],
+  },
+  {
+    slug: 'pcos-androgen-excess-evaluation',
+    title: 'PCOS and androgen excess: what tests matter',
+    entryPoint: 'Irregular cycles, acne, or unwanted hair growth',
+    summary:
+      'What a focused androgen-excess workup actually includes — total and free testosterone, SHBG, DHEA-S, and ruling out thyroid or prolactin mimics — versus commonly over-ordered add-ons.',
+    grade: 'B',
+    readMinutes: 6,
+    updated: '2026-11-24',
+    relatedMarkers: ['total-t', 'free-t', 'shbg', 'dhea-s', 'tsh', 'prolactin'],
+    body: [
+      {
+        type: 'callout',
+        tone: 'key',
+        text: 'PCOS is a clinical diagnosis of exclusion. Labs confirm biochemical hyperandrogenism and rule out look-alikes, rather than diagnosing PCOS on their own.',
+      },
+      { type: 'h2', id: 'core-androgens', text: 'Core androgen markers: total T, SHBG, and calculated free T' },
+      {
+        type: 'grade',
+        grade: 'A',
+        claim:
+          'Total testosterone paired with SHBG (or calculated/equilibrium-dialysis free testosterone) is more informative than total testosterone alone, because low SHBG can raise free testosterone even when total T looks normal.',
+      },
+      {
+        type: 'p',
+        text: 'Direct/analog free testosterone immunoassays are unreliable at female concentrations. Prefer panels that calculate free T from total T + SHBG + albumin, or use LC-MS/MS.',
+      },
+      { type: 'h2', id: 'rule-out-mimics', text: 'Ruling out mimics: TSH, prolactin, and DHEA-S' },
+      {
+        type: 'p',
+        text: 'Thyroid dysfunction and elevated prolactin can both cause irregular or absent cycles. DHEA-S helps distinguish adrenal androgen excess from ovarian sources.',
+        sources: ['thyroid-guideline'],
+      },
+      { type: 'h2', id: 'over-ordered', text: 'What is commonly over-ordered' },
+      {
+        type: 'grade',
+        grade: 'C',
+        claim:
+          'Broad "hormone wellness" panels that bundle salivary cortisol, reverse T3, or unvalidated urinary metabolites add cost without improving PCOS evaluation.',
+      },
+    ],
+  },
+  {
+    slug: 'cortisol-dhea-s-timing-caveats',
+    title: 'Morning cortisol and DHEA-S: timing and caveats',
+    entryPoint: 'Fatigue, stress, or "adrenal" symptoms',
+    summary:
+      'Cortisol follows a steep daily curve, so a single afternoon draw is mostly noise. When morning serum cortisol and DHEA-S are useful, and why "adrenal fatigue" panels oversell.',
+    grade: 'B',
+    readMinutes: 5,
+    updated: '2026-11-24',
+    relatedMarkers: ['cortisol', 'dhea-s', 'tsh'],
+    body: [
+      {
+        type: 'callout',
+        tone: 'caution',
+        text: 'A single random cortisol value without a documented collection time is almost impossible to interpret.',
+      },
+      { type: 'h2', id: 'diurnal-curve', text: 'Why 8 AM matters for cortisol' },
+      {
+        type: 'grade',
+        grade: 'A',
+        claim:
+          'Serum cortisol peaks shortly after waking (typically drawn between 7:00 and 9:00 AM) and falls throughout the day. Morning draws are the standard screen for true adrenal insufficiency.',
+      },
+      {
+        type: 'p',
+        text: 'Poor sleep, acute stress, caffeine, and oral estrogens (which raise cortisol-binding globulin) can all shift a single morning result.',
+      },
+      { type: 'h2', id: 'dhea-s-stability', text: 'DHEA-S is steadier, but context-dependent' },
+      {
+        type: 'p',
+        text: 'Unlike cortisol, DHEA-S has a long half-life and minimal diurnal variation, declining naturally with age. It is mainly useful alongside other markers when evaluating adrenal androgen excess or insufficiency.',
+      },
+      { type: 'h2', id: 'adrenal-fatigue-marketing', text: 'Saliva curves and "adrenal fatigue" marketing' },
+      {
+        type: 'grade',
+        grade: 'D',
+        claim:
+          'Multi-point salivary cortisol "adrenal fatigue" kits are widely marketed for everyday tiredness, but clinical endocrinology guidelines do not recognize adrenal fatigue as a valid diagnosis.',
+      },
+    ],
+  },
+  {
+    slug: 'trt-and-glp1-lab-follow-ups',
+    title: 'TRT and GLP-1 follow-ups: baseline vs. monitoring labs',
+    entryPoint: 'Starting or adjusting therapy',
+    summary:
+      'Practical checklists of what clinicians commonly review before starting TRT or a GLP-1 — and which follow-up labs actually track safety and response without over-testing.',
+    grade: 'A',
+    readMinutes: 6,
+    updated: '2026-11-24',
+    relatedMarkers: ['total-t', 'free-t', 'shbg', 'estradiol', 'tsh'],
+    body: [
+      {
+        type: 'callout',
+        tone: 'key',
+        text: 'Monitoring labs depend on your prescription, dose, and medical history. Use this as a conversation checklist with your prescribing clinician.',
+      },
+      { type: 'h2', id: 'trt-baseline-followup', text: 'Testosterone therapy (TRT): baseline vs. follow-up' },
+      {
+        type: 'grade',
+        grade: 'A',
+        claim:
+          'Before starting TRT, guidelines recommend confirming two separate morning total testosterone draws plus baseline hematocrit/hemoglobin and PSA (age-appropriate), then rechecking testosterone and hematocrit 3–6 months after initiation or dose changes.',
+        sources: ['testosterone-guideline'],
+      },
+      {
+        type: 'p',
+        text: 'Estradiol (ideally sensitive LC-MS/MS in men) and SHBG are often checked if symptoms or dose adjustments warrant it, rather than every few weeks.',
+      },
+      { type: 'h2', id: 'glp1-baseline-followup', text: 'GLP-1 medications: metabolic baseline vs. follow-up' },
+      {
+        type: 'grade',
+        grade: 'B',
+        claim:
+          'For GLP-1 therapy, clinicians commonly track HbA1c, fasting glucose/insulin, lipids, and a comprehensive metabolic panel (kidney and liver function) at baseline and periodically as weight or dose changes.',
+      },
+      {
+        type: 'p',
+        text: 'Rapid weight loss can also shift SHBG upward and alter thyroid medication requirements, so rechecking TSH if you take levothyroxine is a common clinical step.',
+      },
+    ],
+  },
 ]
 
 export const ARTICLES_BY_SLUG: Record<string, Article> = Object.fromEntries(
