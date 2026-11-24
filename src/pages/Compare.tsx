@@ -22,7 +22,7 @@ function Price({ panel }: { panel: Panel }) {
   )
 }
 
-function SellerLink({ panel }: { panel: Panel }) {
+function SellerLink({ panel, concern = 'all' }: { panel: Panel; concern?: string }) {
   return (
     <>
       <a
@@ -30,7 +30,13 @@ function SellerLink({ panel }: { panel: Panel }) {
         target="_blank"
         rel={panel.affiliate ? 'noopener noreferrer nofollow sponsored' : 'noopener noreferrer'}
         className="inline-block py-2 font-medium text-brand-dark underline decoration-brand-light underline-offset-4"
-        onClick={() => track('Comparison seller click', { panel: panel.id })}
+        onClick={() =>
+          track('Comparison seller click', {
+            panel: panel.id,
+            concern,
+            affiliate: panel.affiliate,
+          })
+        }
       >
         View listing at {panel.seller.split(' / ')[0]}
       </a>
@@ -157,7 +163,10 @@ function SideBySide({
       label: 'Markers listed for this panel only',
       render: (panel: Panel) => panel.markers.filter((marker) => !shared.includes(marker)).map(markerName).join(', ') || 'None shown',
     },
-    { label: 'Seller listing', render: (panel: Panel) => <SellerLink panel={panel} /> },
+    {
+      label: 'Seller listing',
+      render: (panel: Panel) => <SellerLink panel={panel} concern={activeConcern?.id ?? 'all'} />,
+    },
   ]
 
   return (
@@ -439,7 +448,7 @@ export function Compare() {
                 </div>
               </details>
               <div className="mt-auto border-t border-line pt-3">
-                <SellerLink panel={p} />
+                <SellerLink panel={p} concern={concern} />
               </div>
             </li>
           )
