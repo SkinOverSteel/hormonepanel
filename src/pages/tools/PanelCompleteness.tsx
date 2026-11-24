@@ -198,6 +198,21 @@ export function PanelCompleteness() {
                 note="Not wrong — but for this concern they may be padding. Check they are not the reason for a higher price."
               />
             )}
+            <div className="mt-6 border-t border-line pt-4">
+              <Link
+                to={`/tools/results-worksheet?${new URLSearchParams({
+                  concern: concernId,
+                  ...(analysis.coreMissing.length ? { missing: analysis.coreMissing.join(',') } : {}),
+                  ...(selected.size ? { have: Array.from(selected).join(',') } : {}),
+                }).toString()}`}
+                className="inline-flex min-h-10 items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
+              >
+                Take this to your Results Worksheet →
+              </Link>
+              <p className="mt-1.5 text-xs text-ink-muted">
+                Pre-fills your markers and clinician questions in your browser only.
+              </p>
+            </div>
           </Card>
         </div>
 
