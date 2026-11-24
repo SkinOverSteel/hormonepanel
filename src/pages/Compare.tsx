@@ -40,6 +40,68 @@ function SellerLink({ panel }: { panel: Panel }) {
   )
 }
 
+function PerimenopauseComparison() {
+  const quest = PANELS.find(({ id }) => id === 'quest-menopause')
+  const labcorp = PANELS.find(({ id }) => id === 'labcorp-menopause')
+  if (DATA_IS_PLACEHOLDER || !quest || !labcorp) return null
+
+  const panels = [quest, labcorp]
+  const underBudget = panels.every(({ priceUsd, requiredFeeUsd }) =>
+    priceUsd !== null && priceUsd + (requiredFeeUsd ?? 0) < 175,
+  )
+  const shared = quest.markers.filter((marker) => labcorp.markers.includes(marker))
+  const comparison = new URLSearchParams([
+    ['concern', 'perimenopause'],
+    ...panels.map(({ id }) => ['panel', id]),
+  ])
+  const image = '/assets/img/optimized/perimenopause-comparison-v1'
+  const sizes = '(min-width: 72rem) 355px, (min-width: 64rem) 33vw, calc(100vw - 2rem)'
+  const srcSet = (format: 'avif' | 'webp') =>
+    [480, 800, 1200, 1920].map((width) => `${image}-${width}.${format} ${width}w`).join(', ')
+
+  return (
+    <section id="perimenopause-comparison" aria-labelledby="perimenopause-heading"
+      className="mb-8 scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-surface lg:grid lg:grid-cols-[1fr_2fr]">
+      <picture className="block self-start bg-paper lg:m-4 lg:overflow-hidden lg:rounded-xl">
+        <source type="image/avif" srcSet={srcSet('avif')} sizes={sizes} />
+        <img src={`${image}-480.webp`} srcSet={srcSet('webp')} sizes={sizes} alt=""
+          width={1200} height={600} loading="lazy" decoding="async" className="block h-auto w-full" />
+      </picture>
+      <div className="p-5 sm:p-6">
+        <h2 id="perimenopause-heading" className="font-serif text-2xl font-semibold text-ink">
+          {underBudget ? 'What do two perimenopause panels under $175 include?' : 'What do two perimenopause lab panels include?'}
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          Both use an in-person blood draw and list {shared.map(markerName).join(', ')}.
+          Here’s where the listed markers and regular prices differ.
+        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {panels.map((panel) => (
+            <li key={panel.id} className="rounded-lg border border-line bg-paper p-3 text-sm">
+              <h3 className="font-semibold text-ink">{panel.seller.split(' / ')[0]} · {panelPriceLabel(panel)}</h3>
+              {panel.requiredFeeUsd ? <p className="mt-1 text-ink-muted">Includes a ${panel.requiredFeeUsd} physician fee.</p> : null}
+              <p className="mt-1 text-ink-soft">
+                Also lists {panel.markers.filter((marker) => !shared.includes(marker)).map(markerName).join(', ')}.
+              </p>
+              <p className="mt-1 text-ink-muted">Last checked <time dateTime={panel.lastVerified}>{panel.lastVerified}</time></p>
+              <SellerLink panel={panel} />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+          Confirm eligibility, local availability and the checkout total with the seller. For when testing may
+          be appropriate, see the{' '}
+          <Link to="/understand/womens-cycle-perimenopause-panels" className="text-brand-dark underline">cycle and menopause guide</Link>.
+        </p>
+        <Link to={`/compare?${comparison}#side-by-side`}
+          className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-dark">
+          Open both panels side by side
+        </Link>
+      </div>
+    </section>
+  )
+}
+
 function SideBySide({ panels, remove }: { panels: Panel[]; remove: (id: string) => void }) {
   const markers = [...new Set(panels.flatMap((panel) => panel.markers))]
   const shared = markers.filter((marker) => panels.every((panel) => panel.markers.includes(marker)))
@@ -171,6 +233,8 @@ export function Compare() {
           live page — never cite these numbers as current. Each row shows its own "last verified" status.
         </Callout>
       )}
+
+      <PerimenopauseComparison />
 
       <div className="mb-6 flex flex-wrap gap-4">
         <label className="min-w-0 w-full text-sm sm:w-auto">

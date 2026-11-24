@@ -10,14 +10,19 @@ const widths = [480, 800, 1200, 1920]
 const images = [
   { name: 'hormone-report-review', ratio: 3 / 2, budget: 150_000 },
   { name: 'lab-listing-review', ratio: 2, budget: 30_000 },
+  { name: 'perimenopause-comparison', ratio: 2, budget: 30_000 },
 ]
 const formats = [
   { extension: 'avif', encode: (image, quality) => image.avif({ quality, effort: 6 }) },
   { extension: 'webp', encode: (image, quality) => image.webp({ quality, effort: 6 }) },
 ]
 
+const requested = process.argv[3]
+const selected = requested ? images.filter(({ name }) => name === requested) : images
+if (!selected.length) throw new Error(`Unknown image: ${requested}`)
+
 const variants = []
-for (const { name, ratio, budget } of images) {
+for (const { name, ratio, budget } of selected) {
   const original = await readFile(new URL(`${name}.png`, source))
   for (const width of widths) {
     const height = Math.round(width / ratio)
