@@ -1,38 +1,46 @@
 import { Link } from 'react-router-dom'
 import { Page, Card } from '../components/ui'
-import { ARTICLES } from '../data/articles'
+import { ARTICLES_BY_SLUG } from '../data/articles'
 import { DATA_IS_PLACEHOLDER, PANELS } from '../data/panels'
 import { markerName } from '../data/markers'
 import { panelPriceLabel } from '../lib/panelPrice'
 import { GradeBadge } from '../components/GradeBadge'
 import { useSeo, SITE } from '../lib/seo'
 
-const SECTIONS = [
+const START_PATHS = [
   {
-    to: '/understand',
-    title: 'Understand',
-    body: 'What each marker actually means, how timing and collection change results, and the clinical caveats sellers skip.',
-    cta: 'Start with your situation',
+    to: '/understand/labs-in-hand-no-context',
+    title: 'I have lab results',
+    body: 'Read your report in order and see how timing and the lab’s own reference ranges affect interpretation.',
+    cta: 'Read the results guide',
+    tool: { to: '/tools/results-worksheet', label: 'Prepare a clinician worksheet' },
   },
   {
     to: '/compare',
-    title: 'Compare',
-    body: 'Living comparison tables of popular panels — markers, collection, price, turnaround, HSA/FSA — from each seller’s own page.',
-    cta: 'See the comparison',
+    title: 'I’m comparing tests',
+    body: 'Compare two panels by markers, collection method, and listed price including required fees.',
+    cta: 'Compare hormone panels',
+    tool: { to: '/tools/panel-completeness', label: 'Check which markers a panel covers' },
   },
   {
-    to: '/tools',
-    title: 'Measure',
-    body: 'Browser-only tools: a bioavailable-T calculator, a panel completeness checker, a prep checklist, and a results worksheet.',
-    cta: 'Open the tools',
+    to: '/tools/timing-prep',
+    title: 'I’m getting ready for a test',
+    body: 'Make a checklist of timing and collection details to confirm with your lab or clinician.',
+    cta: 'Open the timing and prep checklist',
   },
   {
-    to: '/find',
-    title: 'Find',
-    body: 'A directory of testing options ranked by transparency and lab accreditation — never by what they pay us.',
-    cta: 'Browse options',
+    to: '/understand#marker-reference',
+    title: 'I want to look up a marker',
+    body: 'Find plain-language descriptions of common hormone markers and what can affect their results.',
+    cta: 'Browse the marker reference',
   },
 ]
+
+const FEATURED_GUIDES = [
+  'mens-t-vs-broader-panel',
+  'womens-cycle-perimenopause-panels',
+  'thyroid-and-hormones-together',
+].map((slug) => ARTICLES_BY_SLUG[slug])
 
 const LISTING_EXAMPLE = DATA_IS_PLACEHOLDER
   ? undefined
@@ -90,7 +98,6 @@ function ListingReviewFigure() {
 }
 
 export function Home() {
-  const featured = ARTICLES.slice(0, 3)
   useSeo({
     path: '/',
     jsonLd: {
@@ -107,7 +114,7 @@ export function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-20">
           <div>
             <p className="mb-4 text-sm font-semibold text-brand-light">
-              Evidence-graded · Sells nothing · Discloses every fee
+              Source-linked guides · Comparisons based on seller listings
             </p>
             <h1 className="max-w-[15ch] text-5xl font-semibold leading-[0.98] text-white sm:text-6xl">
               Understand your hormone panel{' '}
@@ -118,7 +125,7 @@ export function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/understand"
+                to="/understand/labs-in-hand-no-context"
                 className="rounded-lg bg-white px-5 py-3 font-semibold text-editorial transition-colors hover:bg-brand-wash focus-visible:ring-brand-light focus-visible:ring-offset-editorial"
               >
                 Help me read my results
@@ -130,10 +137,6 @@ export function Home() {
                 Compare panels &amp; prices
               </Link>
             </div>
-            <p className="mt-6 max-w-lg text-sm leading-relaxed text-emerald-100">
-              Written for women and men navigating midlife hormone questions — testosterone, menopause,
-              thyroid, and everything the word &ldquo;comprehensive&rdquo; leaves undefined.
-            </p>
           </div>
           <figure className="overflow-hidden rounded-2xl border border-white/[0.15] bg-editorial shadow-xl">
             <img
@@ -148,30 +151,35 @@ export function Home() {
       </section>
 
       <Page>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SECTIONS.map((s) => (
-            <Card key={s.to} className="flex flex-col border-t-2 border-t-brand">
-              <h2 className="text-xl font-semibold text-ink">{s.title}</h2>
-              <p className="mt-2 flex-1 text-ink-soft">{s.body}</p>
-              <Link
-                to={s.to}
-                className="mt-4 font-semibold text-brand-dark underline-offset-4 hover:underline"
-              >
-                {s.cta}
-              </Link>
-            </Card>
-          ))}
-        </div>
+        <section aria-labelledby="start-heading">
+          <h2 id="start-heading" className="mb-5 text-2xl font-semibold text-ink">What brings you here?</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {START_PATHS.map(({ to, title, body, cta, tool }) => (
+              <Card key={to} className="flex flex-col border-t-2 border-t-brand">
+                <h3 className="font-serif text-xl font-semibold text-ink">{title}</h3>
+                <p className="mt-2 flex-1 text-ink-soft">{body}</p>
+                <Link to={to} className="mt-4 font-semibold text-brand-dark underline underline-offset-4">
+                  {cta}
+                </Link>
+                {tool && (
+                  <Link to={tool.to} className="mt-2 text-sm text-brand-dark hover:underline">
+                    {tool.label}
+                  </Link>
+                )}
+              </Card>
+            ))}
+          </div>
+        </section>
 
         <section className="mt-16">
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-2xl font-semibold text-ink">Start with your situation</h2>
+            <h2 className="text-2xl font-semibold text-ink">Hormone testing guides</h2>
             <Link to="/understand" className="text-sm font-medium text-brand-dark hover:underline">
-              All articles
+              All guides
             </Link>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {featured.map((a) => (
+            {FEATURED_GUIDES.map((a) => (
               <Card as="article" key={a.slug} className="flex flex-col">
                 <div className="mb-3 flex items-center justify-between">
                   <GradeBadge grade={a.grade} />
