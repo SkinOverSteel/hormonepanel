@@ -72,3 +72,18 @@ Serve extensionless URLs from the matching HTML files and use `404.html` for mis
 - Don't overclaim the clinical utility of broad consumer panels. "Full" is not a clinical standard.
 
 Educational use only. Not medical advice.
+
+### Regenerate homepage images
+
+Place the untracked originals `hormone-report-review.png` and
+`lab-listing-review.png` in `assets/img/source/`, then run
+`npm run images:optimize`. The script reports dimensions and byte sizes for all
+AVIF and WebP variants, and fails if a variant exceeds its budget.
+
+For changed originals or encoder settings, run
+`npm run images:optimize -- v2` with the next unused revision and update the
+image URLs in `src/pages/Home.tsx` to match. Commit the optimized outputs.
+Vercel and Netlify serve `/assets/` with one-year immutable caching, so each
+revision gets new URLs. Clean production builds use the committed variants.
+
+Run `npm run og` to export the social preview PNG from `scripts/og-template.svg`.
