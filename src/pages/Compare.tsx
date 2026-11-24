@@ -365,7 +365,18 @@ export function Compare() {
           </button>
         )}
         {selected.length === 2 && (
-          <a href="#side-by-side" className="py-2 text-sm font-semibold text-brand-dark underline">View comparison</a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="#side-by-side" className="py-2 text-sm font-semibold text-brand-dark underline">
+              View comparison
+            </a>
+            <button
+              type="button"
+              onClick={() => navigator.clipboard?.writeText(window.location.href)}
+              className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink-soft hover:border-brand-light"
+            >
+              Copy comparison link
+            </button>
+          </div>
         )}
       </div>
       {selected.length === 2 && (

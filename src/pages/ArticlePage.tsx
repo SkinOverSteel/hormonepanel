@@ -101,6 +101,41 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
           </ul>
         </nav>
 
+        {article.slug !== 'is-a-full-panel-worth-it' && (
+          <nav aria-label="Related tools and comparisons" className="mb-8 rounded-xl border border-line bg-surface p-5">
+            <h2 className="font-serif text-lg font-semibold text-ink">Put this guide to use</h2>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <li>
+                <Link
+                  to={
+                    article.slug.includes('mens-t') || article.slug.includes('trt')
+                      ? '/compare?concern=low-t-men'
+                      : article.slug.includes('perimenopause') || article.slug.includes('progesterone') || article.slug.includes('pcos')
+                        ? '/compare?concern=perimenopause'
+                        : article.slug.includes('thyroid')
+                          ? '/compare?concern=thyroid'
+                          : '/compare'
+                  }
+                  className="text-brand-dark underline"
+                  onClick={() => track('Guide to compare', { guide: article.slug })}
+                >
+                  Compare relevant panels →
+                </Link>
+              </li>
+              <li>
+                <Link to="/tools/panel-completeness" className="text-brand-dark underline">
+                  Check panel completeness →
+                </Link>
+              </li>
+              <li>
+                <Link to="/tools/timing-prep" className="text-brand-dark underline">
+                  Timing &amp; prep checklist →
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        )}
+
         {article.slug === 'is-a-full-panel-worth-it' && (
           <nav aria-label="Compare testing options" className="mb-8 rounded-xl border border-line bg-surface p-5">
             <h2 className="font-serif text-xl font-semibold text-ink">Compare by the question you want to answer</h2>
