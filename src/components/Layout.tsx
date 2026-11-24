@@ -129,8 +129,6 @@ const FOOTER_GROUPS = [
     label: 'How we work',
     links: [
       { to: '/methodology', label: 'Evidence and methodology' },
-      { to: '/methodology#affiliate', label: 'Affiliate policy' },
-      { to: '/methodology#updates', label: 'Update schedule' },
     ],
   },
 ]
