@@ -121,7 +121,6 @@ const FOOTER_GROUPS = [
       { to: '/compare', label: 'Compare prices and panels' },
       { to: '/tools/timing-prep', label: 'Timing and prep checklist' },
       { to: '/tools/results-worksheet', label: 'Results worksheet' },
-      { to: '/tools', label: 'All tools' },
       { to: '/find', label: 'Testing directory' },
     ],
   },
