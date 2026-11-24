@@ -25,7 +25,15 @@ const GUIDE_PATHS = [
   {
     id: 'testing-questions',
     title: 'Explore a testing question',
-    slugs: ['mens-t-vs-broader-panel', 'womens-cycle-perimenopause-panels', 'thyroid-and-hormones-together'],
+    slugs: [
+      'mens-t-vs-broader-panel',
+      'womens-cycle-perimenopause-panels',
+      'thyroid-and-hormones-together',
+      'when-to-test-progesterone-amh-fsh-lh',
+      'pcos-androgen-excess-evaluation',
+      'cortisol-dhea-s-timing-caveats',
+      'trt-and-glp1-lab-follow-ups',
+    ],
   },
   {
     id: 'choose-a-panel',
