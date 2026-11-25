@@ -9,8 +9,38 @@ export function Methodology() {
   useSeo({
     title: 'Methodology & standards',
     description:
-      'How hormonepanel decides what to tell you: the evidence grading rubric, comparison rules, transparency-based ranking criteria, update cadence, and the full affiliate policy.',
+      'How hormonepanel decides what to tell you: evidence grading rubric, comparison rules, transparency ranking, and affiliate policy.',
     path: '/methodology',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How does hormonepanel grade evidence from A to D?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Grade A reflects consistent clinical-guideline agreement; Grade B reflects moderate evidence with caveats; Grade C reflects limited or indirect evidence; Grade D marks commonly promoted claims with weak support.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do affiliate fees affect directory rankings?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. Affiliate status contributes zero points to the transparency score. Rankings are based strictly on verifiable criteria such as CLIA accreditation, upfront pricing, and disclosed markers.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Why does assay method matter for hormone tests?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Standard immunoassays can be less accurate at low or female hormone concentrations, and direct/analog free testosterone is unreliable compared with calculated free T or equilibrium dialysis.',
+          },
+        },
+      ],
+    },
   })
   return (
     <Page className="max-w-none">

@@ -234,8 +234,9 @@ export const PANELS: Panel[] = [
     name: "Women's Fertility Test",
     markers: ['estradiol', 'lh', 'fsh', 'tsh', 'total-t'],
     collection: 'at-home finger-stick',
-    priceUsd: 149,
-    priceNote: 'Listed as Out of Stock on our last check — verify availability on the seller page.',
+    priceUsd: null,
+    priceNote:
+      'Price is rendered client-side and did not appear in static HTML on our last check (previously listed at $149, Out of Stock); confirm price and availability on the seller page.',
     turnaround: 'Physician-reviewed results in a few days after the lab receives your sample',
     physicianReview: true,
     hsaFsaEligible: 'yes',

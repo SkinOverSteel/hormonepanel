@@ -253,6 +253,28 @@ export function Compare() {
     description:
       'Compare direct-to-consumer hormone panels by markers, collection method, assay disclosure, and total price with required fees.',
     path: '/compare',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is the difference between calculated and direct free testosterone?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Calculated free testosterone uses total testosterone, SHBG, and albumin and correlates well with reference equilibrium dialysis. Direct/analog free testosterone immunoassays are widely considered unreliable.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do listed prices include required physician or draw fees?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Listed totals on hormonepanel include published required physician review or lab fees, and note when a seller hides pricing behind client-side rendering.',
+          },
+        },
+      ],
+    },
   })
 
   const rows = PANELS.filter((p) => {
