@@ -8,9 +8,9 @@ import { useSeo } from '../lib/seo'
 
 export function Metabolic() {
   useSeo({
-    title: 'GLP-1-era metabolic panels',
+    title: 'GLP-1 era metabolic panels',
     description:
-      'Plain-language, evidence-graded groupings of the metabolic markers people ask about in the GLP-1 era — fasting glucose, A1c, lipids, fasting insulin and HOMA-IR — with an honest note on what each does and does not tell you. We sell nothing.',
+      'Evidence-graded guide to metabolic markers in the GLP-1 era: fasting glucose, A1c, lipids, fasting insulin, and HOMA-IR.',
     path: '/metabolic',
   })
 

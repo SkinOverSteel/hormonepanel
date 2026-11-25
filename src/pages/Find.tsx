@@ -39,7 +39,7 @@ export function Find() {
   useSeo({
     title: 'Find a testing option',
     description:
-      'A directory of hormone testing options ranked by a transparency score built from verifiable criteria — lab accreditation, upfront pricing, disclosed contents. Never ranked by affiliate payout.',
+      'Directory of hormone testing options ranked by verifiable transparency criteria: CLIA accreditation, upfront pricing, and disclosed markers.',
     path: '/find',
   })
   const ranked = useMemo(() => {

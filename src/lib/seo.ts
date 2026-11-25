@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://hormonepanel.com',
   defaultTitle: 'hormonepanel — Understand your hormone panel before you pay for one',
   defaultDescription:
-    'Evidence-graded, plain-language guidance on hormone panels: what each marker means, how timing and collection change results, and an honest price-and-contents comparison of popular lab options. We sell nothing and disclose every referral fee.',
+    'Evidence-graded hormone panel guide: what markers mean, how timing and assays affect results, and upfront price comparisons. We sell nothing.',
   ogImage: 'https://hormonepanel.com/og-image.png',
 }
 
