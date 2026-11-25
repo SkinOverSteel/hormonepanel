@@ -1,9 +1,11 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page, PageHeader, Callout, Card } from '../components/ui'
 import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
+import { CONCERNS, CONCERNS_BY_ID } from '../data/concerns'
 import { assessAssay } from '../lib/assay'
+import { analyzePanelForConcern } from '../lib/completeness'
 import { AssayBadge } from '../components/AssayBadge'
 import { useSeo } from '../lib/seo'
 
@@ -36,17 +38,39 @@ function transparencyScore(p: (typeof PANELS)[number]): { score: number; reasons
 }
 
 export function Find() {
+  const [concernId, setConcernId] = useState<string>(CONCERNS[0].id)
+  const [sortBy, setSortBy] = useState<'transparency' | 'completeness' | 'cost'>('transparency')
+
   useSeo({
     title: 'Find a testing option',
     description:
       'Directory of hormone testing options ranked by verifiable transparency criteria: CLIA accreditation, upfront pricing, and disclosed markers.',
     path: '/find',
   })
+  const activeConcern = CONCERNS_BY_ID[concernId] ?? CONCERNS[0]
   const ranked = useMemo(() => {
     return [...PANELS]
-      .map((p) => ({ panel: p, ...transparencyScore(p) }))
-      .sort((a, b) => b.score - a.score || a.panel.seller.localeCompare(b.panel.seller))
-  }, [])
+      .map((p) => ({
+        panel: p,
+        ...transparencyScore(p),
+        concernAnalysis: analyzePanelForConcern(p, activeConcern),
+      }))
+      .sort((a, b) => {
+        if (sortBy === 'completeness') {
+          return (
+            b.concernAnalysis.coverage - a.concernAnalysis.coverage ||
+            b.score - a.score ||
+            a.panel.seller.localeCompare(b.panel.seller)
+          )
+        }
+        if (sortBy === 'cost') {
+          const ca = a.concernAnalysis.costPerRelevantMarker ?? Number.POSITIVE_INFINITY
+          const cb = b.concernAnalysis.costPerRelevantMarker ?? Number.POSITIVE_INFINITY
+          return ca - cb || b.score - a.score || a.panel.seller.localeCompare(b.panel.seller)
+        }
+        return b.score - a.score || a.panel.seller.localeCompare(b.panel.seller)
+      })
+  }, [activeConcern, sortBy])
 
   return (
     <Page>
@@ -78,6 +102,35 @@ export function Find() {
           current fact.
         </Callout>
       )}
+
+      <div className="mt-6 flex flex-wrap gap-4">
+        <label className="text-sm">
+          <span className="mb-1 block font-medium text-ink">Concern</span>
+          <select
+            value={concernId}
+            onChange={(e) => setConcernId(e.target.value)}
+            className="rounded-lg border border-line bg-surface px-3 py-2"
+          >
+            {CONCERNS.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm">
+          <span className="mb-1 block font-medium text-ink">Sort by</span>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as 'transparency' | 'completeness' | 'cost')}
+            className="rounded-lg border border-line bg-surface px-3 py-2"
+          >
+            <option value="transparency">Transparency score</option>
+            <option value="completeness">Completeness for concern</option>
+            <option value="cost">Lowest cost / relevant marker</option>
+          </select>
+        </label>
+      </div>
 
       <div className="mt-6 space-y-4">
         {ranked.map(({ panel, score, reasons }, idx) => (
