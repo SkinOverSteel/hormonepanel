@@ -40,4 +40,30 @@ describe('comparison links', () => {
     expect(html).toContain('Choose one more.')
     expect(html).not.toContain('Side-by-side comparison')
   })
+
+  it('filters by collection=saliva and collection=finger-stick', () => {
+    const salivaHtml = renderComparison('collection=saliva')
+    expect(salivaHtml).toContain('Men&#x27;s Health Test')
+    expect(salivaHtml).not.toContain('Comprehensive Testosterone Test')
+
+    const fingerHtml = renderComparison('collection=finger-stick')
+    expect(fingerHtml).toContain('Men&#x27;s Health Test')
+    expect(fingerHtml).not.toContain('Comprehensive Testosterone Test')
+  })
+
+  it('filters by assay=calculated-free-t and assay=undisclosed', () => {
+    const calcHtml = renderComparison('assay=calculated-free-t')
+    expect(calcHtml).toContain('Comprehensive Testosterone Test')
+    expect(calcHtml).not.toContain('Men&#x27;s Health Test')
+
+    const undisclosedHtml = renderComparison('assay=undisclosed')
+    expect(undisclosedHtml).toContain('Methods not disclosed')
+    expect(undisclosedHtml).not.toContain('Comprehensive Testosterone Test')
+  })
+
+  it('shows cost per relevant marker and missing core markers when a concern is active', () => {
+    const html = renderComparison('concern=low-t-men')
+    expect(html).toContain('/ relevant marker')
+    expect(html).toContain('Missing for')
+  })
 })
