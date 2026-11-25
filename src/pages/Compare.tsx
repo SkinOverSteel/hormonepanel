@@ -251,7 +251,7 @@ export function Compare() {
   useSeo({
     title: 'Compare hormone panels & prices',
     description:
-      'A filterable comparison of popular hormone panels — markers, collection method, price, turnaround, and trust signals — built from each seller’s own listing. Ranked by nothing you need to second-guess.',
+      'Compare direct-to-consumer hormone panels by markers, collection method, assay disclosure, and total price with required fees.',
     path: '/compare',
   })
 
