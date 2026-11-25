@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { track } from '@vercel/analytics'
+import { BiomarkerVisualFrame } from '../components/BiomarkerVisualFrame'
 import { Page, PageHeader, Callout } from '../components/ui'
 import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
@@ -61,19 +62,15 @@ function PerimenopauseComparison() {
     ['concern', 'perimenopause'],
     ...panels.map(({ id }) => ['panel', id]),
   ])
-  const image = '/assets/img/optimized/perimenopause-comparison-v1'
-  const sizes = '(min-width: 72rem) 355px, (min-width: 64rem) 33vw, calc(100vw - 2rem)'
-  const srcSet = (format: 'avif' | 'webp') =>
-    [480, 800, 1200, 1920].map((width) => `${image}-${width}.${format} ${width}w`).join(', ')
-
   return (
     <section id="perimenopause-comparison" aria-labelledby="perimenopause-heading"
-      className="mb-8 scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-surface lg:grid lg:grid-cols-[1fr_2fr]">
-      <picture className="block self-start bg-paper lg:m-4 lg:overflow-hidden lg:rounded-xl">
-        <source type="image/avif" srcSet={srcSet('avif')} sizes={sizes} />
-        <img src={`${image}-480.webp`} srcSet={srcSet('webp')} sizes={sizes} alt=""
-          width={1200} height={600} loading="lazy" decoding="async" className="block h-auto w-full" />
-      </picture>
+      className="mb-8 scroll-mt-24 overflow-hidden rounded-3xl border border-line bg-card lg:grid lg:grid-cols-[1fr_2fr]">
+      <BiomarkerVisualFrame
+        motif="range" marker="FSH / estradiol" detail="Shared panel markers"
+        artwork={{ slot: 'perimenopause-comparison', height: 675, legacy: { height: 600 } }}
+        sizes="(min-width: 72rem) 340px, (min-width: 64rem) 31vw, calc(100vw - 4rem)"
+        wide className="mx-4 mt-4 self-start lg:mb-4"
+      />
       <div className="p-5 sm:p-6">
         <h2 id="perimenopause-heading" className="font-serif text-2xl font-semibold text-ink">
           {underBudget ? 'What do two perimenopause panels under $175 include?' : 'What do two perimenopause lab panels include?'}
@@ -415,7 +412,7 @@ export function Compare() {
           const isSelected = selected.some(({ id }) => id === p.id)
           const concernAnalysis = activeConcern ? analyzePanelForConcern(p, activeConcern) : null
           return (
-            <li key={p.id} className="flex min-w-0 flex-col rounded-xl border border-line bg-surface p-5">
+            <li key={p.id} className="flex min-w-0 flex-col rounded-2xl border border-line bg-card p-5 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="text-sm text-ink-muted">{p.seller}</p>

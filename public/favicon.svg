@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="hormonepanel">
-  <rect width="64" height="64" rx="14" fill="#12314f"/>
-  <g transform="translate(9 9) scale(2)" fill="none" stroke="#f9f7f1" stroke-width="2.4" stroke-linecap="round">
+  <rect width="64" height="64" rx="14" fill="#263A32"/>
+  <g transform="translate(9 9) scale(2)" fill="none" stroke="#F8F7F4" stroke-width="2.4" stroke-linecap="round">
     <path d="M4 18V9m5 9V5m5 13v-6"/>
-    <path d="M19 18V8" stroke="#f2705b"/>
+    <path d="M19 18V8" stroke="#B85D3B"/>
   </g>
 </svg>

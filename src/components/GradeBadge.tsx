@@ -1,7 +1,7 @@
 import { GRADE_META, type EvidenceGrade } from '../data/types'
 
 const STYLES: Record<EvidenceGrade, string> = {
-  A: 'bg-brand-wash text-brand-dark border-brand-light',
+  A: 'bg-clinical-wash text-clinical-dark border-botanical',
   B: 'bg-plum-wash text-plum-dark border-plum-light',
   C: 'bg-clay-wash text-clay-dark border-clay-light',
   D: 'bg-garnet-wash text-garnet-dark border-garnet-light',

@@ -8,22 +8,28 @@ export default {
         serif: ['Newsreader', 'ui-serif', 'Georgia', 'serif'],
       },
       colors: {
-        // Warm, readable neutrals (higher contrast for a 40–65 audience).
         ink: {
-          DEFAULT: '#22272e',
-          soft: '#434c56',
-          muted: '#5c6670',
+          DEFAULT: '#1A1B1E',
+          soft: '#42444B',
+          muted: '#5C5E66',
         },
-        paper: '#f9f7f1',
-        editorial: '#10362f',
-        surface: '#ffffff',
-        line: '#dedfd5',
-        // Teal — the trust anchor (kept from the original).
+        paper: '#F8F7F4',
+        editorial: '#263A32',
+        card: '#EFECE6',
+        surface: '#FFFFFF',
+        line: '#D9D3C9',
+        control: '#8A8176',
+        terracotta: '#B85D3B',
+        botanical: '#2E7D5B',
         brand: {
-          DEFAULT: '#0f766e',
-          dark: '#0b5a53',
-          light: '#5eead4',
-          wash: '#ecfdf5',
+          DEFAULT: '#914126',
+          dark: '#71331F',
+          light: '#F0C6B1',
+          wash: '#F5E8E0',
+        },
+        clinical: {
+          dark: '#20563F',
+          wash: '#E9F0E9',
         },
         // Plum — a muted mauve secondary. Neither blue- nor pink-coded, so the
         // palette reads welcoming across sexes rather than clinical or gendered.
@@ -50,7 +56,7 @@ export default {
           light: '#e8b4aa',
           wash: '#fbede9',
         },
-        accent: '#a85d32',
+        accent: '#914126',
       },
       maxWidth: {
         reading: '46rem',

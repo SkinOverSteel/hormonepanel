@@ -1,7 +1,7 @@
 import type { AssayTier } from '../lib/assay'
 
 const STYLES: Record<AssayTier, string> = {
-  reference: 'bg-brand-wash text-brand-dark border-brand-light',
+  reference: 'bg-clinical-wash text-clinical-dark border-botanical',
   mixed: 'bg-plum-wash text-plum-dark border-plum-light',
   standard: 'bg-clay-wash text-clay-dark border-clay-light',
   undisclosed: 'bg-paper text-ink-muted border-line',

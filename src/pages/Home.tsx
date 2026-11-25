@@ -1,4 +1,6 @@
+import { track } from '@vercel/analytics'
 import { Link } from 'react-router-dom'
+import { BiomarkerVisualFrame } from '../components/BiomarkerVisualFrame'
 import { Page, Card } from '../components/ui'
 import { ARTICLES_BY_SLUG } from '../data/articles'
 import { DATA_IS_PLACEHOLDER, PANELS } from '../data/panels'
@@ -46,35 +48,23 @@ const LISTING_EXAMPLE = DATA_IS_PLACEHOLDER
   ? undefined
   : PANELS.find(({ id, affiliate }) => id === 'quest-total-t' && !affiliate)
 
-const IMAGE_WIDTHS = [480, 800, 1200, 1920]
-const IMAGE_ROOT = '/assets/img/optimized'
-
-function imageSrcSet(name: string, format: 'avif' | 'webp') {
-  return IMAGE_WIDTHS.map((width) => `${IMAGE_ROOT}/${name}-v1-${width}.${format} ${width}w`).join(', ')
-}
+const TOPIC_SIZES = '(min-width: 72rem) 336px, (min-width: 48rem) 30vw, calc(100vw - 4.5rem)'
 
 function ListingReviewFigure() {
   const listing = LISTING_EXAMPLE
 
   return (
-    <figure className="flex min-w-0 flex-col overflow-hidden border-t border-white/[0.15] bg-paper md:border-l md:border-t-0">
-      <picture className="block">
-        <source type="image/avif" srcSet={imageSrcSet('lab-listing-review', 'avif')}
-          sizes="(min-width: 72rem) 500px, (min-width: 48rem) 45vw, calc(100vw - 2rem)" />
-        <img
-          src={`${IMAGE_ROOT}/lab-listing-review-v1-480.webp`}
-          srcSet={imageSrcSet('lab-listing-review', 'webp')}
-          sizes="(min-width: 72rem) 500px, (min-width: 48rem) 45vw, calc(100vw - 2rem)"
-          alt="Two lab-test listing sheets and a pencil above a Quest Health testosterone test example"
-          width={1200}
-          height={600}
-          loading="lazy"
-          decoding="async"
-          className="aspect-[2/1] w-full object-cover"
-        />
-      </picture>
+    <div className="flex min-w-0 flex-col bg-card p-4 sm:p-5">
+      <BiomarkerVisualFrame
+        motif="range"
+        marker="Total testosterone"
+        detail="Listed marker coverage"
+        artwork={{ slot: 'lab-listing-review', height: 675, legacy: { height: 600 } }}
+        sizes="(min-width: 72rem) 470px, (min-width: 48rem) 40vw, calc(100vw - 4rem)"
+        wide
+      />
       {listing && (
-        <figcaption className="flex flex-1 flex-col p-5 sm:p-7">
+        <div className="flex flex-1 flex-col px-1 pb-1 pt-5 sm:px-2">
           <p className="text-sm font-medium text-brand-dark">Example from our comparison</p>
           <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">{listing.name}</p>
           <p className="mt-1 text-sm text-ink-muted">{listing.seller.split(' / ')[0]}</p>
@@ -102,9 +92,9 @@ function ListingReviewFigure() {
           <a href={listing.sourceUrl} className="mt-auto self-start py-2 text-sm font-semibold text-brand-dark underline underline-offset-4">
             Check the seller’s listing
           </a>
-        </figcaption>
+        </div>
       )}
-    </figure>
+    </div>
   )
 }
 
@@ -121,51 +111,49 @@ export function Home() {
   })
   return (
     <>
-      <section className="hero-panel border-b border-editorial bg-editorial">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-20">
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:py-16 lg:grid-cols-[1.03fr_1fr] lg:gap-14 lg:py-20">
           <div>
-            <p className="mb-4 text-sm font-semibold text-brand-light">
+            <p className="mb-4 text-sm font-semibold text-brand-dark">
               Source-linked guides · Comparisons based on seller listings
             </p>
-            <h1 className="max-w-[15ch] text-5xl font-semibold leading-[0.98] text-white sm:text-6xl">
+            <h1 className="max-w-[15ch] text-[clamp(2.6rem,6vw,4.5rem)] font-semibold leading-[0.98] text-ink">
               Understand your hormone panel{' '}
-              <span className="text-[#c4e9dd]">before you pay for one.</span>
+              <span className="italic text-brand-dark">before you pay for one.</span>
             </h1>
-            <p className="mt-5 max-w-reading text-lg leading-relaxed text-emerald-50">
+            <p className="mt-5 max-w-reading text-lg leading-relaxed text-ink-soft">
               Learn what your markers mean, when testing can help, and how panels compare on coverage and price.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/understand/labs-in-hand-no-context"
-                className="rounded-lg bg-white px-5 py-3 font-semibold text-editorial transition-colors hover:bg-brand-wash focus-visible:ring-brand-light focus-visible:ring-offset-editorial"
+                onClick={() => track('Home hero CTA click', { action: 'read-results' })}
+                className="rounded-full bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-dark"
               >
                 Help me read my results
               </Link>
               <Link
                 to="/compare"
-                className="rounded-lg border border-white/50 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:ring-brand-light focus-visible:ring-offset-editorial"
+                onClick={() => track('Home hero CTA click', { action: 'compare-panels' })}
+                className="rounded-full border border-control px-5 py-3 font-semibold text-ink transition-colors hover:bg-card"
               >
                 Compare panels &amp; prices
               </Link>
             </div>
           </div>
-          <figure className="overflow-hidden rounded-2xl border border-white/[0.15] bg-editorial shadow-xl">
-            <picture className="block">
-              <source type="image/avif" srcSet={imageSrcSet('hormone-report-review', 'avif')}
-                sizes="(min-width: 72rem) 507px, (min-width: 64rem) 46vw, calc(100vw - 2rem)" />
-              <img
-                src={`${IMAGE_ROOT}/hormone-report-review-v1-800.webp`}
-                srcSet={imageSrcSet('hormone-report-review', 'webp')}
-                sizes="(min-width: 72rem) 507px, (min-width: 64rem) 46vw, calc(100vw - 2rem)"
-                alt="Illustration of a person reviewing hormone blood test results at a desk"
-                width={1200}
-                height={800}
-                loading="eager"
-                {...{ fetchpriority: 'high' }}
-                className="aspect-[3/2] w-full object-cover"
-              />
-            </picture>
-          </figure>
+          <BiomarkerVisualFrame
+            motif="range"
+            marker="Free testosterone / estradiol"
+            detail="Baseline markers"
+            artwork={{
+              slot: 'hormone-report-review',
+              height: 900,
+              alt: 'A person reviewing a lab report in a sunlit studio',
+              legacy: { height: 800, alt: 'Illustration of a person reviewing hormone blood test results at a desk' },
+            }}
+            sizes="(min-width: 72rem) 524px, (min-width: 64rem) 46vw, calc(100vw - 2rem)"
+            priority
+          />
         </div>
       </section>
 
@@ -187,6 +175,42 @@ export function Home() {
                 )}
               </Card>
             ))}
+          </div>
+        </section>
+
+        <section className="mt-16" aria-labelledby="testing-topics">
+          <h2 id="testing-topics" className="mb-6 text-3xl font-semibold">Explore testing by topic</h2>
+          <div className="grid gap-5 md:grid-cols-3">
+            <Card as="article" className="flex min-w-0 flex-col">
+              <BiomarkerVisualFrame
+                motif="range" marker="FSH / estradiol" detail="Shared panel markers"
+                artwork={{ slot: 'perimenopause-comparison', height: 675, legacy: { height: 600 } }}
+                sizes={TOPIC_SIZES} wide
+              />
+              <h3 className="mt-5 text-2xl font-semibold">Hormone panels</h3>
+              <p className="mt-2 flex-1 text-ink-soft">Compare markers, collection methods, and listed prices across tests.</p>
+              <Link to="/compare" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Compare hormone panels</Link>
+            </Card>
+            <Card as="article" className="flex min-w-0 flex-col">
+              <BiomarkerVisualFrame
+                motif="cell" marker="A1c / fasting glucose" detail="Metabolic markers"
+                artwork={{ slot: 'metabolic-biomarkers', height: 675 }}
+                sizes={TOPIC_SIZES} wide
+              />
+              <h3 className="mt-5 text-2xl font-semibold">Metabolic biomarkers</h3>
+              <p className="mt-2 flex-1 text-ink-soft">Learn what blood sugar, insulin, and lipid markers can tell you.</p>
+              <Link to="/metabolic" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Explore metabolic markers</Link>
+            </Card>
+            <Card as="article" className="flex min-w-0 flex-col">
+              <BiomarkerVisualFrame
+                motif="dna" marker="MTHFR" detail="Example gene in a test report"
+                artwork={{ slot: 'genetic-testing', height: 675 }}
+                sizes={TOPIC_SIZES} wide
+              />
+              <h3 className="mt-5 text-2xl font-semibold">Genetic testing</h3>
+              <p className="mt-2 flex-1 text-ink-soft">Learn what genetic tests look for and what their results can tell you.</p>
+              <a href="https://medlineplus.gov/genetics/understanding/testing/genetictesting/" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Read the MedlinePlus guide</a>
+            </Card>
           </div>
         </section>
 
@@ -220,34 +244,34 @@ export function Home() {
 
         <section
           aria-labelledby="why-trust"
-          className="mt-16 overflow-hidden rounded-2xl border border-editorial bg-editorial"
+          className="mt-16 overflow-hidden rounded-3xl border border-editorial bg-editorial"
         >
           <div className="grid md:grid-cols-[1.2fr_1fr]">
             <div className="p-6 sm:p-9 lg:p-12">
               <h2 id="why-trust" className="font-serif text-4xl font-semibold leading-tight text-white">
                 Why trust this site?
               </h2>
-              <p className="mt-3 max-w-lg leading-relaxed text-emerald-50">
+              <p className="mt-3 max-w-lg leading-relaxed text-paper">
                 We organize direct-to-consumer hormone tests so you can see what’s included,
                 what it costs, and where to order before choosing a seller.
               </p>
               <dl className="mt-6 divide-y divide-white/[0.15] border-y border-white/[0.15]">
                 <div className="py-3">
                   <dt className="font-semibold text-white">See what you’re paying for</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-emerald-100">
+                  <dd className="mt-1 text-sm leading-relaxed text-paper">
                     Compare included markers, collection methods, and listed prices with required fees.
                   </dd>
                 </div>
                 <div className="py-3">
                   <dt className="font-semibold text-white">Go directly to the source</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-emerald-100">
+                  <dd className="mt-1 text-sm leading-relaxed text-paper">
                     Each comparison shows when we last checked it and links to the seller’s listing,
                     where you can confirm availability and order.
                   </dd>
                 </div>
                 <div className="py-3">
                   <dt className="font-semibold text-white">Know how links are funded</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-emerald-100">
+                  <dd className="mt-1 text-sm leading-relaxed text-paper">
                     We label referral links beside the listing. Referral fees contribute zero to the directory score.
                   </dd>
                 </div>
