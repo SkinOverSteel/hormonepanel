@@ -12,8 +12,15 @@
   h1,
   h2,
   h3 {
-    @apply font-serif tracking-tight;
+    @apply font-serif;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+  input:not([type='checkbox']):not([type='radio']), select {
+    @apply !border-control;
+  }
+  input[type='checkbox'], input[type='radio'] {
+    accent-color: theme('colors.brand.DEFAULT');
   }
   :focus-visible {
     @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-paper;
@@ -21,8 +28,22 @@
 }
 
 @layer components {
-  .hero-panel {
-    background-image: radial-gradient(ellipse at top right, #225447 0%, transparent 66%);
+  .biomarker-frame {
+    background-image:
+      radial-gradient(ellipse at 80% 18%, rgb(255 255 255 / 0.95), transparent 55%),
+      linear-gradient(122deg, #efece6 20%, #ead3c5 50%, #e1e8dc 82%);
+    box-shadow: 0 14px 36px rgb(55 44 34 / 0.12);
+  }
+
+  .biomarker-glass {
+    background-color: #fff;
+  }
+
+  @supports (backdrop-filter: blur(14px)) {
+    .biomarker-glass {
+      background-color: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+    }
   }
 
   .prose-reading {

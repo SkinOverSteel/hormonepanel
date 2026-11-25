@@ -13,7 +13,7 @@ export function MetabolicPanelCard({ panel }: { panel: PanelDef }) {
   const markers = panel.markers.map((id) => MARKERS_BY_ID[id]).filter(Boolean)
 
   return (
-    <article className="flex flex-col rounded-xl border border-line bg-surface p-5">
+    <article className="flex flex-col rounded-2xl border border-line bg-card p-5 shadow-sm">
       <div className="mb-1 flex items-start justify-between gap-3">
         <h3 className="font-serif text-xl font-semibold text-ink">{panel.name}</h3>
         <GradeBadge grade={panel.grade} />
