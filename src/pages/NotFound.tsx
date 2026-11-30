@@ -6,8 +6,8 @@ export function NotFound() {
   useSeo({ title: 'Page not found', path: '/404', noindex: true })
   return (
     <Page>
-      <div className="mx-auto max-w-reading py-10 text-center">
-        <p className="font-serif text-6xl font-semibold text-brand-light">404</p>
+      <div className="mx-auto max-w-reading rounded-3xl border border-line bg-card px-4 py-10 text-center">
+        <p className="font-serif text-6xl font-semibold text-brand-dark">404</p>
         <h1 className="mt-4 text-2xl font-semibold text-ink">We couldn&apos;t find that page</h1>
         <p className="mt-3 text-ink-soft">
           The page may have moved. Try one of the main sections instead.

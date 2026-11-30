@@ -6,7 +6,7 @@ const TOOLS = [
   {
     to: '/tools/bioavailable-testosterone',
     title: 'Bioavailable testosterone calculator',
-    body: 'Estimate free and bioavailable testosterone from total T, SHBG, and albumin using the standard Vermeulen method — the right way to read a borderline total.',
+    body: 'Estimate free and bioavailable testosterone from total T, SHBG, and albumin using the standard Vermeulen method.',
     tag: 'Calculator',
   },
   {
@@ -63,7 +63,7 @@ export function Tools() {
             <p className="mt-2 flex-1 text-ink-soft">{t.body}</p>
             <Link
               to={t.to}
-              className="mt-4 inline-flex items-center gap-1 font-medium text-brand-dark hover:gap-2"
+              className="mt-4 inline-flex min-h-11 items-center gap-1 self-start font-semibold text-brand-dark underline underline-offset-4"
             >
               Open tool <span aria-hidden>→</span>
             </Link>

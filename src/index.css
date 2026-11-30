@@ -6,6 +6,9 @@
   html {
     scroll-behavior: smooth;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
   body {
     @apply bg-paper text-ink font-sans antialiased;
   }
@@ -17,7 +20,10 @@
     text-wrap: balance;
   }
   input:not([type='checkbox']):not([type='radio']), select {
-    @apply !border-control;
+    @apply max-w-full !border-control;
+  }
+  textarea {
+    @apply max-w-full;
   }
   input[type='checkbox'], input[type='radio'] {
     accent-color: theme('colors.brand.DEFAULT');

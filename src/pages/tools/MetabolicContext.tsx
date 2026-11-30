@@ -82,7 +82,7 @@ export function MetabolicContext() {
         <Card className="mt-6">
           <h2 className="font-serif text-lg font-semibold text-ink">HOMA-IR</h2>
           <p className="mt-1 text-sm text-ink-soft">Insulin resistance estimate from two fasting values.</p>
-          <div className="mt-4 grid gap-5 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Field label="Fasting glucose">
               <div className="flex gap-2">
                 <input
@@ -135,7 +135,7 @@ export function MetabolicContext() {
           <p className="mt-1 text-sm text-ink-soft">
             A low-cost surrogate some studies link with insulin resistance. Use the same unit for both.
           </p>
-          <div className="mt-4 grid gap-5 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Field label="Triglycerides">
               <div className="flex gap-2">
                 <input

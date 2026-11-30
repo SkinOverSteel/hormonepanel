@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Page, PageHeader, Card } from '../components/ui'
+import { BiomarkerShowcaseCard } from '../components/BiomarkerShowcaseCard'
 import { GradeBadge } from '../components/GradeBadge'
 import { MedicalDisclaimer } from '../components/Disclosure'
 import { ARTICLES_BY_SLUG } from '../data/articles'
@@ -73,6 +74,36 @@ export function Understand() {
         Age, cycle stage, medications and hormone therapy can change how results are interpreted.
         Use the topics that apply to your situation.
       </p>
+
+      <section aria-labelledby="reading-examples" className="mb-12">
+        <h2 id="reading-examples" className="mb-4 text-2xl font-semibold text-ink">Read a sample report</h2>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Card as="article">
+            <h3 className="text-xl font-semibold text-ink">Hormone reference intervals</h3>
+            <p className="mb-4 mt-2 text-sm text-ink-soft">The same example result can read differently against two intervals. Use the interval on your own lab report.</p>
+            <BiomarkerShowcaseCard
+              motif="rhythm" example="estradiol" wide
+              artwork={{ slot: 'hormone-reference-intervals', height: 675 }}
+              sizes="(min-width: 72rem) 504px, (min-width: 48rem) 44vw, calc(100vw - 4.5rem)"
+            />
+            <a href="#marker-reference" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4">
+              Browse hormone markers
+            </a>
+          </Card>
+          <Card as="article">
+            <h3 className="text-xl font-semibold text-ink">Genetic test reports</h3>
+            <p className="mb-4 mt-2 text-sm text-ink-soft">A report may name a gene and a specific variant. The example shows why the clinical context matters.</p>
+            <BiomarkerShowcaseCard
+              motif="dna" example="mthfr" wide
+              artwork={{ slot: 'genetic-report-reading', height: 675 }}
+              sizes="(min-width: 72rem) 504px, (min-width: 48rem) 44vw, calc(100vw - 4.5rem)"
+            />
+            <a href="https://medlineplus.gov/genetics/understanding/testing/interpretingresults/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4">
+              Read the MedlinePlus guide to results
+            </a>
+          </Card>
+        </div>
+      </section>
 
       <div className="space-y-10">
         {GUIDE_PATHS.map(({ id, title, slugs }) => (

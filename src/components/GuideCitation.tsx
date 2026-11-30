@@ -13,7 +13,7 @@ export function GuideCitation({ url, citation }: { url: string; citation: string
   }
 
   return (
-    <details className="mt-5 rounded-lg border border-line bg-surface px-4 py-3">
+    <details className="mt-5 rounded-2xl border border-line bg-card px-4 py-3">
       <summary className="cursor-pointer font-medium text-brand-dark">Cite or share this guide</summary>
       <div className="mt-3">
         <p className="break-words text-sm text-ink-soft">{citation}</p>

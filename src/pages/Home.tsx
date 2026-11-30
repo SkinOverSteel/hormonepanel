@@ -1,6 +1,6 @@
 import { track } from '@vercel/analytics'
 import { Link } from 'react-router-dom'
-import { BiomarkerVisualFrame } from '../components/BiomarkerVisualFrame'
+import { BiomarkerShowcaseCard } from '../components/BiomarkerShowcaseCard'
 import { Page, Card } from '../components/ui'
 import { ARTICLES_BY_SLUG } from '../data/articles'
 import { DATA_IS_PLACEHOLDER, PANELS } from '../data/panels'
@@ -55,10 +55,8 @@ function ListingReviewFigure() {
 
   return (
     <div className="flex min-w-0 flex-col bg-card p-4 sm:p-5">
-      <BiomarkerVisualFrame
-        motif="range"
-        marker="Total testosterone"
-        detail="Listed marker coverage"
+      <BiomarkerShowcaseCard
+        motif="rhythm" example="totalTestosterone"
         artwork={{ slot: 'lab-listing-review', height: 675, legacy: { height: 600 } }}
         sizes="(min-width: 72rem) 470px, (min-width: 48rem) 40vw, calc(100vw - 4rem)"
         wide
@@ -112,39 +110,43 @@ export function Home() {
   return (
     <>
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:py-16 lg:grid-cols-[1.03fr_1fr] lg:gap-14 lg:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:py-11 lg:grid-cols-[1.03fr_1fr] lg:gap-14 lg:py-12">
           <div>
             <p className="mb-4 text-sm font-semibold text-brand-dark">
-              Source-linked guides · Comparisons based on seller listings
+              Independent guides and panel comparisons
             </p>
-            <h1 className="max-w-[15ch] text-[clamp(2.6rem,6vw,4.5rem)] font-semibold leading-[0.98] text-ink">
-              Understand your hormone panel{' '}
-              <span className="italic text-brand-dark">before you pay for one.</span>
+            <h1 className="max-w-[18ch] text-[clamp(2.5rem,5vw,3.75rem)] font-semibold leading-[1.02] text-ink">
+              Make sense of your{' '}
+              <span className="italic text-brand-dark">lab testing options.</span>
             </h1>
             <p className="mt-5 max-w-reading text-lg leading-relaxed text-ink-soft">
-              Learn what your markers mean, when testing can help, and how panels compare on coverage and price.
+              Compare hormone panels by coverage and price, and learn what blood biomarkers and genetic tests can tell you.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                to="/understand/labs-in-hand-no-context"
-                onClick={() => track('Home hero CTA click', { action: 'read-results' })}
-                className="rounded-full bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-dark"
-              >
-                Help me read my results
-              </Link>
-              <Link
-                to="/compare"
+                to="/compare#panel-filters"
                 onClick={() => track('Home hero CTA click', { action: 'compare-panels' })}
-                className="rounded-full border border-control px-5 py-3 font-semibold text-ink transition-colors hover:bg-card"
+                className="rounded-full bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-dark"
               >
                 Compare panels &amp; prices
               </Link>
+              <Link
+                to="/understand/labs-in-hand-no-context"
+                onClick={() => track('Home hero CTA click', { action: 'read-results' })}
+                className="rounded-full border border-control px-5 py-3 font-semibold text-ink transition-colors hover:bg-card"
+              >
+                Help me read my results
+              </Link>
             </div>
+            <p className="mt-5 text-sm leading-relaxed text-ink-muted">
+              Prices include listed fees. Each listing links to its source.{' '}
+              <Link to="/methodology" className="font-semibold text-brand-dark underline underline-offset-4">
+                How we verify listings
+              </Link>
+            </p>
           </div>
-          <BiomarkerVisualFrame
-            motif="range"
-            marker="Free testosterone / estradiol"
-            detail="Baseline markers"
+          <BiomarkerShowcaseCard
+            motif="rhythm" example="freeTestosterone"
             artwork={{
               slot: 'hormone-report-review',
               height: 900,
@@ -157,8 +159,44 @@ export function Home() {
         </div>
       </section>
 
-      <Page>
-        <section aria-labelledby="start-heading">
+      <Page className="!pt-8 lg:!pt-10">
+        <section aria-labelledby="testing-topics">
+          <h2 id="testing-topics" className="mb-6 text-3xl font-semibold">Hormone, blood and genetic testing</h2>
+          <div className="grid gap-5 md:grid-cols-3">
+            <Card as="article" className="flex min-w-0 flex-col">
+              <BiomarkerShowcaseCard
+                motif="rhythm" example="estradiol"
+                artwork={{ slot: 'hormone-panel-overview', fallbackSlot: 'perimenopause-comparison', height: 675, legacy: { height: 600 } }}
+                sizes={TOPIC_SIZES} wide
+              />
+              <h3 className="mt-5 text-2xl font-semibold">Hormone panels</h3>
+              <p className="mt-2 flex-1 text-ink-soft">Compare markers, collection methods, and listed prices across tests.</p>
+              <Link to="/compare" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Compare hormone panels</Link>
+            </Card>
+            <Card as="article" className="flex min-w-0 flex-col">
+              <BiomarkerShowcaseCard
+                motif="blood" example="apob"
+                artwork={{ slot: 'metabolic-biomarkers', height: 675 }}
+                sizes={TOPIC_SIZES} wide
+              />
+              <h3 className="mt-5 text-2xl font-semibold">Blood biomarkers</h3>
+              <p className="mt-2 flex-1 text-ink-soft">Understand markers often discussed with broader blood work, from blood sugar to cholesterol and ApoB.</p>
+              <Link to="/metabolic" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Explore metabolic markers</Link>
+            </Card>
+            <Card as="article" className="flex min-w-0 flex-col">
+              <BiomarkerShowcaseCard
+                motif="dna" example="mthfr"
+                artwork={{ slot: 'genetic-testing', height: 675 }}
+                sizes={TOPIC_SIZES} wide
+              />
+              <h3 className="mt-5 text-2xl font-semibold">Genetic testing</h3>
+              <p className="mt-2 flex-1 text-ink-soft">Learn what genetic tests look for and what their results can tell you.</p>
+              <a href="https://medlineplus.gov/genetics/understanding/testing/genetictesting/" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Read the MedlinePlus guide</a>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mt-12" aria-labelledby="start-heading">
           <h2 id="start-heading" className="mb-5 text-2xl font-semibold text-ink">What brings you here?</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {START_PATHS.map(({ to, title, body, cta, tool }) => (
@@ -175,42 +213,6 @@ export function Home() {
                 )}
               </Card>
             ))}
-          </div>
-        </section>
-
-        <section className="mt-16" aria-labelledby="testing-topics">
-          <h2 id="testing-topics" className="mb-6 text-3xl font-semibold">Explore testing by topic</h2>
-          <div className="grid gap-5 md:grid-cols-3">
-            <Card as="article" className="flex min-w-0 flex-col">
-              <BiomarkerVisualFrame
-                motif="range" marker="FSH / estradiol" detail="Shared panel markers"
-                artwork={{ slot: 'perimenopause-comparison', height: 675, legacy: { height: 600 } }}
-                sizes={TOPIC_SIZES} wide
-              />
-              <h3 className="mt-5 text-2xl font-semibold">Hormone panels</h3>
-              <p className="mt-2 flex-1 text-ink-soft">Compare markers, collection methods, and listed prices across tests.</p>
-              <Link to="/compare" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Compare hormone panels</Link>
-            </Card>
-            <Card as="article" className="flex min-w-0 flex-col">
-              <BiomarkerVisualFrame
-                motif="cell" marker="A1c / fasting glucose" detail="Metabolic markers"
-                artwork={{ slot: 'metabolic-biomarkers', height: 675 }}
-                sizes={TOPIC_SIZES} wide
-              />
-              <h3 className="mt-5 text-2xl font-semibold">Metabolic biomarkers</h3>
-              <p className="mt-2 flex-1 text-ink-soft">Learn what blood sugar, insulin, and lipid markers can tell you.</p>
-              <Link to="/metabolic" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Explore metabolic markers</Link>
-            </Card>
-            <Card as="article" className="flex min-w-0 flex-col">
-              <BiomarkerVisualFrame
-                motif="dna" marker="MTHFR" detail="Example gene in a test report"
-                artwork={{ slot: 'genetic-testing', height: 675 }}
-                sizes={TOPIC_SIZES} wide
-              />
-              <h3 className="mt-5 text-2xl font-semibold">Genetic testing</h3>
-              <p className="mt-2 flex-1 text-ink-soft">Learn what genetic tests look for and what their results can tell you.</p>
-              <a href="https://medlineplus.gov/genetics/understanding/testing/genetictesting/" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Read the MedlinePlus guide</a>
-            </Card>
           </div>
         </section>
 

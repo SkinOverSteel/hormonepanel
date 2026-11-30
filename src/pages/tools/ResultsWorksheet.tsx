@@ -152,7 +152,7 @@ export function ResultsWorksheet() {
                 <select
                   value={row.markerId}
                   onChange={(e) => update(i, { markerId: e.target.value })}
-                  className="min-w-[12rem] flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                  className="w-full min-w-0 sm:w-auto sm:flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm"
                 >
                   {MARKERS.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -215,7 +215,7 @@ export function ResultsWorksheet() {
           />
         </section>
 
-        <div className="mt-8 flex gap-3 print:hidden">
+        <div className="mt-8 flex flex-wrap gap-3 print:hidden">
           <button
             onClick={() => window.print()}
             className="rounded-lg bg-brand px-4 py-2 font-medium text-surface hover:bg-brand-dark"
@@ -225,7 +225,7 @@ export function ResultsWorksheet() {
         </div>
 
         {/* Printable summary */}
-        <section className="mt-10 rounded-xl border border-line bg-surface p-6 print:border-0 print:p-0">
+        <section className="mt-10 rounded-2xl border border-line bg-card print:bg-white p-6 print:border-0 print:p-0">
           <h2 className="font-serif text-xl font-semibold text-ink">Summary for my clinician</h2>
           <p className="mt-1 text-sm text-ink-muted">
             Prepared with hormonepanel — educational worksheet, not a diagnosis.
@@ -235,7 +235,7 @@ export function ResultsWorksheet() {
           {filled.length === 0 ? (
             <p className="mt-1 text-sm text-ink-muted">No results entered yet.</p>
           ) : (
-            <table className="mt-2 w-full text-sm">
+            <table className="mt-2 w-full table-fixed text-sm [overflow-wrap:anywhere]">
               <tbody>
                 {filled.map((r, i) => {
                   const m = MARKERS.find((x) => x.id === r.markerId)
@@ -296,7 +296,7 @@ function SummaryBlock({ title, text }: { title: string; text: string }) {
   return (
     <div className="mt-4">
       <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-muted">{title}</h3>
-      <p className="mt-1 whitespace-pre-wrap text-sm text-ink-soft">{text}</p>
+      <p className="mt-1 whitespace-pre-wrap text-sm text-ink-soft [overflow-wrap:anywhere]">{text}</p>
     </div>
   )
 }
