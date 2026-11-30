@@ -72,7 +72,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
 
         <section
           aria-label="Evidence grade summary"
-          className="mt-6 rounded-xl border border-line bg-surface p-4 text-sm"
+          className="mt-6 rounded-2xl border border-line bg-card p-4 text-sm"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -81,7 +81,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
                 Overall guide evidence: {GRADE_META[article.grade].label}
               </span>
             </div>
-            <Link to="/methodology#grades" className="text-brand-dark hover:underline">
+            <Link to="/methodology#grading" className="text-brand-dark hover:underline">
               How we grade A–D →
             </Link>
           </div>
@@ -89,7 +89,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
         </section>
 
         <GuideCitation key={article.slug} url={url} citation={citation} />
-        <nav aria-label="On this page" className="my-8 border-y border-line py-4">
+        <nav aria-label="On this page" className="my-8 rounded-2xl border border-line bg-card px-4 py-4">
           <p className="text-sm font-semibold text-ink">On this page</p>
           <ul className="mt-2 space-y-1 text-sm">
             {headings.map((heading) => (
@@ -102,7 +102,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
         </nav>
 
         {article.slug !== 'is-a-full-panel-worth-it' && (
-          <nav aria-label="Related tools and comparisons" className="mb-8 rounded-xl border border-line bg-surface p-5">
+          <nav aria-label="Related tools and comparisons" className="mb-8 rounded-2xl border border-line bg-card p-5">
             <h2 className="font-serif text-lg font-semibold text-ink">Put this guide to use</h2>
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               <li>
@@ -137,7 +137,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
         )}
 
         {article.slug === 'is-a-full-panel-worth-it' && (
-          <nav aria-label="Compare testing options" className="mb-8 rounded-xl border border-line bg-surface p-5">
+          <nav aria-label="Compare testing options" className="mb-8 rounded-2xl border border-line bg-card p-5">
             <h2 className="font-serif text-xl font-semibold text-ink">Compare by the question you want to answer</h2>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               <li>
@@ -194,7 +194,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
           <MedicalDisclaimer />
         </div>
 
-        <div className="mt-8 rounded-xl border border-line bg-surface p-5">
+        <div className="mt-8 rounded-2xl border border-line bg-card p-5">
           <p className="font-medium text-ink">Next steps</p>
           <ul className="mt-2 space-y-1.5 text-sm">
             <li>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Page, PageHeader, Callout } from '../components/ui'
+import { BiomarkerShowcaseCard } from '../components/BiomarkerShowcaseCard'
 import { MedicalDisclaimer } from '../components/Disclosure'
 import { MetabolicPanelCard } from '../components/MetabolicPanel'
 import { GradeBadge } from '../components/GradeBadge'
@@ -18,19 +19,29 @@ export function Metabolic() {
     <Page>
       <PageHeader
         eyebrow="Metabolic"
-        title="Metabolic panels, GLP-1 era"
-        lead="The GLP-1 wave sent a lot of people to the lab for the first time. These are plain-language groupings of the metabolic markers people actually ask about — each with an evidence grade and an honest note on its limits. They are explanations, not order forms."
+        title="Understand blood biomarkers"
+        lead="Explore the glucose, insulin and lipid markers discussed in broader blood work, including during GLP-1 care. Each panel explains what it measures and where its evidence has limits."
       />
 
-      <div className="mb-8">
-        <MedicalDisclaimer />
+      <div className="grid items-start gap-5 lg:grid-cols-[1fr_0.85fr]">
+        <div>
+          <MedicalDisclaimer />
+          <Callout tone="key">
+            Testing a marker, and deciding whether any medication is right for you, are two different
+            things. Everything here helps you understand what a number means — it is not a readiness
+            check, an endorsement of any drug, or a substitute for a clinician who knows your history.
+          </Callout>
+          <p className="text-sm leading-relaxed text-ink-soft">
+            The ApoB example shows how a lab reference interval and a hypothetical target can differ.
+            Discuss any personal target with your clinician.
+          </p>
+        </div>
+        <BiomarkerShowcaseCard
+          motif="blood" example="apob" wide
+          artwork={{ slot: 'blood-marker-interpretation', height: 675 }}
+          sizes="(min-width: 72rem) 505px, (min-width: 64rem) 44vw, calc(100vw - 2rem)"
+        />
       </div>
-
-      <Callout tone="key">
-        Testing a marker, and deciding whether any medication is right for you, are two different
-        things. Everything here helps you understand what a number means — it is not a readiness
-        check, an endorsement of any drug, or a substitute for a clinician who knows your history.
-      </Callout>
 
       <section className="mt-8">
         <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">

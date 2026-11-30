@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { track } from '@vercel/analytics'
-import { BiomarkerVisualFrame } from '../components/BiomarkerVisualFrame'
+import { BiomarkerShowcaseCard } from '../components/BiomarkerShowcaseCard'
 import { Page, PageHeader, Callout } from '../components/ui'
 import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
@@ -65,8 +65,8 @@ function PerimenopauseComparison() {
   return (
     <section id="perimenopause-comparison" aria-labelledby="perimenopause-heading"
       className="mb-8 scroll-mt-24 overflow-hidden rounded-3xl border border-line bg-card lg:grid lg:grid-cols-[1fr_2fr]">
-      <BiomarkerVisualFrame
-        motif="range" marker="FSH / estradiol" detail="Shared panel markers"
+      <BiomarkerShowcaseCard
+        motif="rhythm" example="estradiol"
         artwork={{ slot: 'perimenopause-comparison', height: 675, legacy: { height: 600 } }}
         sizes="(min-width: 72rem) 340px, (min-width: 64rem) 31vw, calc(100vw - 4rem)"
         wide className="mx-4 mt-4 self-start lg:mb-4"
@@ -306,9 +306,13 @@ export function Compare() {
         </Callout>
       )}
 
+      <a href="#panel-filters" className="mb-5 inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4">
+        Browse all panel filters
+      </a>
+
       <PerimenopauseComparison />
 
-      <div className="mb-6 flex flex-wrap gap-4">
+      <div id="panel-filters" className="mb-6 flex scroll-mt-24 flex-wrap gap-4">
         <label className="min-w-0 w-full text-sm sm:w-auto">
           <span className="mb-1 block font-medium text-ink">Concern</span>
           <select

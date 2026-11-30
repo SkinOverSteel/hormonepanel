@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { MetabolicPanel as PanelDef } from '../data/metabolicPanels'
 import { MARKERS_BY_ID } from '../data/markers'
+import { Card } from './ui'
 import { GradeBadge } from './GradeBadge'
 
 /**
@@ -13,8 +14,8 @@ export function MetabolicPanelCard({ panel }: { panel: PanelDef }) {
   const markers = panel.markers.map((id) => MARKERS_BY_ID[id]).filter(Boolean)
 
   return (
-    <article className="flex flex-col rounded-2xl border border-line bg-card p-5 shadow-sm">
-      <div className="mb-1 flex items-start justify-between gap-3">
+    <Card as="article" className="flex flex-col">
+      <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
         <h3 className="font-serif text-xl font-semibold text-ink">{panel.name}</h3>
         <GradeBadge grade={panel.grade} />
       </div>
@@ -50,6 +51,6 @@ export function MetabolicPanelCard({ panel }: { panel: PanelDef }) {
         </span>
         {panel.limits}
       </div>
-    </article>
+    </Card>
   )
 }

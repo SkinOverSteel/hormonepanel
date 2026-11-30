@@ -5,6 +5,33 @@ import { useSeo } from '../lib/seo'
 
 const GRADES: EvidenceGrade[] = ['A', 'B', 'C', 'D']
 
+const FAQ = [
+  {
+    '@type': 'Question',
+    name: 'How does hormonepanel grade evidence from A to D?',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: 'Grade A reflects consistent clinical-guideline agreement; Grade B reflects moderate evidence with caveats; Grade C reflects limited or indirect evidence; Grade D marks commonly promoted claims with weak support.',
+    },
+  },
+  {
+    '@type': 'Question',
+    name: 'Do affiliate fees affect directory rankings?',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: 'No. Affiliate status contributes zero points to the transparency score. Rankings are based strictly on verifiable criteria such as CLIA accreditation, upfront pricing, and disclosed markers.',
+    },
+  },
+  {
+    '@type': 'Question',
+    name: 'Why does assay method matter for hormone tests?',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: 'Standard immunoassays can be less accurate at low or female hormone concentrations, and direct/analog free testosterone is unreliable compared with calculated free T or equilibrium dialysis.',
+    },
+  },
+]
+
 export function Methodology() {
   useSeo({
     title: 'Methodology & standards',
@@ -14,32 +41,7 @@ export function Methodology() {
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'How does hormonepanel grade evidence from A to D?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Grade A reflects consistent clinical-guideline agreement; Grade B reflects moderate evidence with caveats; Grade C reflects limited or indirect evidence; Grade D marks commonly promoted claims with weak support.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Do affiliate fees affect directory rankings?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. Affiliate status contributes zero points to the transparency score. Rankings are based strictly on verifiable criteria such as CLIA accreditation, upfront pricing, and disclosed markers.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Why does assay method matter for hormone tests?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Standard immunoassays can be less accurate at low or female hormone concentrations, and direct/analog free testosterone is unreliable compared with calculated free T or equilibrium dialysis.',
-          },
-        },
-      ],
+      mainEntity: FAQ,
     },
   })
   return (
@@ -60,7 +62,7 @@ export function Methodology() {
           </p>
           <div className="not-prose my-6 space-y-3">
             {GRADES.map((g) => (
-              <div key={g} className="flex items-start gap-3 rounded-lg border border-line bg-surface p-4">
+              <div key={g} className="flex items-start gap-3 rounded-2xl border border-line bg-card p-4">
                 <GradeBadge grade={g} size="md" />
                 <div>
                   <p className="font-serif font-semibold text-ink">{GRADE_META[g].label}</p>
@@ -195,6 +197,18 @@ export function Methodology() {
           <p>
             If any page here drifts from these standards, it is a failure to fix — not a new policy.
           </p>
+        </section>
+
+        <section className="mt-10" aria-labelledby="methodology-faq">
+          <h2 id="methodology-faq" className="mb-4 text-2xl font-semibold text-ink">Frequently asked questions</h2>
+          <div className="space-y-3">
+            {FAQ.map(({ name, acceptedAnswer }) => (
+              <details key={name} className="rounded-2xl border border-line bg-card px-4">
+                <summary className="min-h-11 cursor-pointer py-3 font-semibold text-brand-dark">{name}</summary>
+                <p className="pb-4 text-sm leading-relaxed text-ink-soft">{acceptedAnswer.text}</p>
+              </details>
+            ))}
+          </div>
         </section>
       </div>
     </Page>

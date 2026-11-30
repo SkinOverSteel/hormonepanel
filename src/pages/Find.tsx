@@ -104,12 +104,12 @@ export function Find() {
       )}
 
       <div className="mt-6 flex flex-wrap gap-4">
-        <label className="text-sm">
+        <label className="w-full min-w-0 text-sm sm:w-auto">
           <span className="mb-1 block font-medium text-ink">Concern</span>
           <select
             value={concernId}
             onChange={(e) => setConcernId(e.target.value)}
-            className="rounded-lg border border-line bg-surface px-3 py-2"
+            className="w-full max-w-full rounded-xl border border-line bg-surface px-3 py-2"
           >
             {CONCERNS.map((c) => (
               <option key={c.id} value={c.id}>
@@ -118,12 +118,12 @@ export function Find() {
             ))}
           </select>
         </label>
-        <label className="text-sm">
+        <label className="w-full min-w-0 text-sm sm:w-auto">
           <span className="mb-1 block font-medium text-ink">Sort by</span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'transparency' | 'completeness' | 'cost')}
-            className="rounded-lg border border-line bg-surface px-3 py-2"
+            className="w-full max-w-full rounded-xl border border-line bg-surface px-3 py-2"
           >
             <option value="transparency">Transparency score</option>
             <option value="completeness">Completeness for concern</option>
@@ -134,13 +134,13 @@ export function Find() {
 
       <div className="mt-6 space-y-4">
         {ranked.map(({ panel, score, reasons }, idx) => (
-          <Card key={panel.id} className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-            <div className="flex gap-4">
+          <Card as="article" key={panel.id} className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="flex min-w-0 gap-3 sm:gap-4">
               <div className="grid h-10 w-10 flex-none place-items-center rounded-full bg-brand-wash font-serif text-lg font-semibold text-brand-dark">
                 {idx + 1}
               </div>
-              <div>
-                <p className="font-serif text-lg font-semibold text-ink">{panel.name}</p>
+              <div className="min-w-0">
+                <h2 className="font-serif text-lg font-semibold text-ink">{panel.name}</h2>
                 <p className="text-sm text-ink-muted">{panel.seller}</p>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
                   {reasons.map((r) => (
@@ -186,9 +186,9 @@ export function Find() {
                   href={panel.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer nofollow sponsored"
-                  className="font-medium text-brand-dark hover:underline"
+                  className="inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4"
                 >
-                  Visit ↗
+                  View seller listing
                 </a>
                 {panel.affiliate && (
                   <p className="text-[0.7rem] font-medium uppercase tracking-wide text-accent">
