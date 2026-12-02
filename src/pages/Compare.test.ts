@@ -22,6 +22,9 @@ describe('comparison links', () => {
     const table = selected.match(/<table[\s\S]*?<\/table>/)?.[0]
     expect(table).toContain('$161')
     expect(table).toContain('$139')
+    expect(selected).toContain('There is no routine panel to score')
+    expect(selected).not.toContain('Cost / relevant marker')
+    expect(selected).not.toContain('core markers</span>')
   })
 
   it('shows selected panels even when the listing filters hide them', () => {

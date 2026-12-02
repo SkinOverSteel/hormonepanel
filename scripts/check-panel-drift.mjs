@@ -22,7 +22,10 @@ const maxAgeDays = maxAgeArg ? Number(maxAgeArg.split('=')[1]) : 30
 
 function loadPanels() {
   const result = buildSync({
-    entryPoints: [path.join(rootDir, 'src/data/panels.ts')],
+    stdin: {
+      contents: "export { PANELS } from './panels'; export { PROVIDERS } from './providers'",
+      resolveDir: path.join(rootDir, 'src/data'),
+    },
     bundle: true,
     write: false,
     format: 'esm',
@@ -30,7 +33,7 @@ function loadPanels() {
   })
   const code = result.outputFiles[0].text
   const dataUrl = `data:text/javascript;base64,${Buffer.from(code).toString('base64')}`
-  return import(dataUrl).then((m) => m.PANELS)
+  return import(dataUrl)
 }
 
 function daysSince(dateStr) {
@@ -44,7 +47,7 @@ async function checkPanel(panel) {
   const stale = ageDays === null || ageDays > maxAgeDays
   const entry = {
     id: panel.id,
-    seller: panel.seller,
+    seller: PROVIDERS[panel.providerId].name + ' / ' + PROVIDERS[panel.providerId].domain,
     name: panel.name,
     sourceUrl: panel.sourceUrl,
     lastVerified: panel.lastVerified,
@@ -108,7 +111,7 @@ async function checkPanel(panel) {
   return entry
 }
 
-const panels = await loadPanels()
+const { PANELS: panels, PROVIDERS } = await loadPanels()
 const results = []
 for (const panel of panels) {
   results.push(await checkPanel(panel))

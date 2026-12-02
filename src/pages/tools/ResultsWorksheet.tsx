@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Page, Callout } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
 import { MARKERS, markerName } from '../../data/markers'
@@ -17,7 +17,9 @@ function loadDraft() {
 }
 
 export function ResultsWorksheet() {
-  const [params] = useSearchParams()
+  const { hash, search } = useLocation()
+  // New handoffs keep selections in the fragment. Older query links still work.
+  const params = useMemo(() => new URLSearchParams(hash.startsWith('#concern=') ? hash.slice(1) : search), [hash, search])
   const concernParam = params.get('concern') ?? ''
   const missingIds = useMemo(
     () => (params.get('missing') ?? '').split(',').filter(Boolean),

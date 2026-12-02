@@ -1,3 +1,4 @@
+import { PROVIDERS } from '../../data/providers'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page, Callout, Card } from '../../components/ui'
@@ -103,7 +104,7 @@ export function PanelCompleteness() {
                 <option value="">Custom marker selection</option>
                 {PANELS.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.seller.split(' / ')[0]} — {p.name} ({panelPriceLabel(p)})
+                    {PROVIDERS[p.providerId].name} — {p.name} ({panelPriceLabel(p)})
                   </option>
                 ))}
               </select>
@@ -148,59 +149,71 @@ export function PanelCompleteness() {
           </div>
 
           <Card>
-            <div className="flex items-center justify-between">
-              <p className="font-serif text-lg font-semibold text-ink">Coverage for this concern</p>
-              <span className="font-serif text-2xl font-semibold text-brand-dark">
-                {analysis.coverage}%
-              </span>
-            </div>
-            {selectedPanel && panelAnalysis && (
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-paper px-3 py-2 text-sm">
-                <span className="text-ink-soft">
-                  {selectedPanel.seller.split(' / ')[0]} · {panelPriceLabel(selectedPanel)}
-                </span>
-                {panelAnalysis.costPerRelevantMarker !== null ? (
-                  <span className="rounded-full bg-brand-wash px-2.5 py-0.5 text-xs font-semibold text-brand-dark">
-                    ${panelAnalysis.costPerRelevantMarker} / relevant marker ({panelAnalysis.relevantCount} relevant)
-                  </span>
-                ) : (
-                  <span className="text-xs text-ink-muted">Cost/marker unavailable</span>
-                )}
+            {concern.coreMarkers.length === 0 ? (
+              <div>
+                <h2 className="font-serif text-lg font-semibold text-ink">Routine panel scoring does not apply</h2>
+                <p className="mt-2 text-sm">You can still take the markers you selected to your worksheet.</p>
+                <Link className="text-sm text-brand-dark underline" to="/understand/womens-cycle-perimenopause-panels">
+                  When hormone testing can help during the menopause transition
+                </Link>
               </div>
-            )}
-            <progress
-              aria-label="Coverage for this concern"
-              className="coverage-progress mt-2 block h-2 w-full overflow-hidden rounded-full"
-              value={analysis.coverage}
-              max={100}
-            />
+            ) : (
+              <>
+                <div className="flex items-center justify-between">
+                  <p className="font-serif text-lg font-semibold text-ink">Coverage for this concern</p>
+                  <span className="font-serif text-2xl font-semibold text-brand-dark">
+                    {analysis.coverage}%
+                  </span>
+                </div>
+                {selectedPanel && panelAnalysis && (
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-paper px-3 py-2 text-sm">
+                    <span className="text-ink-soft">
+                      {PROVIDERS[selectedPanel.providerId].name} · {panelPriceLabel(selectedPanel)}
+                    </span>
+                    {panelAnalysis.costPerRelevantMarker !== null ? (
+                      <span className="rounded-full bg-brand-wash px-2.5 py-0.5 text-xs font-semibold text-brand-dark">
+                        ${panelAnalysis.costPerRelevantMarker} / relevant marker ({panelAnalysis.relevantCount} relevant)
+                      </span>
+                    ) : (
+                      <span className="text-xs text-ink-muted">Cost/marker unavailable</span>
+                    )}
+                  </div>
+                )}
+                <progress
+                  aria-label="Coverage for this concern"
+                  className="coverage-progress mt-2 block h-2 w-full overflow-hidden rounded-full"
+                  value={analysis.coverage}
+                  max={100}
+                />
 
-            <ResultList
-              title="Core markers covered"
-              empty="None yet — tick the markers your panel includes."
-              ids={analysis.coreHave}
-              tone="good"
-            />
-            <ResultList
-              title="Core markers missing"
-              empty="Nothing missing. This panel covers the core set."
-              ids={analysis.coreMissing}
-              tone="bad"
-            />
-            {analysis.supportHave.length > 0 && (
-              <ResultList title="Helpful supporting markers included" ids={analysis.supportHave} tone="ok" />
-            )}
-            {analysis.extras.length > 0 && (
-              <ResultList
-                title="Extra markers (outside this concern)"
-                ids={analysis.extras}
-                tone="note"
-                note="Not wrong — but for this concern they may be padding. Check they are not the reason for a higher price."
-              />
+                <ResultList
+                  title="Core markers covered"
+                  empty="None yet — tick the markers your panel includes."
+                  ids={analysis.coreHave}
+                  tone="good"
+                />
+                <ResultList
+                  title="Core markers missing"
+                  empty="Nothing missing. This panel covers the core set."
+                  ids={analysis.coreMissing}
+                  tone="bad"
+                />
+                {analysis.supportHave.length > 0 && (
+                  <ResultList title="Helpful supporting markers included" ids={analysis.supportHave} tone="ok" />
+                )}
+                {analysis.extras.length > 0 && (
+                  <ResultList
+                    title="Extra markers (outside this concern)"
+                    ids={analysis.extras}
+                    tone="note"
+                    note="Not wrong — but for this concern they may be padding. Check they are not the reason for a higher price."
+                  />
+                )}
+              </>
             )}
             <div className="mt-6 border-t border-line pt-4">
               <Link
-                to={`/tools/results-worksheet?${new URLSearchParams({
+                to={`/tools/results-worksheet#${new URLSearchParams({
                   concern: concernId,
                   ...(analysis.coreMissing.length ? { missing: analysis.coreMissing.join(',') } : {}),
                   ...(selected.size ? { have: Array.from(selected).join(',') } : {}),

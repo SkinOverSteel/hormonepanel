@@ -1,3 +1,4 @@
+import { PROVIDERS } from '../data/providers'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page, PageHeader, Callout, Card } from '../components/ui'
@@ -48,6 +49,8 @@ export function Find() {
     path: '/find',
   })
   const activeConcern = CONCERNS_BY_ID[concernId] ?? CONCERNS[0]
+  const canScore = activeConcern.coreMarkers.length > 0
+  const effectiveSort = canScore ? sortBy : 'transparency'
   const ranked = useMemo(() => {
     return [...PANELS]
       .map((p) => ({
@@ -56,21 +59,21 @@ export function Find() {
         concernAnalysis: analyzePanelForConcern(p, activeConcern),
       }))
       .sort((a, b) => {
-        if (sortBy === 'completeness') {
+        if (effectiveSort === 'completeness') {
           return (
             b.concernAnalysis.coverage - a.concernAnalysis.coverage ||
             b.score - a.score ||
-            a.panel.seller.localeCompare(b.panel.seller)
+            PROVIDERS[a.panel.providerId].name.localeCompare(PROVIDERS[b.panel.providerId].name)
           )
         }
-        if (sortBy === 'cost') {
+        if (effectiveSort === 'cost') {
           const ca = a.concernAnalysis.costPerRelevantMarker ?? Number.POSITIVE_INFINITY
           const cb = b.concernAnalysis.costPerRelevantMarker ?? Number.POSITIVE_INFINITY
-          return ca - cb || b.score - a.score || a.panel.seller.localeCompare(b.panel.seller)
+          return ca - cb || b.score - a.score || PROVIDERS[a.panel.providerId].name.localeCompare(PROVIDERS[b.panel.providerId].name)
         }
-        return b.score - a.score || a.panel.seller.localeCompare(b.panel.seller)
+        return b.score - a.score || PROVIDERS[a.panel.providerId].name.localeCompare(PROVIDERS[b.panel.providerId].name)
       })
-  }, [activeConcern, sortBy])
+  }, [activeConcern, effectiveSort])
 
   return (
     <Page>
@@ -121,7 +124,8 @@ export function Find() {
         <label className="w-full min-w-0 text-sm sm:w-auto">
           <span className="mb-1 block font-medium text-ink">Sort by</span>
           <select
-            value={sortBy}
+            value={effectiveSort}
+            disabled={!canScore}
             onChange={(e) => setSortBy(e.target.value as 'transparency' | 'completeness' | 'cost')}
             className="w-full max-w-full rounded-xl border border-line bg-surface px-3 py-2"
           >
@@ -132,6 +136,8 @@ export function Find() {
         </label>
       </div>
 
+      {!canScore && <p className="mt-3 text-sm text-ink-soft">{activeConcern.description}</p>}
+
       <div className="mt-6 space-y-4">
         {ranked.map(({ panel, score, reasons }, idx) => (
           <Card as="article" key={panel.id} className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
@@ -141,7 +147,7 @@ export function Find() {
               </div>
               <div className="min-w-0">
                 <h2 className="font-serif text-lg font-semibold text-ink">{panel.name}</h2>
-                <p className="text-sm text-ink-muted">{panel.seller}</p>
+                <p className="text-sm text-ink-muted">{PROVIDERS[panel.providerId].name} / {PROVIDERS[panel.providerId].domain}</p>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
                   {reasons.map((r) => (
                     <li key={r} className="flex items-center gap-1.5">
@@ -185,7 +191,7 @@ export function Find() {
                 <a
                   href={panel.sourceUrl}
                   target="_blank"
-                  rel="noopener noreferrer nofollow sponsored"
+                  rel={panel.affiliate ? 'noopener noreferrer nofollow sponsored' : 'noopener noreferrer'}
                   className="inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4"
                 >
                   View seller listing

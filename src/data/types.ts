@@ -1,3 +1,4 @@
+import type { ProviderId } from './providers'
 import type { SourceId } from './sources'
 
 // Shared domain types for hormonepanel.
@@ -86,7 +87,7 @@ export interface AssayInfo {
 
 export interface Panel {
   id: string
-  seller: string
+  providerId: ProviderId
   name: string
   // Marker ids included (best-effort from the seller's own listing).
   markers: string[]
