@@ -140,7 +140,7 @@ export function Home() {
               </Link>
             </div>
             <p className="mt-5 text-sm leading-relaxed text-ink-muted">
-              Prices include listed fees. Each listing links to its source.{' '}
+              Unconfirmed fees are labeled. Each listing links to its source.{' '}
               <Link to="/methodology" className="font-semibold text-brand-dark underline underline-offset-4">
                 How we verify listings
               </Link>

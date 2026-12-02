@@ -5,6 +5,7 @@ import { Page, PageHeader, Callout, Card } from '../components/ui'
 import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
 import { CONCERNS, CONCERNS_BY_ID } from '../data/concerns'
+import { panelTotalUsd } from '../lib/panelPrice'
 import { assessAssay } from '../lib/assay'
 import { analyzePanelForConcern } from '../lib/completeness'
 import { AssayBadge } from '../components/AssayBadge'
@@ -19,9 +20,9 @@ function transparencyScore(p: (typeof PANELS)[number]): { score: number; reasons
     score += 2
     reasons.push('Runs in a CLIA-certified lab')
   }
-  if (p.priceUsd != null) {
+  if (panelTotalUsd(p) !== null) {
     score += 1
-    reasons.push('Price published up front')
+    reasons.push('Regular price and required testing fees confirmed')
   }
   if (p.physicianReview) {
     score += 1

@@ -144,7 +144,7 @@ export function Methodology() {
           </p>
           <ul>
             <li>Runs in a CLIA-certified lab</li>
-            <li>Price published up front</li>
+            <li>Regular price and required testing fees confirmed</li>
             <li>Marker list disclosed in detail</li>
             <li>Stated HSA/FSA eligibility</li>
             <li>Physician review included</li>

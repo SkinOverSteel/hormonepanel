@@ -11,6 +11,7 @@ function panel(overrides: Partial<Panel>): Panel {
     markers: [],
     collection: 'lab blood draw',
     priceUsd: null,
+    requiredFeeUsd: null,
     turnaround: '3 days',
     physicianReview: false,
     hsaFsaEligible: 'varies',

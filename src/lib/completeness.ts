@@ -1,3 +1,4 @@
+import { panelTotalUsd } from './panelPrice'
 import type { ConcernProfile, Panel } from '../data/types'
 
 // Pure logic behind the Panel completeness checker (see pages/tools/PanelCompleteness).
@@ -49,7 +50,7 @@ export function analyzePanelForConcern(
 ): PanelConcernAnalysis {
   const base = analyzeCompleteness(concern, new Set(panel.markers))
   const relevantCount = base.coreHave.length + base.supportHave.length
-  const totalUsd = panel.priceUsd !== null ? panel.priceUsd + (panel.requiredFeeUsd ?? 0) : null
+  const totalUsd = panelTotalUsd(panel)
   const costPerRelevantMarker =
     totalUsd !== null && relevantCount > 0 ? Math.round(totalUsd / relevantCount) : null
   return { ...base, relevantCount, costPerRelevantMarker }
