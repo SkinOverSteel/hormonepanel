@@ -5,7 +5,7 @@ export function AffiliateDisclosure({ compact = false }: { compact?: boolean }) 
   if (compact) {
     return (
       <p className="text-xs text-ink-muted">
-        Some outbound links may be affiliate links. We disclose every one and never rank by payout.{' '}
+        We label paid referral links. Referral fees contribute zero points to directory rankings.{' '}
         <Link to="/methodology#affiliate" className="underline hover:text-brand-dark">
           How this works
         </Link>
@@ -16,7 +16,7 @@ export function AffiliateDisclosure({ compact = false }: { compact?: boolean }) 
     <div className="rounded-lg border border-line bg-surface p-4 text-sm text-ink-soft">
       <p className="mb-1 font-medium text-ink">Affiliate disclosure</p>
       <p>
-        Some links to testing services are affiliate links: if you buy after clicking, we may earn a
+        If you buy through a link labeled “Affiliate link,” we may earn a
         referral fee at no extra cost to you. It never changes a price, a ranking, or what we write.
         Rankings are based on published transparency and accreditation criteria only.{' '}
         <Link to="/methodology#affiliate" className="underline hover:text-brand-dark">

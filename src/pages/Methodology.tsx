@@ -173,8 +173,7 @@ export function Methodology() {
 
           <h2 id="affiliate" className="scroll-mt-24">Affiliate policy</h2>
           <p>
-            hormonepanel earns revenue through affiliate links to reputable testing services. Here is
-            exactly how we keep that honest:
+            A link labeled “Affiliate link” can earn hormonepanel a referral fee when a reader makes a purchase.
           </p>
           <ul>
             <li>We sell no tests, kits, or supplements of our own.</li>

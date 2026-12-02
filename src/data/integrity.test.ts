@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { MARKERS, MARKERS_BY_ID } from './markers'
 import { CONCERNS, CONCERNS_BY_ID } from './concerns'
+import { isProviderListing } from './providers'
 import { PANELS } from './panels'
 import { METABOLIC_PANELS, METABOLIC_PANELS_BY_ID } from './metabolicPanels'
 import { GRADE_META } from './types'
@@ -81,20 +82,37 @@ describe('panels dataset', () => {
     }
   })
 
-  it('every panel has a non-negative price or an explicit null', () => {
-    for (const p of PANELS) {
-      if (p.priceUsd !== null) {
-        expect(p.priceUsd, `panel ${p.id} price`).toBeGreaterThanOrEqual(0)
-      }
+  it('keeps product sources on their named provider’s domain', () => {
+    for (const panel of PANELS) {
+      expect(isProviderListing(panel.providerId, panel.sourceUrl), panel.id).toBe(true)
     }
   })
 
-  it('every panel has a source url and a last-verified date', () => {
+  it.each([
+    'https://marekdiagnostics.com/products/example',
+    'https://everlywell.com.example.org/products/example',
+    'https://everlywell.com@other.example/products/example',
+    'http://everlywell.com/products/example',
+    'https://everlywell.com/',
+    '',
+  ])('rejects a mismatched or invalid Everlywell listing %s', (url) => {
+    expect(isProviderListing('everlywell', url)).toBe(false)
+  })
+
+  it('checks fees, prices, calendar dates and marketed concerns', () => {
     for (const p of PANELS) {
-      expect(p.sourceUrl, `panel ${p.id} sourceUrl`).toMatch(/^https?:\/\//)
-      expect(p.lastVerified, `panel ${p.id} lastVerified`).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      for (const amount of [p.priceUsd, p.requiredFeeUsd]) {
+        if (amount == null) continue
+        expect(Number.isFinite(amount) && amount >= 0, p.id).toBe(true)
+      }
+      expect(p.lastVerified, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      const date = new Date(p.lastVerified + 'T00:00:00Z')
+      expect(date.toISOString().slice(0, 10), p.id).toBe(p.lastVerified)
+      expect(date.getTime(), p.id).toBeLessThanOrEqual(Date.now())
+      for (const id of p.marketedFor) expect(CONCERNS_BY_ID[id], p.id).toBeDefined()
     }
   })
+
 })
 
 describe('metabolic panels dataset', () => {

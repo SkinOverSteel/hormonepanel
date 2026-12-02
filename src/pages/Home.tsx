@@ -1,3 +1,4 @@
+import { PROVIDERS } from '../data/providers'
 import { track } from '@vercel/analytics'
 import { Link } from 'react-router-dom'
 import { BiomarkerShowcaseCard } from '../components/BiomarkerShowcaseCard'
@@ -65,7 +66,7 @@ function ListingReviewFigure() {
         <div className="flex flex-1 flex-col px-1 pb-1 pt-5 sm:px-2">
           <p className="text-sm font-medium text-brand-dark">Example from our comparison</p>
           <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">{listing.name}</p>
-          <p className="mt-1 text-sm text-ink-muted">{listing.seller.split(' / ')[0]}</p>
+          <p className="mt-1 text-sm text-ink-muted">{PROVIDERS[listing.providerId].name}</p>
           <dl className="my-4 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-3 text-sm">
             <div>
               <dt className="text-ink-muted">Listed total</dt>

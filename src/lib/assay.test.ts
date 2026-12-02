@@ -6,7 +6,7 @@ import type { Panel } from '../data/types'
 function panel(overrides: Partial<Panel>): Panel {
   return {
     id: 'test',
-    seller: 'Test Seller',
+    providerId: 'quest',
     name: 'Test Panel',
     markers: [],
     collection: 'lab blood draw',

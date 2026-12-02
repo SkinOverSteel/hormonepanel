@@ -1,3 +1,4 @@
+import { PROVIDERS } from '../data/providers'
 import { Link, useSearchParams } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import { BiomarkerShowcaseCard } from '../components/BiomarkerShowcaseCard'
@@ -23,7 +24,7 @@ function Price({ panel }: { panel: Panel }) {
   )
 }
 
-function SellerLink({ panel, concern = 'all' }: { panel: Panel; concern?: string }) {
+function SellerLink({ panel }: { panel: Panel }) {
   return (
     <>
       <a
@@ -33,16 +34,15 @@ function SellerLink({ panel, concern = 'all' }: { panel: Panel; concern?: string
         className="inline-block py-2 font-medium text-brand-dark underline decoration-brand-light underline-offset-4"
         onClick={() =>
           track('Comparison seller click', {
-            panel: panel.id,
-            concern,
+            provider: panel.providerId,
             affiliate: panel.affiliate,
           })
         }
       >
-        View listing at {panel.seller.split(' / ')[0]}
+        View listing at {PROVIDERS[panel.providerId].name}
       </a>
       {panel.affiliate && (
-        <p className="text-sm text-ink-muted">We may earn a referral fee on qualifying purchases.</p>
+        <p className="text-sm text-ink-muted">Affiliate link. We may earn a referral fee on qualifying purchases.</p>
       )}
     </>
   )
@@ -82,7 +82,7 @@ function PerimenopauseComparison() {
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {panels.map((panel) => (
             <li key={panel.id} className="rounded-lg border border-line bg-paper p-3 text-sm">
-              <h3 className="font-semibold text-ink">{panel.seller.split(' / ')[0]} · {panelPriceLabel(panel)}</h3>
+              <h3 className="font-semibold text-ink">{PROVIDERS[panel.providerId].name} · {panelPriceLabel(panel)}</h3>
               {panel.requiredFeeUsd ? <p className="mt-1 text-ink-muted">Includes a ${panel.requiredFeeUsd} physician fee.</p> : null}
               <p className="mt-1 text-ink-soft">
                 Also lists {panel.markers.filter((marker) => !shared.includes(marker)).map(markerName).join(', ')}.
@@ -93,8 +93,7 @@ function PerimenopauseComparison() {
           ))}
         </ul>
         <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-          Confirm eligibility, local availability and the checkout total with the seller. For when testing may
-          be appropriate, see the{' '}
+          {CONCERNS.find((item) => item.id === 'perimenopause')?.description} For guidance on when FSH testing may help, see the{' '}
           <Link to="/understand/womens-cycle-perimenopause-panels" className="text-brand-dark underline">cycle and menopause guide</Link>.
         </p>
         <Link to={`/compare?${comparison}#side-by-side`}
@@ -119,7 +118,7 @@ function SideBySide({
   const shared = markers.filter((marker) => panels.every((panel) => panel.markers.includes(marker)))
   const rows = [
     { label: 'Listed total', render: (panel: Panel) => <Price panel={panel} /> },
-    ...(activeConcern
+    ...(activeConcern?.coreMarkers.length
       ? [
           {
             label: `Cost / relevant marker (${activeConcern.label})`,
@@ -162,7 +161,7 @@ function SideBySide({
     },
     {
       label: 'Seller listing',
-      render: (panel: Panel) => <SellerLink panel={panel} concern={activeConcern?.id ?? 'all'} />,
+      render: (panel: Panel) => <SellerLink panel={panel} />,
     },
   ]
 
@@ -180,9 +179,9 @@ function SideBySide({
               {panels.map((panel) => (
                 <th key={panel.id} scope="col" className="p-2 align-top sm:p-4">
                   <span className="block text-ink">{panel.name}</span>
-                  <span className="block font-normal text-ink-muted">{panel.seller.split(' / ')[0]}</span>
+                  <span className="block font-normal text-ink-muted">{PROVIDERS[panel.providerId].name}</span>
                   <button type="button" onClick={() => remove(panel.id)}
-                    aria-label={`Remove ${panel.name} by ${panel.seller.split(' / ')[0]} from comparison`}
+                    aria-label={`Remove ${panel.name} by ${PROVIDERS[panel.providerId].name} from comparison`}
                     className="mt-1 min-h-10 font-medium text-brand-dark underline">
                     Remove
                   </button>
@@ -370,7 +369,7 @@ export function Compare() {
           Filtering by assay quality narrows to how hormones are measured — many sellers don&apos;t
           disclose their method, so a short list here often means the information simply isn&apos;t
           published.{' '}
-          <Link to="/methodology#assay" className="text-brand-dark hover:underline">
+          <Link to="/methodology#assay" className="text-brand-dark underline">
             How assay quality is assessed
           </Link>
         </p>
@@ -414,19 +413,19 @@ export function Compare() {
         {rows.map((p) => {
           const assessment = assessAssay(p)
           const isSelected = selected.some(({ id }) => id === p.id)
-          const concernAnalysis = activeConcern ? analyzePanelForConcern(p, activeConcern) : null
+          const concernAnalysis = activeConcern?.coreMarkers.length ? analyzePanelForConcern(p, activeConcern) : null
           return (
             <li key={p.id} className="flex min-w-0 flex-col rounded-2xl border border-line bg-card p-5 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm text-ink-muted">{p.seller}</p>
+                  <p className="text-sm text-ink-muted">{PROVIDERS[p.providerId].name} / {PROVIDERS[p.providerId].domain}</p>
                   <h2 className="mt-1 font-serif text-xl font-semibold text-ink">{p.name}</h2>
                 </div>
                 <AssayBadge tier={assessment.tier} label={assessment.label} />
               </div>
               <label className="mt-2 flex min-h-10 w-fit items-center gap-2 text-sm text-ink-soft has-[:disabled]:text-ink-muted">
                 <input type="checkbox" checked={isSelected} disabled={!isSelected && selected.length === 2}
-                  aria-label={`Compare ${p.name} by ${p.seller.split(' / ')[0]}`}
+                  aria-label={`Compare ${p.name} by ${PROVIDERS[p.providerId].name}`}
                   onChange={() => togglePanel(p.id)} className="h-4 w-4 accent-brand" />
                 Compare this panel
               </label>
@@ -482,7 +481,7 @@ export function Compare() {
                 </div>
               </details>
               <div className="mt-auto border-t border-line pt-3">
-                <SellerLink panel={p} concern={concern} />
+                <SellerLink panel={p} />
               </div>
             </li>
           )
@@ -494,7 +493,7 @@ export function Compare() {
         Marker lists reflect each seller’s own description and may abbreviate assay details (for
         example, whether a "free testosterone" is calculated or the less reliable direct method).
         Always confirm on the seller’s page.{' '}
-        <Link to="/understand/mens-t-vs-broader-panel" className="text-brand-dark hover:underline">
+        <Link to="/understand/mens-t-vs-broader-panel" className="text-brand-dark underline">
           Why assay method matters →
         </Link>
       </p>

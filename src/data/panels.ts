@@ -10,10 +10,8 @@ import type { Panel } from './types'
 // tells a reader how fresh each row is. Ranking is always by transparency /
 // accreditation criteria, never by affiliate payout.
 //
-// `affiliate: true` marks sellers that run an affiliate program we intend to use;
-// until the site is live with those relationships in place, outbound links are
-// plain links. The disclosure copy explains that a fee only applies if you buy
-// after clicking, and never changes your price or our ranking.
+// Set affiliate only for a link with an active referral arrangement. All current
+// URLs are plain product links according to the catalog record.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const DATA_IS_PLACEHOLDER = false
@@ -21,7 +19,7 @@ export const DATA_IS_PLACEHOLDER = false
 export const PANELS: Panel[] = [
   {
     id: 'quest-total-t',
-    seller: 'Quest Health / questhealth.com',
+    providerId: 'quest',
     name: 'Testosterone Test',
     markers: ['total-t'],
     collection: 'lab blood draw',
@@ -41,7 +39,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'labcorp-total-t',
-    seller: 'Labcorp OnDemand / ondemand.labcorp.com',
+    providerId: 'labcorp',
     name: 'Total Testosterone Test',
     markers: ['total-t'],
     collection: 'lab blood draw',
@@ -59,7 +57,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'labcorp-comprehensive-t',
-    seller: 'Labcorp OnDemand / ondemand.labcorp.com',
+    providerId: 'labcorp',
     name: 'Comprehensive Testosterone Test',
     markers: ['total-t', 'free-t', 'shbg', 'albumin'],
     collection: 'lab blood draw',
@@ -78,7 +76,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'everlywell-mens-health',
-    seller: 'Everlywell / everlywell.com',
+    providerId: 'everlywell',
     name: "Men's Health Test",
     markers: ['total-t', 'cortisol', 'dhea-s', 'estradiol'],
     collection: 'at-home finger-stick and saliva',
@@ -90,7 +88,7 @@ export const PANELS: Panel[] = [
     hsaFsaEligible: 'yes',
     cliaLab: true,
     marketedFor: ['low-t-men', 'general-wellness'],
-    affiliate: true,
+    affiliate: false,
     sourceUrl: 'https://www.everlywell.com/products/mens-health-test/',
     lastVerified: '2026-11-23',
     notes:
@@ -98,7 +96,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'everlywell-testosterone',
-    seller: 'Everlywell / everlywell.com',
+    providerId: 'everlywell',
     name: 'Testosterone Test',
     markers: ['total-t'],
     collection: 'at-home finger-stick',
@@ -109,7 +107,7 @@ export const PANELS: Panel[] = [
     hsaFsaEligible: 'yes',
     cliaLab: true,
     marketedFor: ['low-t-men'],
-    affiliate: true,
+    affiliate: false,
     sourceUrl: 'https://www.everlywell.com/everywhere/kits/testosterone-test/',
     lastVerified: '2026-11-23',
     notes:
@@ -117,7 +115,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'marek-comprehensive',
-    seller: 'Marek Diagnostics / marekdiagnostics.com',
+    providerId: 'marek',
     name: 'Total Health Panel — Comprehensive',
     markers: [
       'total-t',
@@ -143,7 +141,7 @@ export const PANELS: Panel[] = [
     hsaFsaEligible: 'yes',
     cliaLab: true,
     marketedFor: ['low-t-men', 'thyroid-plus-hormones', 'general-wellness'],
-    affiliate: true,
+    affiliate: false,
     sourceUrl: 'https://marekdiagnostics.com/products/total-health-panel-comprehensive',
     lastVerified: '2026-11-23',
     assay: { totalT: 'lc-ms', freeT: 'equilibrium-dialysis', estradiol: 'sensitive-lc-ms' },
@@ -152,7 +150,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'marek-base',
-    seller: 'Marek Diagnostics / marekdiagnostics.com',
+    providerId: 'marek',
     name: 'Base Lab Panel (male)',
     markers: ['total-t', 'free-t', 'shbg', 'estradiol', 'lh', 'fsh', 'tsh', 'free-t4', 'hba1c', 'fasting-insulin', 'psa'],
     collection: 'lab blood draw',
@@ -163,7 +161,7 @@ export const PANELS: Panel[] = [
     hsaFsaEligible: 'yes',
     cliaLab: true,
     marketedFor: ['low-t-men', 'general-wellness'],
-    affiliate: true,
+    affiliate: false,
     sourceUrl: 'https://marekdiagnostics.com/products/basic-male-panel-package',
     lastVerified: '2026-11-23',
     assay: { totalT: 'immunoassay', freeT: 'calculated', estradiol: 'standard-immunoassay' },
@@ -172,7 +170,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'quest-menopause',
-    seller: 'Quest Health / questhealth.com',
+    providerId: 'quest',
     name: 'Menopause & Perimenopause Assessment Panel',
     markers: ['estradiol', 'fsh', 'lh', 'tsh', 'prolactin'],
     collection: 'lab blood draw',
@@ -193,7 +191,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'labcorp-menopause',
-    seller: 'Labcorp OnDemand / ondemand.labcorp.com',
+    providerId: 'labcorp',
     name: 'Menopause Test',
     markers: ['estradiol', 'fsh', 'lh', 'progesterone'],
     collection: 'lab blood draw',
@@ -211,7 +209,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'everlywell-womens-health',
-    seller: 'Everlywell / everlywell.com',
+    providerId: 'everlywell',
     name: "Women's Health Test",
     markers: ['estradiol', 'progesterone', 'lh', 'fsh', 'cortisol', 'tsh', 'free-t4', 'total-t'],
     collection: 'at-home finger-stick and saliva',
@@ -222,7 +220,7 @@ export const PANELS: Panel[] = [
     hsaFsaEligible: 'yes',
     cliaLab: true,
     marketedFor: ['perimenopause', 'general-wellness'],
-    affiliate: true,
+    affiliate: false,
     sourceUrl: 'https://www.everlywell.com/products/womens-health-test/',
     lastVerified: '2026-11-23',
     notes:
@@ -230,7 +228,7 @@ export const PANELS: Panel[] = [
   },
   {
     id: 'everlywell-womens-fertility',
-    seller: 'Everlywell / everlywell.com',
+    providerId: 'everlywell',
     name: "Women's Fertility Test",
     markers: ['estradiol', 'lh', 'fsh', 'tsh', 'total-t'],
     collection: 'at-home finger-stick',
@@ -242,7 +240,7 @@ export const PANELS: Panel[] = [
     hsaFsaEligible: 'yes',
     cliaLab: true,
     marketedFor: ['fertility-women', 'perimenopause'],
-    affiliate: true,
+    affiliate: false,
     sourceUrl: 'https://www.everlywell.com/products/womens-fertility-test/',
     lastVerified: '2026-11-23',
     notes:

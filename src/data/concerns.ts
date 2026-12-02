@@ -29,9 +29,9 @@ export const CONCERNS: ConcernProfile[] = [
     label: 'Perimenopause / menopause (women)',
     sex: 'female',
     description:
-      'Cycle changes, hot flashes, sleep and mood shifts in the 40s–50s — understanding the menopause transition.',
-    coreMarkers: ['fsh', 'estradiol', 'lh'],
-    supportingMarkers: ['tsh', 'progesterone', 'total-t', 'shbg'],
+      'For otherwise healthy people aged 45 or over with typical symptoms, NICE advises identifying perimenopause clinically. New hot flashes or night sweats together with menstrual cycle changes can be sufficient. There is no routine panel to score.',
+    coreMarkers: [],
+    supportingMarkers: [],
   },
   {
     id: 'fertility-women',
