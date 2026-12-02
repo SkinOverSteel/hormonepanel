@@ -11,7 +11,7 @@ import { assessAssay } from '../lib/assay'
 import { analyzePanelForConcern } from '../lib/completeness'
 import { AssayBadge } from '../components/AssayBadge'
 import { useSeo } from '../lib/seo'
-import { panelPriceLabel } from '../lib/panelPrice'
+import { panelPriceLabel, panelTotalUsd } from '../lib/panelPrice'
 
 type Panel = (typeof PANELS)[number]
 
@@ -54,9 +54,10 @@ function PerimenopauseComparison() {
   if (DATA_IS_PLACEHOLDER || !quest || !labcorp) return null
 
   const panels = [quest, labcorp]
-  const underBudget = panels.every(({ priceUsd, requiredFeeUsd }) =>
-    priceUsd !== null && priceUsd + (requiredFeeUsd ?? 0) < 175,
-  )
+  const underBudget = panels.every((panel) => {
+    const total = panelTotalUsd(panel)
+    return total !== null && total < 175
+  })
   const shared = quest.markers.filter((marker) => labcorp.markers.includes(marker))
   const comparison = new URLSearchParams([
     ['concern', 'perimenopause'],
@@ -117,7 +118,7 @@ function SideBySide({
   const markers = [...new Set(panels.flatMap((panel) => panel.markers))]
   const shared = markers.filter((marker) => panels.every((panel) => panel.markers.includes(marker)))
   const rows = [
-    { label: 'Listed total', render: (panel: Panel) => <Price panel={panel} /> },
+    { label: 'Regular price', render: (panel: Panel) => <Price panel={panel} /> },
     ...(activeConcern?.coreMarkers.length
       ? [
           {
@@ -266,7 +267,7 @@ export function Compare() {
           name: 'Do listed prices include required physician or draw fees?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. Listed totals on hormonepanel include published required physician review or lab fees, and note when a seller hides pricing behind client-side rendering.',
+            text: 'Totals include confirmed required testing fees. When a fee is unconfirmed, we show the list price and omit cost-per-marker estimates.',
           },
         },
       ],
@@ -406,7 +407,7 @@ export function Compare() {
       )}
 
       <p className="mb-3 text-sm text-ink-muted" role="status">
-        {rows.length === 1 ? '1 panel' : `${rows.length} panels`} · Regular prices include listed required fees.
+        {rows.length === 1 ? '1 panel' : `${rows.length} panels`} · Totals include confirmed required fees. List prices with unconfirmed fees are labeled.
         Check the seller for promotions and optional services.
       </p>
       <ul className="grid gap-4 lg:grid-cols-2">
@@ -431,7 +432,7 @@ export function Compare() {
               </label>
               <dl className="mt-4 grid grid-cols-2 gap-4 rounded-lg bg-paper p-3 text-sm">
                 <div>
-                  <dt className="text-ink-muted">Listed total</dt>
+                  <dt className="text-ink-muted">Regular price</dt>
                   <dd><Price panel={p} /></dd>
                 </div>
                 <div>

@@ -94,7 +94,8 @@ export interface Panel {
   collection: CollectionMethod
   // Price as listed by the seller, in USD. Null when it varies / unpublished.
   priceUsd: number | null
-  requiredFeeUsd?: number
+  // Additional required testing fees for the standard collection option. Null if unconfirmed.
+  requiredFeeUsd: number | null
   priceNote?: string
   turnaround: string
   physicianReview: boolean

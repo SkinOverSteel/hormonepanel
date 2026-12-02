@@ -75,10 +75,10 @@ describe('analyzePanelForConcern', () => {
 
   it('returns null costPerRelevantMarker when priceUsd is null or no relevant markers', () => {
     expect(
-      analyzePanelForConcern({ markers: ['total-t'], priceUsd: null }, concern).costPerRelevantMarker,
+      analyzePanelForConcern({ markers: ['total-t'], priceUsd: null, requiredFeeUsd: 0 }, concern).costPerRelevantMarker,
     ).toBeNull()
     expect(
-      analyzePanelForConcern({ markers: ['psa'], priceUsd: 99 }, concern).costPerRelevantMarker,
+      analyzePanelForConcern({ markers: ['psa'], priceUsd: 99, requiredFeeUsd: 0 }, concern).costPerRelevantMarker,
     ).toBeNull()
   })
 })
