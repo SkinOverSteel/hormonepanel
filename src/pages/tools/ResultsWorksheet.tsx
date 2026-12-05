@@ -239,7 +239,7 @@ export function ResultsWorksheet() {
           {filled.length === 0 ? (
             <p className="mt-1 text-sm text-ink-muted">No results entered yet.</p>
           ) : (
-            <table className="mt-2 w-full table-fixed text-sm [overflow-wrap:anywhere]">
+            <table className="mt-2 w-full table-fixed text-sm wrap-anywhere">
               <tbody>
                 {filled.map((r, i) => {
                   const m = MARKERS.find((x) => x.id === r.markerId)
@@ -300,7 +300,7 @@ function SummaryBlock({ title, text }: { title: string; text: string }) {
   return (
     <div className="mt-4">
       <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-muted">{title}</h3>
-      <p className="mt-1 whitespace-pre-wrap text-sm text-ink-soft [overflow-wrap:anywhere]">{text}</p>
+      <p className="mt-1 whitespace-pre-wrap text-sm text-ink-soft wrap-anywhere">{text}</p>
     </div>
   )
 }

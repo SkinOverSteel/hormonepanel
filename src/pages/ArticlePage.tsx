@@ -65,7 +65,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
         <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-brand-dark">
           {article.entryPoint}
         </p>
-        <h1 className="mt-1 text-3xl font-semibold leading-tight text-ink md:text-4xl">
+        <h1 className="mt-1 text-3xl font-semibold leading-tight text-ink md:text-4xl/10">
           {article.title}
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">{article.summary}</p>

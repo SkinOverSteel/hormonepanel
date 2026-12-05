@@ -173,7 +173,7 @@ function SideBySide({
         <strong>Markers listed for both:</strong> {shared.map(markerName).join(', ') || 'None shown'}
       </p>
       <div className="rounded-xl border border-line bg-surface">
-        <table aria-labelledby="comparison-heading" className="w-full table-fixed break-words text-left text-sm">
+        <table aria-labelledby="comparison-heading" className="w-full table-fixed wrap-break-word text-left text-sm">
           <thead>
             <tr>
               <th scope="col" className="w-[25%] p-2 align-top sm:p-4">Detail</th>
@@ -416,7 +416,7 @@ export function Compare() {
           const isSelected = selected.some(({ id }) => id === p.id)
           const concernAnalysis = activeConcern?.coreMarkers.length ? analyzePanelForConcern(p, activeConcern) : null
           return (
-            <li key={p.id} className="flex min-w-0 flex-col rounded-2xl border border-line bg-card p-5 shadow-sm">
+            <li key={p.id} className="flex min-w-0 flex-col rounded-2xl border border-line bg-card p-5 shadow-xs">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="text-sm text-ink-muted">{PROVIDERS[p.providerId].name} / {PROVIDERS[p.providerId].domain}</p>
@@ -424,7 +424,7 @@ export function Compare() {
                 </div>
                 <AssayBadge tier={assessment.tier} label={assessment.label} />
               </div>
-              <label className="mt-2 flex min-h-10 w-fit items-center gap-2 text-sm text-ink-soft has-[:disabled]:text-ink-muted">
+              <label className="mt-2 flex min-h-10 w-fit items-center gap-2 text-sm text-ink-soft has-disabled:text-ink-muted">
                 <input type="checkbox" checked={isSelected} disabled={!isSelected && selected.length === 2}
                   aria-label={`Compare ${p.name} by ${PROVIDERS[p.providerId].name}`}
                   onChange={() => togglePanel(p.id)} className="h-4 w-4 accent-brand" />
@@ -467,7 +467,7 @@ export function Compare() {
               <h3 className="mt-4 text-sm font-semibold text-ink">Markers covered here</h3>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {p.markers.map((marker) => (
-                  <li key={marker} className="rounded border border-line px-2 py-1 text-sm text-ink-soft">
+                  <li key={marker} className="rounded-sm border border-line px-2 py-1 text-sm text-ink-soft">
                     {markerName(marker)}
                   </li>
                 ))}

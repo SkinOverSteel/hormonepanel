@@ -112,7 +112,7 @@ export function PanelCompleteness() {
 
             <div className="mt-5">
               <p className="mb-2 text-sm font-medium text-ink">Markers in the panel</p>
-              <div className="max-h-[22rem] space-y-1.5 overflow-y-auto rounded-lg border border-line bg-surface p-3">
+              <div className="max-h-88 space-y-1.5 overflow-y-auto rounded-lg border border-line bg-surface p-3">
                 {relevantMarkers.map((m) => {
                   const role = concern.coreMarkers.includes(m.id)
                     ? 'core'
@@ -122,7 +122,7 @@ export function PanelCompleteness() {
                   return (
                     <label
                       key={m.id}
-                      className="flex cursor-pointer items-center gap-2 rounded px-1 py-1 text-sm hover:bg-paper"
+                      className="flex cursor-pointer items-center gap-2 rounded-sm px-1 py-1 text-sm hover:bg-paper"
                     >
                       <input
                         type="checkbox"
@@ -132,12 +132,12 @@ export function PanelCompleteness() {
                       />
                       <span className="flex-1 text-ink-soft">{m.name}</span>
                       {role === 'core' && (
-                        <span className="rounded bg-brand-wash px-1.5 py-0.5 text-[0.65rem] font-medium uppercase text-brand-dark">
+                        <span className="rounded-sm bg-brand-wash px-1.5 py-0.5 text-[0.65rem]/5 font-medium uppercase text-brand-dark">
                           core
                         </span>
                       )}
                       {role === 'supporting' && (
-                        <span className="rounded bg-plum-wash px-1.5 py-0.5 text-[0.65rem] font-medium uppercase text-plum-dark">
+                        <span className="rounded-sm bg-plum-wash px-1.5 py-0.5 text-[0.65rem]/5 font-medium uppercase text-plum-dark">
                           support
                         </span>
                       )}

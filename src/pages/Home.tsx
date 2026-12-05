@@ -160,7 +160,7 @@ export function Home() {
         </div>
       </section>
 
-      <Page className="!pt-8 lg:!pt-10">
+      <Page className="pt-8! lg:pt-10!">
         <section aria-labelledby="testing-topics">
           <h2 id="testing-topics" className="mb-6 text-3xl font-semibold">Hormone, blood and genetic testing</h2>
           <div className="grid gap-5 md:grid-cols-3">
@@ -258,7 +258,7 @@ export function Home() {
                 We organize direct-to-consumer hormone tests so you can see what’s included,
                 what it costs, and where to order before choosing a seller.
               </p>
-              <dl className="mt-6 divide-y divide-white/[0.15] border-y border-white/[0.15]">
+              <dl className="mt-6 divide-y divide-white/15 border-y border-white/15">
                 <div className="py-3">
                   <dt className="font-semibold text-white">See what you’re paying for</dt>
                   <dd className="mt-1 text-sm leading-relaxed text-paper">
