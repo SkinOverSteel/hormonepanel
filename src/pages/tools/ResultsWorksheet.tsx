@@ -55,6 +55,8 @@ export function ResultsWorksheet() {
     try {
       localStorage.setItem(WORKSHEET_STORAGE_KEY, JSON.stringify({ rows, symptoms, goal, when }))
     } catch {
+      // Reports a failure from the external store (localStorage); runs only when a save throws.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStorageError('Your browser could not save this draft.')
     }
   }, [remember, rows, symptoms, goal, when])
