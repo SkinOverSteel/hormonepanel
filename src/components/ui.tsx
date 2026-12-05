@@ -18,7 +18,7 @@ export function PageHeader({
       {eyebrow && (
         <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-brand-dark">{eyebrow}</p>
       )}
-      <h1 className="text-3xl font-semibold leading-tight text-ink md:text-4xl">{title}</h1>
+      <h1 className="text-3xl font-semibold leading-tight text-ink md:text-4xl/10">{title}</h1>
       {lead && <p className="mt-4 text-lg leading-relaxed text-ink-soft">{lead}</p>}
     </header>
   )
@@ -59,7 +59,7 @@ export function Card({
   id?: string
 }) {
   return (
-    <As id={id} className={`min-w-0 rounded-2xl border border-line bg-card p-5 shadow-sm ${className}`}>
+    <As id={id} className={`min-w-0 rounded-2xl border border-line bg-card p-5 shadow-xs ${className}`}>
       {children}
     </As>
   )

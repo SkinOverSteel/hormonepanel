@@ -167,11 +167,11 @@ export function BiomarkerShowcaseCard({
 }: Props) {
   return (
     <figure className={`m-0 min-w-0 ${className}`}>
-      <div className={`biomarker-frame relative isolate overflow-hidden rounded-3xl border border-line ${wide ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
+      <div className={`biomarker-frame relative isolate overflow-hidden rounded-3xl border border-line ${wide ? 'aspect-video' : 'aspect-4/3'}`}>
         <BiomarkerMotif motif={motif} className="absolute left-[33%] top-[5%] w-[34%] text-clinical-dark" />
         {artwork && <ResponsiveArt key={artwork.slot} artwork={artwork} sizes={sizes} priority={priority} />}
       </div>
-      <figcaption className="biomarker-glass relative mx-2 -mt-10 rounded-2xl border border-control/50 p-3 shadow-sm sm:mx-3">
+      <figcaption className="biomarker-glass relative mx-2 -mt-10 rounded-2xl border border-control/50 p-3 shadow-xs sm:mx-3">
         <div className="flex items-center gap-2.5">
           <BiomarkerMotif motif={motif} className="size-9 shrink-0 rounded-lg bg-clinical-wash p-1 text-clinical-dark" />
           <div className="min-w-0">

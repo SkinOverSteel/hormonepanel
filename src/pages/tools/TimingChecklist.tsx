@@ -159,7 +159,7 @@ export function TimingChecklist() {
         <ul className="mt-3 space-y-2.5">
           {items.map((it, i) => (
             <li key={i} className="flex gap-3 rounded-lg border border-line bg-surface p-3">
-              <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded border border-brand-light text-brand-dark">
+              <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-sm border border-brand-light text-brand-dark">
                 <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3">
                   <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

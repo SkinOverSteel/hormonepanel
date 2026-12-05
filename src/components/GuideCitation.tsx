@@ -16,7 +16,7 @@ export function GuideCitation({ url, citation }: { url: string; citation: string
     <details className="mt-5 rounded-2xl border border-line bg-card px-4 py-3">
       <summary className="cursor-pointer font-medium text-brand-dark">Cite or share this guide</summary>
       <div className="mt-3">
-        <p className="break-words text-sm text-ink-soft">{citation}</p>
+        <p className="wrap-break-word text-sm text-ink-soft">{citation}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={() => copy(url, 'Link')}
             className="min-h-10 rounded-md border border-line px-3 text-sm font-medium text-brand-dark hover:bg-brand-wash">
