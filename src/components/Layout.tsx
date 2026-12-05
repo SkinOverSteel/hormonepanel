@@ -27,11 +27,13 @@ function Logo() {
 }
 
 export function Layout() {
-  const [open, setOpen] = useState(false)
   const { pathname, hash } = useLocation()
+  // The menu is open only for the location it was opened on, so navigating closes it.
+  const location = pathname + hash
+  const [openAt, setOpenAt] = useState<string | null>(null)
+  const open = openAt === location
 
   useEffect(() => {
-    setOpen(false)
     const section = hash && document.getElementById(hash.slice(1))
     if (section) section.scrollIntoView()
     else window.scrollTo(0, 0)
@@ -65,7 +67,7 @@ export function Layout() {
           </nav>
           <button
             className="rounded-md p-2 text-ink-soft md:hidden"
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => setOpenAt(open ? null : location)}
             aria-label="Toggle menu"
             aria-expanded={open}
           >
