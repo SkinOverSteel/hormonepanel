@@ -1,39 +1,30 @@
 import type { RouteObject } from 'react-router-dom'
 import { Layout } from './components/Layout'
-import { Home } from './pages/Home'
-import { Understand } from './pages/Understand'
-import { ArticlePage } from './pages/ArticlePage'
-import { Compare } from './pages/Compare'
-import { Metabolic } from './pages/Metabolic'
-import { Tools } from './pages/Tools'
-import { BioavailableT } from './pages/tools/BioavailableT'
-import { PanelCompleteness } from './pages/tools/PanelCompleteness'
-import { TimingChecklist } from './pages/tools/TimingChecklist'
-import { ResultsWorksheet } from './pages/tools/ResultsWorksheet'
-import { MetabolicContext } from './pages/tools/MetabolicContext'
-import { Find } from './pages/Find'
-import { Methodology } from './pages/Methodology'
-import { NotFound } from './pages/NotFound'
+
+// Each page loads as its own file the first time it is visited, so a visitor
+// downloads only the code for the pages they open.
+const page = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) =>
+  async () => ({ Component: (await load())[name] })
 
 export const routes: RouteObject[] = [
   {
     path: '/',
     element: <Layout />,
     children: [
-      { index: true, element: <Home /> },
-      { path: 'understand', element: <Understand /> },
-      { path: 'understand/:slug', element: <ArticlePage /> },
-      { path: 'compare', element: <Compare /> },
-      { path: 'metabolic', element: <Metabolic /> },
-      { path: 'tools', element: <Tools /> },
-      { path: 'tools/bioavailable-testosterone', element: <BioavailableT /> },
-      { path: 'tools/panel-completeness', element: <PanelCompleteness /> },
-      { path: 'tools/timing-prep', element: <TimingChecklist /> },
-      { path: 'tools/results-worksheet', element: <ResultsWorksheet /> },
-      { path: 'tools/metabolic-context', element: <MetabolicContext /> },
-      { path: 'find', element: <Find /> },
-      { path: 'methodology', element: <Methodology /> },
-      { path: '*', element: <NotFound /> },
+      { index: true, lazy: page(() => import('./pages/Home'), 'Home') },
+      { path: 'understand', lazy: page(() => import('./pages/Understand'), 'Understand') },
+      { path: 'understand/:slug', lazy: page(() => import('./pages/ArticlePage'), 'ArticlePage') },
+      { path: 'compare', lazy: page(() => import('./pages/Compare'), 'Compare') },
+      { path: 'metabolic', lazy: page(() => import('./pages/Metabolic'), 'Metabolic') },
+      { path: 'tools', lazy: page(() => import('./pages/Tools'), 'Tools') },
+      { path: 'tools/bioavailable-testosterone', lazy: page(() => import('./pages/tools/BioavailableT'), 'BioavailableT') },
+      { path: 'tools/panel-completeness', lazy: page(() => import('./pages/tools/PanelCompleteness'), 'PanelCompleteness') },
+      { path: 'tools/timing-prep', lazy: page(() => import('./pages/tools/TimingChecklist'), 'TimingChecklist') },
+      { path: 'tools/results-worksheet', lazy: page(() => import('./pages/tools/ResultsWorksheet'), 'ResultsWorksheet') },
+      { path: 'tools/metabolic-context', lazy: page(() => import('./pages/tools/MetabolicContext'), 'MetabolicContext') },
+      { path: 'find', lazy: page(() => import('./pages/Find'), 'Find') },
+      { path: 'methodology', lazy: page(() => import('./pages/Methodology'), 'Methodology') },
+      { path: '*', lazy: page(() => import('./pages/NotFound'), 'NotFound') },
     ],
   },
 ]
