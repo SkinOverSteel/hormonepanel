@@ -11,8 +11,8 @@ export function Availability({ offer }: { offer: Offer }) {
       <MapPinOff size={13} aria-hidden />
       {offer.outOfStock && 'Out of stock · '}
       {offer.states
-        ? (offer.id.startsWith('quest-') ? 'Draw limits in ' : 'Unavailable in ') +
-          offer.states.unavailable.join(', ')
+        ? (offer.states.kind === 'travel' ? 'Travel from ' : 'Excludes ') +
+          offer.states.regions.join(', ')
         : 'State availability —'}
     </span>
   )

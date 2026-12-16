@@ -41,7 +41,7 @@ The comparison hub at `/compare` links to three editorial pairs in `data/compari
 
 Run `pnpm build` and then `pnpm preview` on Node 24 for the full quiz, including the email endpoint. Select estradiol, prolactin, lab collection, confirmed fees and CA. Submit a synthetic address such as reader@example.com. The expected result is `/panels/quest-menopause`. Changing CA to HI excludes both possible lab bundles with complete prices. No match means no email prompt.
 
-The five questions filter the eight eligible bundles on the device. A ninth bundle was marked out of stock. Fewer extra markers rank first, followed by verified totals and then catalog order. Unknown state restrictions remain unknown. The quiz matches the requested items and cannot assess medical eligibility. The result is an ordinary panel URL with no answers, email or tracking parameters. Each panel retains its existing publication gate.
+The five questions filter the eight eligible bundles on the device. A ninth bundle was marked out of stock. Fewer extra markers rank first, followed by verified totals and then catalog order. Travel for a blood draw requires opting in on the state question. A purchase exclusion always removes the listing. The quiz matches the requested items and cannot assess medical eligibility. The result is an ordinary panel URL with no answers, email or tracking parameters. Each panel retains its existing publication gate.
 
 The loopback review server accepts only a same-origin JSON POST to `/api/quiz-email` with a single email field. It validates and deduplicates addresses in SQLite, acknowledges success with HTTP 204 and sends no email. By default, access records disappear at shutdown. For persistent local tests, set `HP_EMAIL_DB` to an absolute private database path outside the checkout. Keep real addresses out of review sessions. The static export and Next development server alone cannot collect addresses. Before launch, configure a durable same-origin endpoint with approved retention, deletion, access controls and rate limits. The access gate grants no marketing permission.
 
@@ -84,7 +84,7 @@ Record a clinical reviewer in `data/reviewers.ts` after verifying their name and
 - Review the 35 Labcorp examples covering 21 markers. Each applies only to its cited test and group. HOMA-IR has no verified interval here.
 - TODO: Verify an exact HOMA-IR listing before adding a seller CTA.
 - Confirm required provider fees for the four Everlywell listings. A null component suppresses the entire total. Zero means a verified inclusion.
-- Confirm state restrictions where the catalog is silent. Eight listings document collection or state restrictions. Recheck all seller terms and referral status before launch.
+- All 14 listings have documented location restrictions. See the launch notes for the distinction between purchase and collection limits. Recheck all seller terms and referral status before launch.
 
 ## Existing production site
 

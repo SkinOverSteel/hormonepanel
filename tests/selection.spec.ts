@@ -85,3 +85,26 @@ test('unavailable kits stay visible for comparison and out of quiz recommendatio
     'everlywell-womens-fertility',
   )
 })
+
+test('out-of-state draws require a travel choice and never override a purchase exclusion', async ({
+  page,
+}) => {
+  await answer(page, ['total-t', 'free-t', 'lab', 'known', 'HI'])
+  await expect(page.locator('#none')).toBeVisible()
+  await page.click('#back')
+  const travel = page.locator('#travel')
+  await travel.check()
+  await page.selectOption('#q4', 'ME')
+  await expect(travel).not.toBeChecked()
+  await page.selectOption('#q4', 'HI')
+  await travel.check()
+  await page.click('#match [type=submit]')
+  await page.fill('#email', 'reader@example.com')
+  await page.click('#match [type=submit]')
+  await expect(page).toHaveURL(/panels\/labcorp-comprehensive-t$/)
+  await expect(page.locator('#decision .availability')).toContainText('Travel from HI, ME, ND')
+  await answer(page, ['estradiol', 'prolactin', 'lab', 'known', 'HI'])
+  await expect(page.locator('#none')).toBeVisible()
+  await page.click('#back')
+  await expect(travel).toBeHidden()
+})

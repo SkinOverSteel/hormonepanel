@@ -4,7 +4,16 @@ const box = document.querySelector<HTMLElement>('#questions')!
 const candidates: Candidate[] = JSON.parse(box.dataset.options!)
 const form = box.querySelector('form')!
 const questions = Array.from(form.querySelectorAll('select'))
-const email = form.querySelector('input')!
+const email = form.querySelector<HTMLInputElement>('#email')!
+const travel = form.querySelector<HTMLInputElement>('#travel')!
+const answers = () => questions.map((q) => q.value) as Answers
+function updateTravel() {
+  const state = questions[4]!.value
+  const options = candidates.filter((p) => p.travel?.includes(state))
+  travel.parentElement!.hidden = !recommend(options, answers(), true)
+  travel.checked = false
+}
+questions.forEach((question) => question.addEventListener('change', updateTravel))
 const back = form.querySelector<HTMLButtonElement>('#back')!
 const next = form.querySelector<HTMLButtonElement>('[type=submit]')!
 const error = form.querySelector<HTMLElement>('[role=alert]')!
@@ -16,7 +25,7 @@ let step = 0
 let result: string | undefined
 function render(focus = true) {
   const done = step === questions.length
-  result = done ? recommend(candidates, questions.map((q) => q.value) as Answers) : undefined
+  result = done ? recommend(candidates, answers(), travel.checked) : undefined
   questions.forEach((q, i) => {
     q.disabled = i !== step
     q.parentElement!.hidden = q.disabled

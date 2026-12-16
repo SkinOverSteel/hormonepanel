@@ -16,7 +16,8 @@ const candidates = bundles
       markers: panel.markerIds,
       home: PANELS.find((p) => p.id === panel.id)!.collection.startsWith('at-home'),
       priced: panel.effectiveCost() !== null,
-      excluded: offer.states?.unavailable ?? [],
+      excluded: offer.states?.kind === 'excluded' ? offer.states.regions : [],
+      travel: offer.states?.kind === 'travel' ? offer.states.regions : [],
     }
   })
 const markers = MARKERS.map((m) => [m.id, m.name] as const)
@@ -63,6 +64,12 @@ export function Quiz() {
                 </option>
               ))}
             </select>
+            {i === 4 && (
+              <label className="travel-choice" hidden>
+                <input type="checkbox" id="travel" />
+                Include labs that require travel to another state for collection
+              </label>
+            )}
           </div>
         ))}
         <div hidden id="gate">

@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, ArrowLeft, FlaskConical, Clock3, ReceiptText 
 import { MARKERS, MARKERS_BY_ID } from '../data/glossary'
 import { PANELS as listings } from '../data/listings'
 import { getPanel, panels, type Panel } from '../data/panels'
-import { feeSources, getOffer, offerUrl } from '../data/offers'
+import { locationSources, feeSources, getOffer, offerUrl } from '../data/offers'
 import { displayTotal, dollars } from '../lib/money'
 import { year } from '../lib/content'
 import { bundles, matchingPanels, readCatalog } from '../lib/catalog'
@@ -46,7 +46,11 @@ function ListingTable({ items, slug }: { items: Panel[]; slug: string }) {
       {slug === 'cost' && (
         <p className="disclosure">
           Labcorp OnDemand includes <a href={feeSources.collection}>standard collection</a> and{' '}
-          <a href={feeSources.ordering}>ordering provider services</a> in the listed price.
+          <a href={feeSources.ordering}>ordering provider services</a> in the listed price. Residents of{' '}
+          {getOffer('labcorp-total-t').states?.regions.join(', ')} can buy a test but must{' '}
+          <a href={locationSources.labcorp}>travel for collection</a>.{' '}
+          <a href={locationSources.quest}>Quest Health excludes</a>{' '}
+          {getOffer('quest-total-t').states?.regions.join(', ')} from lab testing.
         </p>
       )}
       <div className="catalog-list">

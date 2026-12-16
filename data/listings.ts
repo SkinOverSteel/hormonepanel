@@ -35,7 +35,7 @@ export const PANELS: Panel[] = [
     sourceUrl: 'https://www.questhealth.com/product/testosterone-test/15983M.html',
     lastVerified: '2026-12-16',
     notes:
-      'Total testosterone only — no SHBG, so free T cannot be calculated from this test alone. Collection restrictions apply in AZ, HI and PR. Confirm your ZIP code before ordering. Morning, fasting 8–12h required. Ages 18–100.',
+      'Total testosterone only — no SHBG, so free T cannot be calculated from this test alone. Quest Health lab tests are unavailable in AZ, HI and PR. Morning, fasting 8–12h required. Ages 18–100.',
   },
   {
     id: 'labcorp-total-t',
@@ -194,7 +194,7 @@ export const PANELS: Panel[] = [
       'https://www.questhealth.com/product/menopause-perimenopause-assessment-test-panel/12570M.html',
     lastVerified: '2026-12-16',
     notes:
-      'Five hormones: estradiol, FSH, LH, TSH, prolactin (free T4 added only as a reflex if TSH is abnormal). For women 40+. If you are still cycling, collect on cycle day 2–4. Collection restrictions apply in AZ, HI and PR. Confirm your ZIP code before ordering. Not for people who are pregnant or using hormones.',
+      'Five hormones: estradiol, FSH, LH, TSH, prolactin (free T4 added only as a reflex if TSH is abnormal). For women 40+. If you are still cycling, collect on cycle day 2–4. Quest Health lab tests are unavailable in AZ, HI and PR. Not for people who are pregnant or using hormones.',
   },
   {
     id: 'labcorp-menopause',

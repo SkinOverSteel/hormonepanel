@@ -2,8 +2,13 @@ import { z } from 'zod'
 import { PANELS as listings } from './listings'
 import { PROVIDERS, isProviderListing } from './providers'
 
-// Only explicitly documented exclusions, from each product's listing notes.
-// TODO: Confirm any remaining restrictions with each seller. Null means unknown.
+// A seller exclusion follows the resident. Collection limits can allow travel.
+export const locationSources = {
+  quest: 'https://www.questhealth.com/help-center.html',
+  labcorp:
+    'https://support.ondemand.labcorp.com/hc/en-us/articles/360044223353-Where-do-I-go-for-testing',
+}
+const labcorpTravel = ['HI', 'ME', 'ND']
 const exclusions: Record<string, string[]> = {
   'quest-total-t': ['AZ', 'HI', 'PR'],
   'quest-menopause': ['AZ', 'HI', 'PR'],
@@ -29,6 +34,7 @@ export const feeSources = {
     'https://support.ondemand.labcorp.com/hc/en-us/articles/360044203813-How-do-I-get-a-physician-order-for-testing',
 }
 
+const regions = z.array(z.string().regex(/^[A-Z]{2}$/)).nonempty()
 const money = z.number().nonnegative().multipleOf(0.01).nullable()
 export const offerSchema = z.strictObject({
   id: z.string().min(1),
@@ -36,7 +42,12 @@ export const offerSchema = z.strictObject({
   url: z.url({ protocol: /^https$/ }),
   price: money,
   mandatoryFees: money,
-  states: z.object({ unavailable: z.array(z.string().regex(/^[A-Z]{2}$/)) }).nullable(),
+  states: z
+    .discriminatedUnion('kind', [
+      z.strictObject({ kind: z.literal('excluded'), regions }),
+      z.strictObject({ kind: z.literal('travel'), regions }),
+    ])
+    .nullable(),
   lastVerified: z.iso.date(),
   affiliate: z.boolean(),
   outOfStock: z.boolean(),
@@ -54,7 +65,11 @@ export const offers = listings.map((row) => {
     outOfStock: row.id === 'everlywell-womens-fertility',
     // TODO: Confirm mandatory provider fees for the four home kits.
     mandatoryFees: row.requiredFeeUsd,
-    states: unavailable ? { unavailable } : null,
+    states: unavailable
+      ? { kind: 'excluded', regions: unavailable }
+      : row.providerId === 'labcorp' && row.collection === 'lab blood draw'
+        ? { kind: 'travel', regions: labcorpTravel }
+        : null,
     lastVerified: row.lastVerified,
     affiliate: row.affiliate,
   })

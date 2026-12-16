@@ -30,3 +30,12 @@ it('checks the full comparison slug and editorial word budget', () => {
     expect(text.match(/[\p{Letter}\d][^\s]*/gu)?.length, path).toBeGreaterThanOrEqual(250)
   }
 })
+
+it('allows travel for collection only and keeps purchase exclusions in force', () => {
+  const remote = { ...basic, travel: ['ME', 'ND', 'HI'], excluded: ['NY'] }
+  for (const state of remote.travel) {
+    expect(recommend([remote], ['a', 'b', 'lab', 'any', state])).toBeUndefined()
+    expect(recommend([remote], ['a', 'b', 'lab', 'any', state], true)).toBe('basic')
+  }
+  expect(recommend([remote], ['a', 'b', 'lab', 'any', 'NY'], true)).toBeUndefined()
+})

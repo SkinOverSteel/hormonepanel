@@ -32,7 +32,7 @@ for (const path of catalogPaths) {
       await expect(page.locator('#decision strong:visible')).toHaveText(displayTotal(offer))
       await expect(page.locator('#decision .disclosure:visible')).toContainText('commission')
       await expect(page.locator('#decision .availability:visible')).toContainText(
-        offer.states?.unavailable.join(', ') ?? '—',
+        offer.states?.regions.join(', ') ?? '—',
       )
     } else {
       await expect(page.locator('[data-offer]')).toHaveCount(0)
@@ -80,7 +80,7 @@ test('calculator swaps seller, total, fee disclosure and restrictions together',
     await expect(current.locator('strong')).toHaveText(displayTotal(offer))
     await expect(current.locator('a[data-offer]')).toHaveAttribute('href', offerUrl(offer, 'cost'))
     await expect(current.locator('.availability')).toContainText(
-      offer.states?.unavailable.join(', ') ?? '—',
+      offer.states?.regions.join(', ') ?? '—',
     )
     if (offer.mandatoryFees === null) await expect(current).not.toContainText('$')
   }
