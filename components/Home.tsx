@@ -33,17 +33,13 @@ const index = [
     label: m.name,
     terms: [m.short, ...(m.aka ?? [])],
     kind: 'Marker',
-    href: sitePath('/understand#marker-' + m.id),
+    href: '/tests/' + m.id,
   })),
   ...panels.map((p) => ({
     label: p.name + ' · ' + getOffer(p.id).partner,
     terms: [p.id],
     kind: 'Test',
-    href: featured.some((item) => item.id === p.id)
-      ? '#' + p.id
-      : p.id === 'quest-total-t'
-        ? '#decision'
-        : sitePath('/compare?panel=' + p.id + '#panel-filters'),
+    href: p.markerIds.length > 1 ? '/panels/' + p.id : '/tests/' + p.markerIds[0] + '#' + p.id,
   })),
   ...guides.map((a) => ({
     label: a.heading,
@@ -122,7 +118,7 @@ export function HomeDirectory() {
       <section id="panels" className="directory">
         <div className="section-title">
           <h2>Popular panels</h2>
-          <a className="secondary" href={sitePath('/compare')}>
+          <a className="secondary" href="/panels">
             Compare all panels <ArrowRight aria-hidden size={17} />
           </a>
         </div>
@@ -143,7 +139,9 @@ export function HomeDirectory() {
                   <strong>{displayTotal(offer)}</strong>
                 </div>
                 <p>{offer.partner}</p>
-                <h3>{panel.name}</h3>
+                <h3>
+                  <a href={'/panels/' + id}>{panel.name}</a>
+                </h3>
                 <span>{panel.markerIds.length} listed markers</span>
                 <span>
                   Verified <time dateTime={offer.lastVerified}>{offer.lastVerified}</time>

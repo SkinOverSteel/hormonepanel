@@ -4,7 +4,7 @@ A high-trust, evidence-graded educational companion for understanding hormone pa
 versus marketing, how collection and timing change results, and compares popular options honestly.
 It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
 
-## Phase 2 review
+## Phase 3 review
 
 Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --frozen-lockfile` on a fresh checkout.
 
@@ -17,7 +17,15 @@ Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --fro
 | `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
 | `pnpm legacy:dev`, `pnpm legacy:build` | Run or prerender the existing Vite site to `dist/` |
 
-The new homepage and ten guides are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+The new homepage, ten guides and 33 catalog pages are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+
+### Test, panel and cost directories
+
+The static export includes 22 marker guides under `/tests`, eight multi-marker bundles under `/panels`, both directories and `/cost`. Three single-marker listings share the total testosterone page. A panel inventory counts only measurements mapped to the directory. The seller may include additional tests.
+
+Edit the MDX files in `content/tests`, `content/panels` and `content/cost`. The index file in each folder supplies its landing page. `lib/catalog.ts` checks that each panel matches its listing, and each test links to a seller listing that includes the marker. A draft with no matching offer has stage `unmatched`, a null offer and verification date, and a worksheet CTA.
+
+The cost decision block lets readers select a listing or add a custom price and mandatory fees. `lib/money.ts` adds cents for the static HTML and calculator. Leaving a required fee blank keeps the total unknown. The comparison table and all listing links work without JavaScript. Run `pnpm build:cta` to regenerate the calculator script after changing it during development.
 
 ### Understand migration
 
@@ -31,15 +39,15 @@ The Next.js homepage, search and ten static guide routes read `content/understan
 
 The five seeds cover full panels, low testosterone, menopause, the comprehensive label and TRT follow-up. The last offer covers total testosterone alone. The remaining five guides cover reading results, thyroid testing, fertility timing, PCOS and cortisol.
 
-Run `pnpm lint:content` to validate the review build. Run `pnpm lint:publish` to check publication readiness. The latter deliberately rejects every guide still marked as a draft. The review build does not publish any pages.
+Run `pnpm lint:content` to validate the review build. Run `pnpm lint:publish` to check publication readiness. The latter deliberately rejects every guide or catalog page still marked as a draft. The review build does not publish any pages.
 
 ### Static rendering
 
-The shared layout and Tailwind tokens live in `app/`. The clinical template in `components/ClinicalPage.tsx` renders the decision, offer, MDX, intervals, FAQ, review credit and related links. JSON-LD uses the same records. Measure browser requests against the final export. The Next CLI reports framework bundle sizes before `scripts/static-html.ts` removes hydration and script preloads. The homepage alone loads a small local search script. Search terms stay in the browser.
+The shared layout and Tailwind tokens live in `app/`. The clinical template in `components/ClinicalPage.tsx` renders the decision, offer, MDX, intervals, FAQ, review credit and related links. JSON-LD uses the same records. Measure browser requests against the final export. The Next CLI reports framework bundle sizes before `scripts/static-html.ts` removes hydration and script preloads. The homepage loads the search script and the cost page loads the calculator script. Search terms and personal quotes stay in the browser.
 
 ### Publication checks
 
-Keep layout samples under `drafts/` and staged guides in `content/understand/`. Drafts require a null reviewer. Only a reviewed guide may move to the published stage. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
+Keep layout samples under `drafts/` and staged pages in `content/`. Drafts require a null reviewer. Only a reviewed page may move to the published stage. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
 
 Record a clinical reviewer in `data/reviewers.ts` after verifying their name and credentials. The latest commit touching the reviewed MDX must include a `Clinical-Review: reviewer-id` Git trailer documenting the actual review. The build reads the commit date and fails on uncommitted content edits or missing attribution. Preserve Git history in the build environment. A catalog check does not count as clinical review.
 
@@ -48,7 +56,8 @@ Record a clinical reviewer in `data/reviewers.ts` after verifying their name and
 - The original cortisol and DHEA-S article contains no citations. Obtain sources during clinical review.
 - Nine of the ten original article bodies contain fewer than 250 words. Before indexing, check the unique text on the full page. Exclude repeated FAQ answers and shared interface copy from the count.
 - Obtain clinical reviewer credentials and sign-off. No reviewer is attributed in the draft.
-- Obtain cited intervals for the 22 glossary markers. Illustrative ranges remain confined to the existing site.
+- Review the 35 Labcorp examples covering 21 markers. Each applies only to its cited test and group. HOMA-IR has no verified interval here.
+- TODO: Verify matching listings and dates for AMH, fasting glucose, HOMA-IR, triglycerides and HDL-C before adding seller CTAs.
 - Confirm standard draw fees for the three Labcorp listings and prices and required fees for the four Everlywell listings. A null component suppresses the entire total. Zero means a verified inclusion.
 - Confirm state restrictions where the catalog is silent. Only four listings document exclusions. Recheck all seller terms and referral status before launch.
 

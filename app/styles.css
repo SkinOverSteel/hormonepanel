@@ -245,3 +245,8 @@ footer p {max-width:460px; color:var(--color-muted)}
   .hero img {max-height:265px; width:auto}
   .criteria dl>div {padding:6px 0}
 }
+.range-grid small {display:block; font-weight:400; font-size:.88em; color:var(--color-muted); margin-top:4px}
+.range-grid td:nth-child(2) {white-space:nowrap; font-variant-numeric:tabular-nums}
+.range-grid td:last-child {width:24%}
+.range-grid td:last-child a {display:inline-block}
+.range-grid a {color:var(--color-pine); text-decoration:underline; text-underline-offset:3px}

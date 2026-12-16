@@ -8,7 +8,12 @@ function clean(node: DefaultTreeAdapterMap['parentNode']) {
     if (!('tagName' in child)) return true
     const attr = (name: string) => child.attrs.find((a) => a.name === name)?.value
     if (child.tagName === 'script') {
-      if (attr('type') === 'application/ld+json' || attr('src') === '/search-cta.js') return true
+      if (
+        attr('type') === 'application/ld+json' ||
+        attr('src') === '/search-cta.js' ||
+        attr('src') === '/cost-cta.js'
+      )
+        return true
       if (attr('src')?.startsWith('/_next/') || !attr('src')) return false
       throw Error('Unexpected script ' + attr('src'))
     }

@@ -46,21 +46,7 @@ export function getOffer(id: string) {
   return item
 }
 
-export function effectiveCost({ price, mandatoryFees }: Pick<Offer, 'price' | 'mandatoryFees'>) {
-  if (price === null || mandatoryFees === null) return null
-  return (Math.round(price * 100) + Math.round(mandatoryFees * 100)) / 100
-}
-
-export function displayTotal(offer: Offer) {
-  const total = effectiveCost(offer)
-  return total === null
-    ? '—'
-    : new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        minimumFractionDigits: 0,
-      }).format(total)
-}
+export { effectiveCost, displayTotal } from '../lib/money'
 
 export function offerUrl(offer: Offer, pageSlug: string) {
   const target = new URL(offer.url)

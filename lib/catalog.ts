@@ -1,0 +1,48 @@
+import { readFileSync } from 'node:fs'
+import { MARKERS } from '../data/glossary'
+import { panels } from '../data/panels'
+import { reviewers } from '../data/reviewers'
+import { catalogFrontmatter, reviewDate, splitContent } from './content'
+
+export const bundles = panels.filter((p) => p.markerIds.length > 1)
+export const matchingPanels = (markerId: string) => panels.filter((p) => p.markerIds.includes(markerId))
+export const catalogPaths = [
+  'tests',
+  'panels',
+  'cost',
+  ...MARKERS.map((m) => 'tests/' + m.id),
+  ...bundles.map((p) => 'panels/' + p.id),
+]
+
+export function readCatalog(path: string) {
+  if (!catalogPaths.includes(path)) throw Error('Unknown catalog page ' + path)
+  const file = 'content/' + path + (path.includes('/') ? '' : '/index') + '.mdx'
+  const { header, body } = splitContent(readFileSync(file, 'utf8'))
+  const data = catalogFrontmatter.parse(header)
+  const [section, id] = path.split('/')
+  if (id && section === 'panels') {
+    const bundle = bundles.find((p) => p.id === id)
+    if (!bundle || data.cta.offerId !== id || data.markerIds.join() !== bundle.markerIds.join())
+      throw Error('Panel offer or contents disagree with the listing for ' + path)
+  } else if (id) {
+    const matches = matchingPanels(id)
+    if (
+      data.markerIds.join() !== id ||
+      (matches.length ? !matches.some((p) => p.id === data.cta.offerId) : data.cta.offerId !== null)
+    )
+      throw Error('Test must link to a matching offer or explicitly record no match for ' + path)
+  } else if (!data.cta.offerId) throw Error('Missing hub offer for ' + path)
+  const reviewer = reviewers.find((r) => r.id === data.reviewer)
+  const reviewed = reviewer ? reviewDate(file, reviewer.id) : null
+  return { data, body, reviewer, reviewed }
+}
+
+export function metadataFor(path: string) {
+  const { data } = readCatalog(path)
+  return {
+    title: data.title,
+    description: data.description,
+    alternates: { canonical: '/' + path },
+    robots: data.stage === 'published' ? undefined : { index: false, follow: false },
+  }
+}

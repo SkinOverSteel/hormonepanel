@@ -3,7 +3,7 @@ import type { GuidePage } from '../lib/guides'
 import { ArrowRight, Plus } from 'lucide-react'
 import { evaluate } from '@mdx-js/mdx'
 import * as runtime from 'react/jsx-runtime'
-import { getMarker } from '../data/ranges'
+import { ranges, displayRange } from '../data/ranges'
 import type { ContentPage } from '../lib/content'
 import { sitePath } from '../lib/paths'
 
@@ -11,35 +11,34 @@ function Ranges({ ids }: { ids: string[] }) {
   return (
     <section id="ranges">
       <h2>Reference ranges</h2>
-      <p>Use the interval printed on your report. A dash means a sourced interval is unavailable.</p>
-      <table>
+      <p>
+        These examples apply to the group and test listed in each row. Your lab may use a different
+        method. Use the interval on your own report. A dash means no verified interval is available.
+      </p>
+      <table className="range-grid">
         <thead>
           <tr>
-            <th>Marker</th>
-            <th>Unit</th>
-            <th>Range</th>
+            <th>Marker and group</th>
+            <th>Interval</th>
             <th>Source</th>
           </tr>
         </thead>
         <tbody>
-          {ids.map(getMarker).map((m) => (
-            <tr key={m.id}>
-              <th scope="row">
-                <a href={sitePath('/understand#marker-' + m.id)}>{m.name}</a>
-              </th>
-              <td>{m.unit ?? '—'}</td>
-              <td>{m.refLow !== null && m.refHigh !== null ? m.refLow + '–' + m.refHigh : '—'}</td>
-              <td>
-                {m.source ? (
-                  <a href={m.source.url}>
-                    {m.source.label} ({m.source.population})
-                  </a>
-                ) : (
-                  '—'
-                )}
-              </td>
-            </tr>
-          ))}
+          {ids
+            .flatMap((id) => ranges.filter((m) => m.id === id))
+            .map((m) => (
+              <tr key={m.id + (m.source?.population ?? '')}>
+                <th scope="row">
+                  <a href={'/tests/' + m.id}>{m.name}</a>
+                  <small>{m.source?.population}</small>
+                </th>
+                <td>
+                  {displayRange(m)}
+                  <small>{m.unit}</small>
+                </td>
+                <td>{m.source ? <a href={m.source.url}>{m.source.label}</a> : '—'}</td>
+              </tr>
+            ))}
         </tbody>
       </table>
     </section>

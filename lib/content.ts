@@ -45,7 +45,7 @@ export const frontmatter = fields
   .refine(
     (page) =>
       page.markerIds.every((id) =>
-        ranges.some((m) => m.id === id && m.source && m.refLow !== null && m.refHigh !== null),
+        ranges.some((m) => m.id === id && m.source && (m.refLow !== null || m.refHigh !== null)),
       ),
     'Published pages require a sourced interval for each listed marker',
   )
@@ -69,12 +69,27 @@ export const guideFrontmatter = z.discriminatedUnion('stage', [
   draftFields.safeExtend({ ...guideMetadata, stage: z.literal('seed') }),
   frontmatter.safeExtend({ ...guideMetadata, stage: z.literal('published') }),
 ])
-export type PageData = z.infer<typeof frontmatter> | z.infer<typeof draftFields>
+// No-match previews may link to a planning tool, never to an unrelated seller.
+export const catalogFrontmatter = z.discriminatedUnion('stage', [
+  draftFields.safeExtend({ stage: z.literal('draft') }),
+  draft.extend({
+    stage: z.literal('unmatched'),
+    cta: z.strictObject({ label: text, offerId: z.null() }),
+    lastVerified: z.null(),
+  }),
+  frontmatter.safeExtend({ stage: z.literal('published') }),
+])
+export type PageData =
+  | z.infer<typeof catalogFrontmatter>
+  | z.infer<typeof frontmatter>
+  | z.infer<typeof draftFields>
 
 export function splitContent(raw: string) {
   const split = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]+)$/.exec(raw)
   if (!split?.[1] || !split[2]?.trim()) throw Error('Expected YAML frontmatter and an MDX body')
-  const copy = raw.toLowerCase()
+  // Catalog IDs in typed references can contain a seller's name.
+  const prose = split[1].replace(/^\s*(?:offerId|href):\s*(?:\/panels\/)?[a-z0-9-]+$/gm, '')
+  const copy = (prose + '\n' + split[2]).toLowerCase()
   if (
     offers.some(
       (o) => copy.includes(o.partner.toLowerCase()) || copy.includes(new URL(o.url).hostname),
@@ -113,4 +128,4 @@ export function readContent(file: string) {
   const reviewed = reviewer ? reviewDate(file, reviewer.id) : null
   return { data, body, reviewer, reviewed }
 }
-export type ContentPage = ReturnType<typeof readContent>
+export type ContentPage = Omit<ReturnType<typeof readContent>, 'data'> & { data: PageData }

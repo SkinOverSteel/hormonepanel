@@ -49,14 +49,14 @@ const navigation: { label: string; href?: string; links?: [string, string][] }[]
   {
     label: 'Lab tests',
     links: [
-      ['Testosterone', '/understand#marker-total-t'],
-      ['Estradiol', '/understand#marker-estradiol'],
-      ['Thyroid (TSH)', '/understand#marker-tsh'],
-      ['All markers', '/understand#marker-reference'],
+      ['Testosterone', '/tests/total-t'],
+      ['Estradiol', '/tests/estradiol'],
+      ['Thyroid (TSH)', '/tests/tsh'],
+      ['All markers', '/tests'],
     ],
   },
-  { label: 'Panels', href: '/#panels' },
-  { label: 'Compare costs', href: sitePath('/compare') },
+  { label: 'Panels', href: '/panels' },
+  { label: 'Compare costs', href: '/cost' },
   {
     label: 'Guides',
     links: [
@@ -109,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="wide-nav">
               <Navigation />
             </div>
-            <a className="button finder" href={sitePath('/find')}>
+            <a className="button finder" href="/panels">
               Find a panel <ArrowRight size={17} aria-hidden />
             </a>
             <details className="compact-nav">
