@@ -19,6 +19,7 @@ test('mobile sticky action follows the selected offer after 40% and stays dismis
   const events = eventsOn(page)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/cost')
+  await expect(page.locator('.sticky-action')).toHaveCount(0)
   await page.selectOption('#listing', 'marek-base')
   const scroll = (fraction: number) =>
     page.evaluate(

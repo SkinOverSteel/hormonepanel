@@ -44,6 +44,12 @@ if (decision) {
   })
   for (const event of ['quiz_start', 'quiz_complete', 'email_submit'] as const)
     document.addEventListener(event, () => record(event), { once: true })
+  // Keep layout reads off the initial render path. Scroll restoration and
+  // fragment navigation also fire scroll when the viewport moves.
+  window.addEventListener('scroll', enableSticky, { once: true, passive: true })
+}
+
+function enableSticky() {
   const bar = document.createElement('aside')
   bar.className = 'sticky-action'
   bar.hidden = true
@@ -53,14 +59,20 @@ if (decision) {
   close.textContent = '×'
   close.setAttribute('aria-label', 'Dismiss quick action')
   const mobile = matchMedia('(max-width: 740px)')
-  let dismissed = false
+  const listeners = new AbortController()
+  const { signal } = listeners
+  const resize = new ResizeObserver(update)
   function update() {
+    if (signal.aborted) return
     const height = document.documentElement.scrollHeight - innerHeight
+    if (!mobile.matches || height <= 0 || scrollY < height * 0.4) {
+      bar.hidden = true
+      return
+    }
     const source = Array.from(decision!.querySelectorAll<HTMLAnchorElement>('a.button')).find(
       (a) => a.getClientRects().length,
     )
-    const show = mobile.matches && !dismissed && height > 0 && scrollY >= height * 0.4 && source
-    if (!show) {
+    if (!source) {
       bar.hidden = true
       return
     }
@@ -81,14 +93,15 @@ if (decision) {
     bar.hidden = false
   }
   close.onclick = () => {
-    dismissed = true
+    listeners.abort()
+    resize.disconnect()
     bar.remove()
   }
-  document.body.append(bar)
-  window.addEventListener('scroll', update, { passive: true })
-  window.addEventListener('resize', update)
-  window.addEventListener('pageshow', update)
-  document.addEventListener('change', () => requestAnimationFrame(update))
-  new ResizeObserver(update).observe(document.querySelector('main')!)
+  window.addEventListener('scroll', update, { passive: true, signal })
+  window.addEventListener('resize', update, { signal })
+  window.addEventListener('pageshow', update, { signal })
+  document.addEventListener('change', () => requestAnimationFrame(update), { signal })
+  resize.observe(document.querySelector('main')!)
   update()
+  document.body.append(bar)
 }
