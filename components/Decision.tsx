@@ -18,6 +18,36 @@ export function Availability({ offer }: { offer: Offer }) {
   )
 }
 
+function disclosure(offer: Offer) {
+  return offer.affiliate ? 'Paid link. We may earn a commission.' : 'Unpaid link. We earn no commission.'
+}
+
+function feeLabel(offer: Offer) {
+  if (effectiveCost(offer) === null) return 'total unverified'
+  if (offer.variableDraw) return 'standard draw incl.'
+  return getPanel(offer.id).markerIds.length > 1 ? 'panel incl. fees' : 'incl. required fees'
+}
+
+function quoteMath(offer: Offer) {
+  if (effectiveCost(offer) === null) return 'Full price or mandatory fees unconfirmed.'
+  return (
+    dollars(offer.price) +
+    ' listed + ' +
+    dollars(offer.mandatoryFees) +
+    (offer.variableDraw ? ' standard draw = ' : ' required fees = ') +
+    displayTotal(offer)
+  )
+}
+
+function verifiedLabel(offer: Offer) {
+  return new Date(offer.lastVerified).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
 export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: string; label: string }) {
   const panel = getPanel(offer.id)
   return (
@@ -29,9 +59,7 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
       )}
       <p className="disclosure">
         {slug === 'quiz' && 'Example only. '}
-        {offer.affiliate
-          ? 'Paid link. We may earn a commission.'
-          : 'Unpaid link. We earn no commission.'}
+        {disclosure(offer)}
       </p>
       <div className="flex items-center justify-between gap-2">
         <div>
@@ -40,28 +68,13 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
         </div>
         <div className="text-right shrink-0">
           <strong>{displayTotal(offer)}</strong>
-          <div className="fees">
-            {effectiveCost(offer) === null
-              ? 'total unverified'
-              : offer.variableDraw
-                ? 'standard draw incl.'
-                : panel.markerIds.length > 1
-                  ? 'panel incl. fees'
-                  : 'incl. required fees'}
-          </div>
+          <div className="fees">{feeLabel(offer)}</div>
         </div>
       </div>
       <div className="offer-meta">
         <span className="inline-flex items-center gap-1">
           <BadgeCheck aria-hidden size={15} /> Verified
-          <time dateTime={offer.lastVerified}>
-            {new Date(offer.lastVerified).toLocaleDateString('en-US', {
-              month: 'short',
-              day: 'numeric',
-              year: 'numeric',
-              timeZone: 'UTC',
-            })}
-          </time>
+          <time dateTime={offer.lastVerified}>{verifiedLabel(offer)}</time>
         </span>
         <Availability offer={offer} />
       </div>
@@ -72,7 +85,14 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
           href={offerUrl(offer, slug)}
           rel={offer.affiliate ? 'sponsored noreferrer' : 'noreferrer'}
         >
-          {offer.outOfStock ? 'Check stock' : label} <ArrowUpRight aria-hidden size={18} />
+          {slug === 'cost' ? (
+            <span>{offer.outOfStock ? 'Check stock' : label}</span>
+          ) : offer.outOfStock ? (
+            'Check stock'
+          ) : (
+            label
+          )}{' '}
+          <ArrowUpRight aria-hidden size={18} />
         </a>
         <a className="secondary" href={slug === 'panels' ? '#listings' : '/panels'}>
           See all panels <ArrowRight aria-hidden size={17} />
@@ -89,32 +109,32 @@ function CostAction({ initial, label }: { initial: Offer; label: string }) {
       <select id="listing" defaultValue={initial.id}>
         <option value="custom">Enter my own quote</option>
         {offers.map((o) => (
-          <option key={o.id} value={o.id}>
+          <option
+            key={o.id}
+            value={o.id}
+            data-verified={verifiedLabel(o)}
+            data-fees={feeLabel(o)}
+            data-math={quoteMath(o)}
+            data-disclosure={disclosure(o)}
+            data-action={
+              o.outOfStock
+                ? 'Check stock'
+                : o.id === initial.id
+                  ? label
+                  : effectiveCost(o) === null
+                    ? 'Check fees'
+                    : 'View offer'
+            }
+          >
             {o.partner} · {getPanel(o.id).name}
           </option>
         ))}
       </select>
       <div aria-live="polite">
-        {offers.map((o) => (
-          <div key={o.id} data-quote={o.id} hidden={o.id !== initial.id}>
-            <OfferDetails
-              offer={o}
-              slug="cost"
-              label={
-                o.id === initial.id ? label : effectiveCost(o) === null ? 'Check fees' : 'View offer'
-              }
-            />
-            <p className="quote-math">
-              {effectiveCost(o) === null
-                ? 'Full price or mandatory fees unconfirmed.'
-                : dollars(o.price) +
-                  ' listed + ' +
-                  dollars(o.mandatoryFees) +
-                  ' required fees = ' +
-                  displayTotal(o)}
-            </p>
-          </div>
-        ))}
+        <div data-quote={initial.id}>
+          <OfferDetails offer={initial} slug="cost" label={label} />
+          <p className="quote-math">{quoteMath(initial)}</p>
+        </div>
       </div>
       <div hidden data-quote="custom">
         <div className="quote-fields">

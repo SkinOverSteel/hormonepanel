@@ -72,9 +72,15 @@ for (const path of catalogPaths) {
 
 test('calculator swaps seller, total, fee disclosure and restrictions together', async ({ page }) => {
   await page.goto('/cost')
+  await expect(page.locator('#calculator [data-offer]')).toHaveCount(1)
   for (const offer of offers) {
     await page.selectOption('#listing', offer.id)
     const current = page.locator('[data-quote]:visible')
+    await expect(current).toHaveAttribute('data-quote', offer.id)
+    await expect(current.locator('.partner')).toHaveText(offer.partner)
+    await expect(current.locator('time')).toHaveAttribute('datetime', offer.lastVerified)
+    await expect(current.locator('a[data-offer]')).toHaveAttribute('data-offer', offer.id)
+    if (offer.outOfStock) await expect(current.locator('a[data-offer]')).toContainText('Check stock')
     await expect(current.locator('strong')).toHaveText(displayTotal(offer))
     await expect(current.locator('a[data-offer]')).toHaveAttribute('href', offerUrl(offer, 'cost'))
     await expect(current.locator('.availability')).toContainText(offer.states?.regions.join(', ') ?? '—')
