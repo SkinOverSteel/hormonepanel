@@ -26,3 +26,4 @@ next-env.d.ts
 /playwright-report/
 tsconfig.tsbuildinfo
 /public/cost-cta.js
+/public/quiz.js

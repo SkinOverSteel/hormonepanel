@@ -1,3 +1,4 @@
+import { selection } from '../lib/selection'
 import { globSync } from 'node:fs'
 import { compile } from '@mdx-js/mdx'
 import { readContent } from '../lib/content'
@@ -9,11 +10,13 @@ const files = globSync(release ? 'content/**/*.mdx' : ['content/**/*.mdx', 'draf
 const drafts = []
 for (const file of files) {
   try {
-    const { data, body } = file.startsWith('content/understand/')
-      ? readGuide(file)
-      : /^content\/(tests|panels|cost)\//.test(file)
-        ? readCatalog(file.slice(8, -4).replace(/\/index$/, ''))
-        : readContent(file)
+    const { data, body } = /^content\/(quiz|compare)\//.test(file)
+      ? selection(file.slice(8, -4).replace(/\/index$/, ''))
+      : file.startsWith('content/understand/')
+        ? readGuide(file)
+        : /^content\/(tests|panels|cost)\//.test(file)
+          ? readCatalog(file.slice(8, -4).replace(/\/index$/, ''))
+          : readContent(file)
     if ('stage' in data && data.stage !== 'published') drafts.push(file)
     await compile(body)
   } catch (error) {

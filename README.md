@@ -4,7 +4,7 @@ A high-trust, evidence-graded educational companion for understanding hormone pa
 versus marketing, how collection and timing change results, and compares popular options honestly.
 It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
 
-## Phase 3 review
+## Phase 4 review
 
 Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --frozen-lockfile` on a fresh checkout.
 
@@ -17,7 +17,17 @@ Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --fro
 | `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
 | `pnpm legacy:dev`, `pnpm legacy:build` | Run or prerender the existing Vite site to `dist/` |
 
-The new homepage, ten guides and 33 catalog pages are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+The new homepage, ten guides, 33 catalog pages, four comparison pages and quiz are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+
+### Compare and match
+
+The comparison hub at `/compare` links to three editorial pairs in `data/comparisons.ts`. Their MDX supplies a verdict for each side. The build checks the combined marker inventory and both seller dates. Each table links to both panel pages and original seller listings.
+
+Run `pnpm build` and then `pnpm preview` on Node 24 for the full quiz, including the email endpoint. Select estradiol, prolactin, lab collection, confirmed fees and CA. Submit a synthetic address such as reader@example.com. The expected result is `/panels/quest-menopause`. Changing CA to HI excludes both possible lab bundles with complete prices. No match means no email prompt.
+
+The five questions filter the eight bundles on the device. Fewer extra markers rank first, followed by verified totals and then catalog order. Unknown state restrictions remain unknown. The quiz matches the requested items and cannot assess medical eligibility. The result is an ordinary panel URL with no answers, email or tracking parameters. Each panel retains its existing publication gate.
+
+The loopback review server accepts only a same-origin JSON POST to `/api/quiz-email` with a single email field. It validates and deduplicates addresses in SQLite, acknowledges success with HTTP 204 and sends no email. By default, access records disappear at shutdown. For persistent local tests, set `HP_EMAIL_DB` to an absolute private database path outside the checkout. Keep real addresses out of review sessions. The static export and Next development server alone cannot collect addresses. Before launch, configure a durable same-origin endpoint with approved retention, deletion, access controls and rate limits. The access gate grants no marketing permission.
 
 ### Test, panel and cost directories
 
@@ -43,7 +53,7 @@ Run `pnpm lint:content` to validate the review build. Run `pnpm lint:publish` to
 
 ### Static rendering
 
-The shared layout and Tailwind tokens live in `app/`. The clinical template in `components/ClinicalPage.tsx` renders the decision, offer, MDX, intervals, FAQ, review credit and related links. JSON-LD uses the same records. Measure browser requests against the final export. The Next CLI reports framework bundle sizes before `scripts/static-html.ts` removes hydration and script preloads. The homepage loads the search script and the cost page loads the calculator script. Search terms and personal quotes stay in the browser.
+The shared layout and Tailwind tokens live in `app/`. The clinical template in `components/ClinicalPage.tsx` renders the decision, offer, MDX, intervals, FAQ, review credit and related links. JSON-LD uses the same records. Measure browser requests against the final export. The Next CLI reports framework bundle sizes before `scripts/static-html.ts` removes hydration and script preloads. The homepage loads the search script and the cost page loads the calculator script. The quiz uses a separate script. Search terms and personal quotes stay in the browser.
 
 ### Publication checks
 

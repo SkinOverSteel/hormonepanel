@@ -378,3 +378,113 @@
     font-size: 14px;
   }
 }
+.quiz-start {
+  margin-bottom: 12px;
+}
+.quiz-box,
+.matchup {
+  margin: 48px auto;
+  scroll-margin-top: 24px;
+}
+.quiz-box {
+  max-width: 750px;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 40px);
+  background: white;
+}
+.quiz-box label {
+  font: 500 clamp(24px, 4vw, 34px) / 1.15 var(--serif);
+  letter-spacing: -0.025em;
+}
+.quiz-box select,
+.quiz-box input {
+  background: var(--color-paper);
+  border: 1px solid #9eb9ac;
+  border-radius: 9px;
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px;
+  margin: 18px 0;
+}
+.quiz-box p:not(.eyebrow),
+.matchup p {
+  color: var(--color-muted);
+  margin: 14px 0;
+}
+.quiz-box > p {
+  font-size: 14px;
+}
+.quiz-box a,
+.matchup a {
+  color: var(--color-pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quiz-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.quiz-actions button {
+  cursor: pointer;
+}
+.quiz-actions button:disabled {
+  opacity: 0.7;
+}
+.quiz-actions .button {
+  margin-left: auto;
+}
+.quiz-box [role='alert'] {
+  color: var(--color-rust) !important;
+}
+.matchup table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  background: white;
+  border: 1px solid var(--color-line);
+}
+.matchup th:first-child {
+  width: 22%;
+}
+.matchup th,
+.matchup td {
+  padding: 16px 20px;
+}
+.verdict {
+  background: var(--color-sage);
+  font-weight: 600;
+}
+.matchup strong {
+  font: 550 28px var(--serif);
+}
+@media (max-width: 740px) {
+  .matchup th,
+  .matchup td {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+  .matchup th:first-child {
+    width: 100px;
+  }
+  .matchup .availability svg {
+    display: none;
+  }
+  .matchup .availability {
+    padding: 3px;
+    display: inline-block;
+  }
+  .matchup .secondary {
+    font-size: 13px;
+  }
+  .quiz-start {
+    margin-bottom: 6px;
+  }
+  .quiz-box,
+  .matchup {
+    margin: 26px auto;
+  }
+}

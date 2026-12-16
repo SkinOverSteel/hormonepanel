@@ -18,7 +18,13 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
   const panel = getPanel(offer.id)
   return (
     <>
+      {slug === 'quiz' && (
+        <a className="button quiz-start" href="#questions">
+          Start quiz →
+        </a>
+      )}
       <p className="disclosure">
+        {slug === 'quiz' && 'Example only. '}
         {offer.affiliate
           ? 'Paid link. We may earn a commission.'
           : 'Unpaid link. We earn no commission.'}
@@ -55,7 +61,7 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
       </div>
       <div className="actions">
         <a
-          className="button"
+          className={slug === 'quiz' ? 'secondary' : 'button'}
           data-offer={offer.id}
           href={offerUrl(offer, slug)}
           rel={offer.affiliate ? 'sponsored noreferrer' : 'noreferrer'}

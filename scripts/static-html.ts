@@ -11,7 +11,8 @@ function clean(node: DefaultTreeAdapterMap['parentNode']) {
       if (
         attr('type') === 'application/ld+json' ||
         attr('src') === '/search-cta.js' ||
-        attr('src') === '/cost-cta.js'
+        attr('src') === '/cost-cta.js' ||
+        attr('src') === '/quiz.js'
       )
         return true
       if (attr('src')?.startsWith('/_next/') || !attr('src')) return false

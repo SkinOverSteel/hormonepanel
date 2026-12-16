@@ -53,10 +53,12 @@ const navigation: { label: string; href?: string; links?: [string, string][] }[]
       ['Estradiol', '/tests/estradiol'],
       ['Thyroid (TSH)', '/tests/tsh'],
       ['All markers', '/tests'],
+      ['Panel quiz', '/quiz'],
     ],
   },
   { label: 'Panels', href: '/panels' },
-  { label: 'Compare costs', href: '/cost' },
+  { label: 'Compare', href: '/compare' },
+  { label: 'Costs', href: '/cost' },
   {
     label: 'Guides',
     links: [
@@ -109,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="wide-nav">
               <Navigation />
             </div>
-            <a className="button finder" href="/panels">
+            <a className="button finder" href="/quiz">
               Find a panel <ArrowRight size={17} aria-hidden />
             </a>
             <details className="compact-nav">

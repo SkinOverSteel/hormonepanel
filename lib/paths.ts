@@ -5,7 +5,7 @@ export function sitePath(path: string) {
   return path === '/' ||
     path.startsWith('#') ||
     path.startsWith('/understand/') ||
-    /^\/(panels|tests|cost)([/#]|$)/.test(path)
+    /^\/(panels|tests|cost|quiz|compare)([/#]|$)/.test(path)
     ? path
     : new URL(path, origin).href
 }
