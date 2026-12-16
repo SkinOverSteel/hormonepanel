@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, ArrowLeft, FlaskConical, Clock3, ReceiptText 
 import { MARKERS, MARKERS_BY_ID } from '../data/glossary'
 import { PANELS as listings } from '../data/listings'
 import { getPanel, panels, type Panel } from '../data/panels'
-import { getOffer, offerUrl } from '../data/offers'
+import { feeSources, getOffer, offerUrl } from '../data/offers'
 import { displayTotal, dollars } from '../lib/money'
 import { year } from '../lib/content'
 import { bundles, matchingPanels, readCatalog } from '../lib/catalog'
@@ -43,6 +43,12 @@ function ListingTable({ items, slug }: { items: Panel[]; slug: string }) {
           : 'Unpaid links. We earn no commission.'}{' '}
         Totals cover the full listing. A dash means the price or a required fee is unconfirmed.
       </p>
+      {slug === 'cost' && (
+        <p className="disclosure">
+          Labcorp OnDemand includes <a href={feeSources.collection}>standard collection</a> and{' '}
+          <a href={feeSources.ordering}>ordering provider services</a> in the listed price.
+        </p>
+      )}
       <div className="catalog-list">
         {items.map((item) => {
           const offer = getOffer(item.id)
@@ -87,11 +93,13 @@ function ListingTable({ items, slug }: { items: Panel[]; slug: string }) {
                 rel={offer.affiliate ? 'sponsored noreferrer' : 'noreferrer'}
                 aria-label={'View ' + item.name + ' at ' + offer.partner}
               >
-                {offer.affiliate
-                  ? 'Paid link'
-                  : item.effectiveCost() === null
-                    ? 'Check fees'
-                    : 'View offer'}
+                {offer.outOfStock
+                  ? 'Check stock'
+                  : offer.affiliate
+                    ? 'Paid link'
+                    : item.effectiveCost() === null
+                      ? 'Check fees'
+                      : 'View offer'}
                 <ArrowUpRight aria-hidden size={17} />
               </a>
             </article>
@@ -252,6 +260,25 @@ export function Catalog({ section, id }: { section: keyof typeof sections; id?: 
                 <p>{marker.caveat}</p>
               </div>
             </section>
+            {marker.id === 'homa-ir' && (
+              <section className="catalog-section">
+                <h2>Finding both inputs</h2>
+                <p>
+                  These packages list glucose and insulin with fasting instructions. We could not confirm
+                  that either reports HOMA-IR. Ask about a paired draw before buying a broad panel for
+                  two results.
+                </p>
+                <ul>
+                  {matchingPanels('fasting-insulin')
+                    .filter((p) => p.markerIds.includes('fasting-glucose'))
+                    .map((p) => (
+                      <li key={p.id}>
+                        <a href={'/panels/' + p.id}>{p.name} →</a>
+                      </li>
+                    ))}
+                </ul>
+              </section>
+            )}
             <ListingTable items={matchingPanels(marker.id)} slug={marker.id} />
           </>
         )}

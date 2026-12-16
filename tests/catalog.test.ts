@@ -8,8 +8,8 @@ import { effectiveCost } from '../lib/money'
 
 describe('lab directory', () => {
   it('loads all directories, bundles and marker records with matching offers', () => {
-    expect(bundles).toHaveLength(8)
-    expect(catalogPaths).toHaveLength(33)
+    expect(bundles).toHaveLength(9)
+    expect(catalogPaths).toHaveLength(34)
     const used = new Set<string>()
     for (const path of catalogPaths) {
       const { data, body } = readCatalog(path)
@@ -36,7 +36,7 @@ describe('lab directory', () => {
     expect(used).toEqual(new Set(offers.map((o) => o.id)))
   })
   it('rejects invented dates or offers on unmatched drafts', () => {
-    const { data } = readCatalog('tests/amh')
+    const { data } = readCatalog('tests/homa-ir')
     const offer = getOffer('quest-total-t')
     for (const change of [
       { lastVerified: offer.lastVerified },

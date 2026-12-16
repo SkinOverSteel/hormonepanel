@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { catalogPaths, readCatalog, bundles } from '../lib/catalog'
 import { getOffer, offers, displayTotal, offerUrl } from '../data/offers'
-import { displayRange, ranges } from '../data/ranges'
+import { intervalContext, displayRange, ranges } from '../data/ranges'
 import { MARKERS } from '../data/glossary'
 
 for (const path of catalogPaths) {
@@ -55,7 +55,9 @@ for (const path of catalogPaths) {
       )
     expect(rows).toEqual(
       data.markerIds.flatMap((id) =>
-        ranges.filter((m) => m.id === id).map((m) => [displayRange(m), m.source?.url ?? null]),
+        ranges
+          .filter((m) => m.id === id)
+          .map((m) => [displayRange(m), m.source?.url ?? intervalContext[m.id]?.url ?? null]),
       ),
     )
     const bundle = bundles.find((b) => b.id === slug)

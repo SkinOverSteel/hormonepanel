@@ -39,6 +39,41 @@ export const SOURCES = {
     title: 'Total Health Panel — Comprehensive',
     url: 'https://marekdiagnostics.com/products/total-health-panel-comprehensive',
   },
+  'adrenal-timing': {
+    publisher: 'NICE · NG243, recommendations 1.2.9 and 1.2.12',
+    title: 'Adrenal insufficiency – morning sampling and oral oestrogen',
+    url: 'https://www.nice.org.uk/guidance/ng243/chapter/Recommendations',
+  },
+  'adrenal-guidance': {
+    publisher: 'Endocrine Society',
+    title: 'Primary Adrenal Insufficiency',
+    url: 'https://www.endocrine.org/clinical-practice-guidelines/primary-adrenal-insufficiency',
+  },
+  dhes1: {
+    publisher: 'Mayo Clinic Laboratories',
+    title: 'Dehydroepiandrosterone Sulfate, Serum',
+    url: 'https://www.mayocliniclabs.com/test-catalog/Overview/113595',
+  },
+  'dhea-half-life': {
+    publisher: 'Labcorp · 004020',
+    title: 'Dehydroepiandrosterone (DHEA) Sulfate',
+    url: 'https://www.labcorp.com/tests/004020/dehydroepiandrosterone-dhea-sulfate',
+  },
+  'adrenal-fatigue': {
+    publisher: 'Endocrine Society',
+    title: 'Adrenal Fatigue',
+    url: 'https://www.endocrine.org/patient-engagement/endocrine-library/adrenal-fatigue',
+  },
 } as const
 
 export type SourceId = keyof typeof SOURCES
+
+export const supplementalSources: Partial<Record<string, SourceId[]>> = {
+  'cortisol-dhea-s-timing-caveats': [
+    'adrenal-timing',
+    'adrenal-guidance',
+    'dhes1',
+    'dhea-half-life',
+    'adrenal-fatigue',
+  ],
+}

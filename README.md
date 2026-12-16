@@ -4,7 +4,9 @@ A high-trust, evidence-graded educational companion for understanding hormone pa
 versus marketing, how collection and timing change results, and compares popular options honestly.
 It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
 
-## Phase 5 review
+## Launch review
+
+See the [verification notes and production runbook](docs/launch.md).
 
 Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --frozen-lockfile` on a fresh checkout.
 
@@ -17,15 +19,15 @@ Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --fro
 | `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
 | `pnpm legacy:dev`, `pnpm legacy:build` | Run or prerender the existing Vite site to `dist/` |
 
-The new homepage, ten guides, 33 catalog pages, four comparison pages, quiz and four editorial policy pages are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+The new homepage, ten guides, 34 catalog pages, four comparison pages, quiz and four editorial policy pages are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
 
 ### Release checks
 
-Run `pnpm build` to create the 53-page review export. Then run `pnpm preview` and `pnpm lighthouse` in separate terminals. The audit uses Chromium and checks eight mobile routes by default. Set CHROME_PATH when Chromium is outside the usual locations. Pass specific local paths to the audit command to narrow or expand coverage. Machine-readable reports land in `lighthouse-results/`. An accessibility or performance score under 95, SEO below 100, LCP of 1,800 milliseconds or more, or CLS of 0.05 or more fails the command. The intentional noindex directive fails the SEO check on drafts.
+Run `pnpm build` to create the 54-page review export. Then run `pnpm preview` and `pnpm lighthouse` in separate terminals. The audit uses Chromium and checks eight mobile routes by default. Set CHROME_PATH when Chromium is outside the usual locations. Pass specific local paths to the audit command to narrow or expand coverage. Machine-readable reports land in `lighthouse-results/`. An accessibility or performance score under 95, SEO below 100, LCP of 1,800 milliseconds or more, or CLS of 0.05 or more fails the command. The intentional noindex directive fails the SEO check on drafts.
 
 A manual run of the CI workflow applies both release gates and saves Lighthouse artifacts.
 
-The export checks canonical URLs, decisions and clinical credits before generating the social cards, robots.txt, sitemap.xml and llms.txt. Only indexable routes appear in the latter two files. Keep the full launch blocked until both the Lighthouse and publication checks pass. The current preview includes critical styles in the HTML. A production Content Security Policy will need to authorize each page’s inline styles, for example with generated hashes. The legacy hosting rules target a different build.
+The export checks canonical URLs, decisions and clinical credits before generating the social cards, robots.txt, sitemap.xml and llms.txt. Only indexable routes appear in the latter two files. Keep the full launch blocked until both the Lighthouse and publication checks pass. The local server generates Content Security Policy hashes for the exported inline styles. The legacy hosting rules target a different build.
 
 ### Conversion counters
 
@@ -39,13 +41,13 @@ The comparison hub at `/compare` links to three editorial pairs in `data/compari
 
 Run `pnpm build` and then `pnpm preview` on Node 24 for the full quiz, including the email endpoint. Select estradiol, prolactin, lab collection, confirmed fees and CA. Submit a synthetic address such as reader@example.com. The expected result is `/panels/quest-menopause`. Changing CA to HI excludes both possible lab bundles with complete prices. No match means no email prompt.
 
-The five questions filter the eight bundles on the device. Fewer extra markers rank first, followed by verified totals and then catalog order. Unknown state restrictions remain unknown. The quiz matches the requested items and cannot assess medical eligibility. The result is an ordinary panel URL with no answers, email or tracking parameters. Each panel retains its existing publication gate.
+The five questions filter the eight eligible bundles on the device. A ninth bundle was marked out of stock. Fewer extra markers rank first, followed by verified totals and then catalog order. Unknown state restrictions remain unknown. The quiz matches the requested items and cannot assess medical eligibility. The result is an ordinary panel URL with no answers, email or tracking parameters. Each panel retains its existing publication gate.
 
 The loopback review server accepts only a same-origin JSON POST to `/api/quiz-email` with a single email field. It validates and deduplicates addresses in SQLite, acknowledges success with HTTP 204 and sends no email. By default, access records disappear at shutdown. For persistent local tests, set `HP_EMAIL_DB` to an absolute private database path outside the checkout. Keep real addresses out of review sessions. The static export and Next development server alone cannot collect addresses. Before launch, configure a durable same-origin endpoint with approved retention, deletion, access controls and rate limits. The access gate grants no marketing permission.
 
 ### Test, panel and cost directories
 
-The static export includes 22 marker guides under `/tests`, eight multi-marker bundles under `/panels`, both directories and `/cost`. Three single-marker listings share the total testosterone page. A panel inventory counts only measurements mapped to the directory. The seller may include additional tests.
+The static export includes 22 marker guides under `/tests`, nine multi-marker bundles under `/panels`, both directories and `/cost`. Five single-marker listings cover total testosterone, fasting glucose and AMH. A panel inventory counts only measurements mapped to the directory. The seller may include additional tests.
 
 Edit the MDX files in `content/tests`, `content/panels` and `content/cost`. The index file in each folder supplies its landing page. `lib/catalog.ts` checks that each panel matches its listing, and each test links to a seller listing that includes the marker. A draft with no matching offer has stage `unmatched`, a null offer and verification date, and a worksheet CTA.
 
@@ -76,13 +78,13 @@ Record a clinical reviewer in `data/reviewers.ts` after verifying their name and
 
 ### Outstanding evidence
 
-- The original cortisol and DHEA-S article contains no citations. Obtain sources during clinical review.
+- Review the five supplemental sources added below the original cortisol and DHEA-S article.
 - Check the accuracy of the new buying guidance and planning notes separately from the verbatim article bodies.
 - Obtain clinical reviewer credentials and sign-off. No reviewer is attributed in the draft.
 - Review the 35 Labcorp examples covering 21 markers. Each applies only to its cited test and group. HOMA-IR has no verified interval here.
-- TODO: Verify matching listings and dates for AMH, fasting glucose, HOMA-IR, triglycerides and HDL-C before adding seller CTAs.
-- Confirm standard draw fees for the three Labcorp listings and prices and required fees for the four Everlywell listings. A null component suppresses the entire total. Zero means a verified inclusion.
-- Confirm state restrictions where the catalog is silent. Only four listings document exclusions. Recheck all seller terms and referral status before launch.
+- TODO: Verify an exact HOMA-IR listing before adding a seller CTA.
+- Confirm required provider fees for the four Everlywell listings. A null component suppresses the entire total. Zero means a verified inclusion.
+- Confirm state restrictions where the catalog is silent. Eight listings document collection or state restrictions. Recheck all seller terms and referral status before launch.
 
 ## Existing production site
 

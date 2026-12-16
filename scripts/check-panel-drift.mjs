@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Lightweight price, listing, and staleness drift checker for src/data/panels.ts.
+ * Price, stock and staleness checks against the catalog. Never updates verification dates.
  *
  * Usage:
  *   node scripts/check-panel-drift.mjs [--max-age-days=30] [--json] [--strict] [--skip-network]
@@ -23,7 +23,7 @@ const maxAgeDays = maxAgeArg ? Number(maxAgeArg.split('=')[1]) : 30
 function loadPanels() {
   const result = buildSync({
     stdin: {
-      contents: "export { PANELS } from './panels'; export { PROVIDERS } from './providers'",
+      contents: "export { PANELS } from './panels'; export { PROVIDERS } from './providers'; export { getOffer } from '../../data/offers'",
       resolveDir: path.join(rootDir, 'src/data'),
     },
     bundle: true,
@@ -40,6 +40,20 @@ function daysSince(dateStr) {
   const then = new Date(`${dateStr}T00:00:00Z`)
   if (Number.isNaN(then.getTime())) return null
   return Math.floor((Date.now() - then.getTime()) / (1000 * 60 * 60 * 24))
+}
+
+function findVariant(html, url) {
+  for (const match of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let data
+    try {
+      data = JSON.parse(match[1])
+    } catch {
+      continue
+    }
+    for (const product of data?.hasVariant ?? [data]) {
+      if (product?.offers?.url === url) return product.offers
+    }
+  }
 }
 
 async function checkPanel(panel) {
@@ -86,7 +100,21 @@ async function checkPanel(panel) {
     }
 
     const html = await res.text()
-    if (panel.priceUsd !== null) {
+    if (panel.providerId === 'everlywell') {
+      // A page may include several products. Match the exact variant URL.
+      const expected = getOffer(panel.id)
+      const actual = findVariant(html, panel.sourceUrl)
+      if (!actual || actual.priceCurrency !== 'USD' || Number(actual.price) !== expected.price) {
+        entry.priceStatus = 'price_not_found'
+        entry.notes.push('Check product metadata for the expected variant and price')
+      } else {
+        entry.priceStatus = 'matched'
+      }
+      const stock = expected.outOfStock ? 'OutOfStock' : 'InStock'
+      if (actual?.availability !== 'https://schema.org/' + stock) {
+        entry.notes.push('Check availability before including this kit in recommendations')
+      }
+    } else if (panel.priceUsd !== null) {
       const expected = `$${panel.priceUsd}`
       if (html.includes(expected)) {
         entry.priceStatus = 'matched'
@@ -111,20 +139,13 @@ async function checkPanel(panel) {
   return entry
 }
 
-const { PANELS: panels, PROVIDERS } = await loadPanels()
+const { PANELS: panels, PROVIDERS, getOffer } = await loadPanels()
 const results = []
 for (const panel of panels) {
   results.push(await checkPanel(panel))
 }
 
-const flagged = results.filter(
-  (r) =>
-    r.stale ||
-    r.priceStatus === 'http_error' ||
-    r.priceStatus === 'fetch_error' ||
-    r.priceStatus === 'price_not_found' ||
-    r.priceStatus === 'price_now_visible',
-)
+const flagged = results.filter((r) => r.notes.length > 0)
 
 if (jsonMode) {
   console.log(JSON.stringify({ checkedAt: new Date().toISOString(), maxAgeDays, total: results.length, flaggedCount: flagged.length, results }, null, 2))

@@ -30,7 +30,11 @@ describe('Understand migration', () => {
             : [],
         ),
       )
-      expect(page.sources).toEqual([...new Set(article.body.flatMap((b) => b.sources ?? []))])
+      expect(page.sources).toEqual([
+        ...new Set(article.body.flatMap((b) => b.sources ?? [])),
+        ...page.supplemental,
+      ])
+      expect(page.sources.length).toBeGreaterThan(0)
       const original = article.body.flatMap((b) =>
         'items' in b ? b.items : ['claim' in b ? b.claim : b.text],
       )

@@ -9,7 +9,11 @@ export function Availability({ offer }: { offer: Offer }) {
   return (
     <span className="availability">
       <MapPinOff size={13} aria-hidden />
-      {offer.states ? 'Unavailable in ' + offer.states.unavailable.join(', ') : 'State availability —'}
+      {offer.outOfStock && 'Out of stock · '}
+      {offer.states
+        ? (offer.id.startsWith('quest-') ? 'Draw limits in ' : 'Unavailable in ') +
+          offer.states.unavailable.join(', ')
+        : 'State availability —'}
     </span>
   )
 }
@@ -66,7 +70,7 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
           href={offerUrl(offer, slug)}
           rel={offer.affiliate ? 'sponsored noreferrer' : 'noreferrer'}
         >
-          {label} <ArrowUpRight aria-hidden size={18} />
+          {offer.outOfStock ? 'Check stock' : label} <ArrowUpRight aria-hidden size={18} />
         </a>
         <a className="secondary" href={slug === 'panels' ? '#listings' : '/panels'}>
           See all panels <ArrowRight aria-hidden size={17} />

@@ -50,7 +50,12 @@ function Sources({ page }: { page: GuidePage }) {
   return (
     <section className="sources" id="sources">
       <h2>Sources</h2>
-      {/* TODO: Obtain reviewed citations for the original cortisol guide. */}
+      {page.supplemental.length > 0 && (
+        <p>
+          Supplemental reading added during migration. These references were absent from the original
+          article.{!page.reviewed && ' Clinical review is pending.'}
+        </p>
+      )}
       {!sources.length && <p>—</p>}
       <ol>
         {sources.map((id) => {

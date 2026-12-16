@@ -3,7 +3,7 @@ import type { GuidePage } from '../lib/guides'
 import { ArrowRight, Plus } from 'lucide-react'
 import { evaluate } from '@mdx-js/mdx'
 import * as runtime from 'react/jsx-runtime'
-import { ranges, displayRange } from '../data/ranges'
+import { intervalContext, ranges, displayRange } from '../data/ranges'
 import type { ContentPage } from '../lib/content'
 import { sitePath } from '../lib/paths'
 
@@ -26,19 +26,22 @@ function Ranges({ ids }: { ids: string[] }) {
         <tbody>
           {ids
             .flatMap((id) => ranges.filter((m) => m.id === id))
-            .map((m) => (
-              <tr key={m.id + (m.source?.population ?? '')}>
-                <th scope="row">
-                  <a href={'/tests/' + m.id}>{m.name}</a>
-                  <small>{m.source?.population}</small>
-                </th>
-                <td>
-                  {displayRange(m)}
-                  <small>{m.unit}</small>
-                </td>
-                <td>{m.source ? <a href={m.source.url}>{m.source.label}</a> : '—'}</td>
-              </tr>
-            ))}
+            .map((m) => {
+              const citation = m.source ?? intervalContext[m.id]
+              return (
+                <tr key={m.id + (m.source?.population ?? '')}>
+                  <th scope="row">
+                    <a href={'/tests/' + m.id}>{m.name}</a>
+                    <small>{m.source?.population}</small>
+                  </th>
+                  <td>
+                    {displayRange(m)}
+                    <small>{m.unit}</small>
+                  </td>
+                  <td>{citation ? <a href={citation.url}>{citation.label}</a> : '—'}</td>
+                </tr>
+              )
+            })}
         </tbody>
       </table>
     </section>

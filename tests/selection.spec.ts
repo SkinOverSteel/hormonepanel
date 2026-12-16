@@ -72,3 +72,16 @@ test('email endpoint rejects extra fields and foreign origins', async ({ request
     expect((await request.post(url, { data: body, headers: { Origin: baseURL! } })).status()).toBe(400)
   }
 })
+
+test('unavailable kits stay visible for comparison and out of quiz recommendations', async ({
+  page,
+}) => {
+  await page.goto('/panels/everlywell-womens-fertility')
+  await expect(page.locator('#decision .availability')).toContainText('Out of stock')
+  await expect(page.locator('#decision [data-offer]')).toContainText('Check stock')
+  await page.goto('/quiz')
+  const options = await page.locator('[data-options]').getAttribute('data-options')
+  expect(JSON.parse(options!).map((o: { id: string }) => o.id)).not.toContain(
+    'everlywell-womens-fertility',
+  )
+})

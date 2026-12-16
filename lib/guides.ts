@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { z } from 'zod'
 import { editorialNames } from '../data/providers'
 import { reviewers } from '../data/reviewers'
-import { SOURCES, type SourceId } from '../data/sources'
+import { supplementalSources, SOURCES, type SourceId } from '../data/sources'
 import { guideFrontmatter, reviewDate, splitContent } from './content'
 
 const directory = 'content/understand'
@@ -64,7 +64,17 @@ export function readGuide(file: string) {
   if (file !== directory + '/' + data.slug + '.mdx') throw Error('Guide slug does not match ' + file)
   const reviewer = reviewers.find((r) => r.id === data.reviewer)
   const reviewed = reviewer ? reviewDate(file, reviewer.id) : null
-  return { data, body, reviewer, reviewed, ...guideIndex(body) }
+  const { headings, sources } = guideIndex(body)
+  const supplemental = supplementalSources[data.slug] ?? []
+  return {
+    data,
+    body,
+    reviewer,
+    reviewed,
+    headings,
+    supplemental,
+    sources: [...sources, ...supplemental],
+  }
 }
 export type GuidePage = ReturnType<typeof readGuide>
 

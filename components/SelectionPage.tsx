@@ -80,7 +80,8 @@ function Table({ page }: { page: ReturnType<typeof selection> }) {
                   href={offerUrl(offer, pair.slug)}
                   rel={offer.affiliate ? 'sponsored noreferrer' : 'noreferrer'}
                 >
-                  {offer.affiliate ? 'Paid link' : 'View offer'} <ArrowUpRight size={15} aria-hidden />
+                  {offer.outOfStock ? 'Check stock' : offer.affiliate ? 'Paid link' : 'View offer'}{' '}
+                  <ArrowUpRight size={15} aria-hidden />
                 </a>
               </td>
             ))}

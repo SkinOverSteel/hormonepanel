@@ -58,7 +58,7 @@ test('anonymous quiz events count a successful gate only once', async ({ page })
   }
   await page.fill('#email', 'reader@example.com')
   await page.click('#match [type=submit]')
-  await expect(page).toHaveURL(/panels\/marek-base$/)
+  await expect(page).toHaveURL(/panels\/labcorp-comprehensive-t$/)
   await expect
     .poll(() => events.map((e) => e.event).filter((n) => n.startsWith('quiz') || n === 'email_submit'))
     .toEqual(['quiz_start', 'quiz_complete', 'email_submit'])

@@ -8,6 +8,7 @@
     "dev": "pnpm build:cta && next dev",
     "og": "node scripts/gen-og.cjs",
     "build": "pnpm lint:content && pnpm build:cta && next build && tsx scripts/static-html.ts",
+    "start": "pnpm lint:publish && tsx scripts/preview.ts --production",
     "preview": "tsx scripts/preview.ts",
     "lint": "eslint .",
     "metrics": "tsx scripts/metrics.ts",

@@ -57,7 +57,7 @@ describe('MDX publication gates', () => {
       raw.replace('quest-total-t', 'nonexistent'),
       raw.replace('/tools/timing-prep', '/methodology'),
       raw.replace('total-t, shbg', 'unknown, shbg'),
-      raw.replace('2026-11-23', '2000-01-01'),
+      raw.replace(/^lastVerified:.+$/m, 'lastVerified: 2000-01-01'),
     ])
       expect(() => parseContent(invalid, true)).toThrow()
   })

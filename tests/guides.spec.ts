@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { ARTICLES } from '../src/data/articles'
 import { offers, getOffer, displayTotal } from '../data/offers'
-import { SOURCES } from '../data/sources'
+import { SOURCES, supplementalSources } from '../data/sources'
 
 const seedOffers: Record<string, string> = {
   'cortisol-dhea-s-timing-caveats': 'marek-comprehensive',
@@ -62,7 +62,7 @@ for (const article of ARTICLES) {
     )
     expect(actual).toEqual(article.body)
     const ids = [...new Set(article.body.flatMap((b) => b.sources ?? []))]
-    for (const id of ids) {
+    for (const id of [...ids, ...(supplementalSources[slug] ?? [])]) {
       const link = page.locator('#source-' + id + ' a')
       expect(await link.textContent()).toBe(SOURCES[id].title)
       const url = new URL((await link.getAttribute('href'))!)

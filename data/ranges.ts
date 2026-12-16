@@ -160,3 +160,11 @@ export function displayRange(m: Marker) {
   if (!m.source) return '—'
   return m.limit ? m.limit + (m.refLow ?? m.refHigh) : m.refLow + '–' + m.refHigh
 }
+
+// Evidence for why an interval is omitted. Never substitutes for an assay reference range.
+export const intervalContext: Partial<Record<string, { label: string; url: string }>> = {
+  'homa-ir': {
+    label: 'EPIRCE study · variation by age and sex',
+    url: 'https://doi.org/10.1186/1472-6823-13-47',
+  },
+}

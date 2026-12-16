@@ -7,16 +7,18 @@ const states =
   'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(
     ' ',
   )
-const candidates = bundles.map((panel) => {
-  const offer = getOffer(panel.id)
-  return {
-    id: panel.id,
-    markers: panel.markerIds,
-    home: PANELS.find((p) => p.id === panel.id)!.collection.startsWith('at-home'),
-    priced: panel.effectiveCost() !== null,
-    excluded: offer.states?.unavailable ?? [],
-  }
-})
+const candidates = bundles
+  .filter((p) => !getOffer(p.id).outOfStock)
+  .map((panel) => {
+    const offer = getOffer(panel.id)
+    return {
+      id: panel.id,
+      markers: panel.markerIds,
+      home: PANELS.find((p) => p.id === panel.id)!.collection.startsWith('at-home'),
+      priced: panel.effectiveCost() !== null,
+      excluded: offer.states?.unavailable ?? [],
+    }
+  })
 const markers = MARKERS.map((m) => [m.id, m.name] as const)
 const any = ['any', 'No preference'] as const
 const questions = [
