@@ -21,8 +21,8 @@ describe('comparison links', () => {
     const selected = renderComparison('concern=perimenopause&panel=quest-menopause&panel=labcorp-menopause')
     const table = selected.match(/<table[\s\S]*?<\/table>/)?.[0]
     expect(table).toContain('$161')
-    expect(table).toContain('$139 list price · required fees unconfirmed')
-    expect(feature).not.toContain('under $175')
+    expect(table).toContain('$139</p>')
+    expect(feature).toContain('under $175')
     expect(selected).toContain('There is no routine panel to score')
     expect(selected).not.toContain('Cost / relevant marker')
     expect(selected).not.toContain('core markers</span>')

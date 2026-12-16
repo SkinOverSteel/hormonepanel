@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint'
 // scripts. Kept intentionally close to the official Vite react-ts template so
 // `npm run lint` is predictable and low-friction.
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'public/sitemap.xml'] },
+  { ignores: ['dist', '.next', 'out', 'test-results', 'playwright-report', 'next-env.d.ts', 'node_modules', 'public/sitemap.xml'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -22,7 +22,7 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true, allowExportNames: ['metadata', 'generateStaticParams', 'generateMetadata'] }],
     },
   },
   {

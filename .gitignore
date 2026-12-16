@@ -18,3 +18,14 @@ yarn-error.log*
 # Unpublished image originals
 /assets/img/source/
 .vercel
+
+.next/
+out/
+next-env.d.ts
+/test-results/
+/playwright-report/
+tsconfig.tsbuildinfo
+/public/cost-cta.js
+/public/quiz.js
+/lighthouse-results/
+/public/decision.js

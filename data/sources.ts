@@ -1,0 +1,79 @@
+export const SOURCES = {
+  'lab-results': {
+    publisher: 'MedlinePlus · U.S. National Library of Medicine',
+    title: 'How to Understand Your Lab Results',
+    url: 'https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/',
+  },
+  'testosterone-guideline': {
+    publisher: 'Endocrine Society · 2018',
+    title: 'Testosterone Therapy in Men With Hypogonadism',
+    url: 'https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy',
+  },
+  'menopause-guideline': {
+    publisher: 'NICE · NG23',
+    title: 'Menopause: identification and management',
+    url: 'https://www.nice.org.uk/guidance/ng23/chapter/recommendations#identifying-perimenopause-and-menopause',
+  },
+  'ovarian-reserve': {
+    publisher: 'American Society for Reproductive Medicine · 2020',
+    title: 'Testing and interpreting measures of ovarian reserve',
+    url: 'https://www.asrm.org/practice-guidance/practice-committee-documents/testing-and-interpreting-measures-of-ovarian-reserve-a-committee-opinion-2020/',
+  },
+  'thyroid-guideline': {
+    publisher: 'NICE · NG145',
+    title: 'Thyroid disease: assessment and management',
+    url: 'https://www.nice.org.uk/guidance/ng145/chapter/recommendations#tests-when-thyroid-dysfunction-is-suspected',
+  },
+  'thyroid-screening': {
+    publisher: 'U.S. Preventive Services Task Force · 2015',
+    title: 'Thyroid Dysfunction: Screening',
+    url: 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/thyroid-dysfunction-screening',
+  },
+  'labcorp-panel': {
+    publisher: 'Labcorp OnDemand · seller listing',
+    title: 'Comprehensive Testosterone Test',
+    url: 'https://www.ondemand.labcorp.com/lab-tests/comprehensive-testosterone-test',
+  },
+  'marek-panel': {
+    publisher: 'Marek Diagnostics · seller listing',
+    title: 'Total Health Panel — Comprehensive',
+    url: 'https://marekdiagnostics.com/products/total-health-panel-comprehensive',
+  },
+  'adrenal-timing': {
+    publisher: 'NICE · NG243, recommendations 1.2.9 and 1.2.12',
+    title: 'Adrenal insufficiency – morning sampling and oral oestrogen',
+    url: 'https://www.nice.org.uk/guidance/ng243/chapter/Recommendations',
+  },
+  'adrenal-guidance': {
+    publisher: 'Endocrine Society',
+    title: 'Primary Adrenal Insufficiency',
+    url: 'https://www.endocrine.org/clinical-practice-guidelines/primary-adrenal-insufficiency',
+  },
+  dhes1: {
+    publisher: 'Mayo Clinic Laboratories',
+    title: 'Dehydroepiandrosterone Sulfate, Serum',
+    url: 'https://www.mayocliniclabs.com/test-catalog/Overview/113595',
+  },
+  'dhea-half-life': {
+    publisher: 'Labcorp · 004020',
+    title: 'Dehydroepiandrosterone (DHEA) Sulfate',
+    url: 'https://www.labcorp.com/tests/004020/dehydroepiandrosterone-dhea-sulfate',
+  },
+  'adrenal-fatigue': {
+    publisher: 'Endocrine Society',
+    title: 'Adrenal Fatigue',
+    url: 'https://www.endocrine.org/patient-engagement/endocrine-library/adrenal-fatigue',
+  },
+} as const
+
+export type SourceId = keyof typeof SOURCES
+
+export const supplementalSources: Partial<Record<string, SourceId[]>> = {
+  'cortisol-dhea-s-timing-caveats': [
+    'adrenal-timing',
+    'adrenal-guidance',
+    'dhes1',
+    'dhea-half-life',
+    'adrenal-fatigue',
+  ],
+}

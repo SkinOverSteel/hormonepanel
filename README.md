@@ -4,7 +4,90 @@ A high-trust, evidence-graded educational companion for understanding hormone pa
 versus marketing, how collection and timing change results, and compares popular options honestly.
 It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
 
-## What's here
+## Launch review
+
+See the [verification notes and production runbook](docs/launch.md).
+
+Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --frozen-lockfile` on a fresh checkout.
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the Next.js 15 App Router development server |
+| `pnpm build` | Check MDX, generate static pages, and remove framework scripts from the HTML in `out/` |
+| `pnpm preview` | Serve the finished static export locally |
+| `pnpm lint`, `pnpm typecheck`, `pnpm test` | Run ESLint, strict TypeScript and Vitest across both apps |
+| `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
+| `pnpm legacy:dev`, `pnpm legacy:build` | Run or prerender the existing Vite site to `dist/` |
+
+The new homepage, ten guides, 35 catalog pages, four comparison pages, quiz and four editorial policy pages are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+
+### Release checks
+
+Run `pnpm build` to create the 55-page review export. Then run `pnpm preview` and `pnpm lighthouse` in separate terminals. The audit uses Chromium and checks ten mobile routes by default. Set CHROME_PATH when Chromium is outside the usual locations. Pass specific local paths to the audit command to narrow or expand coverage. Machine-readable reports land in `lighthouse-results/`. An accessibility or performance score under 95, SEO below 100, LCP of 1,800 milliseconds or more, or CLS of 0.05 or more fails the command. The intentional noindex directive fails the SEO check on drafts.
+
+Run `pnpm lighthouse --mobile-pr` against the preview to reproduce the pull request benchmark. It runs three simulated mobile audits each for the homepage and cost page. For each route, median performance must exceed 95, median LCP must stay under 1,800 ms and median CLS must stay below 0.05. All runs must score at least 95 for accessibility. The benchmark reports draft crawlability failures separately. Use the full `pnpm lighthouse` release check for SEO clearance.
+
+A manual run of the CI workflow applies both release gates and saves Lighthouse artifacts.
+
+The export checks canonical URLs, decisions and clinical credits before generating the social cards, robots.txt, sitemap.xml and llms.txt. Only indexable routes appear in the latter two files. Keep the full launch blocked until both the Lighthouse and publication checks pass. The local server generates Content Security Policy hashes for the exported inline styles. The legacy hosting rules target a different build.
+
+### Conversion counters
+
+The preview server accepts same-origin events at `/api/events`. Only the event name and a session-start flag are allowed. It increments daily SQLite counters. A rolling timestamp in browser storage starts another session after 30 minutes without activity. If storage is unavailable each page view counts as a session. The client skips tracking when Do Not Track or Global Privacy Control is set. No page address, search query, quote, quiz response or email goes in the analytics payload.
+
+Set HP_METRICS_DB to an absolute private file path outside the checkout for both `pnpm preview` and `pnpm metrics`. Use a separate file from HP_EMAIL_DB. Without a path, counters disappear at shutdown. The report divides outbound offer clicks and accepted gate submissions by the recorded sessions and scales to 1,000 sessions. Submissions include repeat visits with a previously used address. When HP_EMAIL_DB is also provided, the report includes distinct captured addresses per 1,000 sessions. Keep the two databases on the same reporting window. This aggregate can include addresses from visitors who declined analytics. Connect both endpoints at the serving origin before collecting production traffic.
+
+### Compare and match
+
+The comparison hub at `/compare` links to three editorial pairs in `data/comparisons.ts`. Their MDX supplies a verdict for each side. The build checks the combined marker inventory and both seller dates. Each table links to both panel pages and original seller listings.
+
+Run `pnpm build` and then `pnpm preview` on Node 24 for the full quiz, including the email endpoint. Select estradiol, prolactin, lab collection, confirmed fees and CA. Submit a synthetic address such as reader@example.com. The expected result is `/panels/quest-menopause`. Changing CA to HI excludes both possible lab bundles with complete prices. No match means no email prompt.
+
+The five questions filter the nine eligible bundles on the device. A tenth bundle was marked out of stock. Fewer extra markers rank first, followed by verified totals and then catalog order. Travel for a blood draw requires opting in on the state question. A purchase exclusion always removes the listing. The quiz matches the requested items and cannot assess medical eligibility. The result is an ordinary panel URL with no answers, email or tracking parameters. Each panel retains its existing publication gate.
+
+The loopback review server accepts only a same-origin JSON POST to `/api/quiz-email` with a single email field. It validates and deduplicates addresses in SQLite, acknowledges success with HTTP 204 and sends no email. By default, access records disappear at shutdown. For persistent local tests, set `HP_EMAIL_DB` to an absolute private database path outside the checkout. Keep real addresses out of review sessions. The static export and Next development server alone cannot collect addresses. Before launch, configure a durable same-origin endpoint with approved retention, deletion, access controls and rate limits. The access gate grants no marketing permission.
+
+### Test, panel and cost directories
+
+The static export includes 22 marker guides under `/tests`, ten multi-marker bundles under `/panels`, both directories and `/cost`. Five single-marker listings cover total testosterone, fasting glucose and AMH. A panel inventory counts only measurements mapped to the directory. The seller may include additional tests.
+
+Edit the MDX files in `content/tests`, `content/panels` and `content/cost`. The index file in each folder supplies its landing page. `lib/catalog.ts` checks that each panel matches its listing, and each test links to a seller listing that includes the marker. A draft with no matching offer has stage `unmatched`, a null offer and verification date, and a worksheet CTA.
+
+The cost decision block lets readers select a listing or add a custom price and mandatory fees. `lib/money.ts` adds cents for the static HTML and calculator. Leaving a required fee blank keeps the total unknown. The comparison table and all listing links work without JavaScript. Run `pnpm build:cta` to regenerate the calculator script after changing it during development.
+
+### Understand migration
+
+The Next.js homepage, search and ten static guide routes read `content/understand/*.mdx`. The existing Vite site still reads `src/data/articles.ts`. Playwright compares the rendered MDX with those original records, including block order, exact text, list items, heading IDs, evidence grades, callout tones and citation placement. The FAQ answers reuse original passages. Inline partner names come from `data/providers.ts`.
+
+| Guide stage | Review behavior |
+| --- | --- |
+| `seed` | A draft with a validated three-row decision, a catalog offer and a dated CTA. |
+| `published` | The full publication schema applies, including a registered clinical reviewer, a Git review record and cited marker ranges. |
+
+All ten guides have decisions. The optional planning note appears after the original article body. The build checks a minimum of 250 editorial words, excluding shared controls and repeated guide FAQ answers.
+
+Run `pnpm lint:content` to validate the review build. Run `pnpm lint:publish` to check publication readiness. The latter deliberately rejects every guide or catalog page still marked as a draft. The review build does not publish any pages.
+
+### Static rendering
+
+The shared layout and Tailwind tokens live in `app/`. The clinical template in `components/ClinicalPage.tsx` renders the decision, offer, MDX, intervals, FAQ, review credit and related links. JSON-LD uses the same records. Measure browser requests against the final export. The Next CLI reports framework bundle sizes before `scripts/static-html.ts` removes hydration and script preloads. The homepage loads the search script and the cost page loads the calculator script. The quiz uses a separate script. Search terms and personal quotes stay in the browser.
+
+### Publication checks
+
+The homepage is in `content/home/` and the four policy pages are in `content/site/`. Drafts require a null reviewer. Only a reviewed page may move to the published stage. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
+
+Record a clinical reviewer in `data/reviewers.ts` after verifying their name and credentials. The latest commit touching the reviewed MDX must include a `Clinical-Review: reviewer-id` Git trailer documenting the actual review. The build reads the commit date and fails on uncommitted content edits or missing attribution. Preserve Git history in the build environment. A catalog check does not count as clinical review.
+
+### Outstanding evidence
+
+- Review the five supplemental sources added below the original cortisol and DHEA-S article.
+- Check the accuracy of the new buying guidance and planning notes separately from the verbatim article bodies.
+- Obtain clinical reviewer credentials and sign-off. No reviewer is attributed in the draft.
+- Review the 35 Labcorp examples covering 21 markers. Each applies only to its cited test and group. Also review the cited population and method of the HOMA-IR research interval. The dedicated panel supplies two inputs only. Confirm whether the seller also supplies a calculated result before making that claim.
+- Confirm required provider fees for the four Everlywell listings. A null component suppresses the entire total. Zero means a verified inclusion.
+- All 15 listings have documented location restrictions. See the launch notes for the distinction between purchase and collection limits. Recheck all seller terms and referral status before launch.
+
+## Existing production site
 
 Five sections:
 
@@ -22,48 +105,6 @@ Five sections:
 5. **Methodology** (`/methodology`) — evidence grading rubric, comparison rules, ranking criteria,
    update cadence, and the full affiliate policy.
 
-## Tech
-
-- React 18 + TypeScript + Vite
-- React Router (client-side routing)
-- Tailwind CSS
-
-## Develop
-
-```bash
-npm install
-npm run dev
-```
-
-```bash
-npm run build      # typecheck + production build to dist/
-npm run preview    # serve the production build
-npm run typecheck  # types only
-npm test           # run unit tests once (Vitest)
-npm run test:watch # run unit tests in watch mode
-```
-
-Unit tests cover the pure calculators in `src/lib/` (bioavailable testosterone,
-HOMA-IR / TG:HDL, assay-quality assessment) and live beside the code as
-`*.test.ts`. CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, and a
-production build on every push to `main` and every pull request.
-
-The production build pre-renders public routes and generates the sitemap and robots.txt in `dist/`.
-Serve extensionless URLs from the matching HTML files and use `404.html` for missing paths.
-
-## Data & integrity
-
-- `src/data/markers.ts` — marker glossary (illustrative reference ranges; always read against the
-  range on your own report).
-- `src/data/articles.ts` — Understand content as structured, graded blocks.
-- `src/data/concerns.ts` — core/supporting marker sets per concern (drives the completeness checker).
-- `src/data/panels.ts` — comparison/directory listings.
-
-> **Before launch:** `src/data/panels.ts` currently holds **structural placeholders**. Prices and
-> marker lists are illustrative and must be re-verified against each seller's live page. The
-> `DATA_IS_PLACEHOLDER` flag renders a prominent pre-launch banner on `/compare` and `/find`; set it
-> to `false` only once every row's `lastVerified` date reflects a real check.
-
 ## Positioning guardrails (do not drift)
 
 - No products of our own. No supplements, no tests.
@@ -78,13 +119,13 @@ Educational use only. Not medical advice.
 Place the untracked originals `hormone-report-review.png`,
 `lab-listing-review.png`, and `perimenopause-comparison.png` in
 `assets/img/source/`, then run
-`npm run images:optimize`. The script reports dimensions and byte sizes for all
+`pnpm images:optimize`. The script reports dimensions and byte sizes for all
 AVIF and WebP variants, and fails if a variant exceeds its budget. To regenerate
 only one image, pass its name after the revision, for example
-`npm run images:optimize -- v1 perimenopause-comparison`.
+`pnpm images:optimize -- v1 perimenopause-comparison`.
 
 For changed originals or encoder settings, run
-`npm run images:optimize -- v2` with the next unused revision and update the
+`pnpm images:optimize -- v2` with the next unused revision and update the
 image URLs on the corresponding page to match. Commit the optimized outputs.
 Vercel and Netlify serve `/assets/` with one-year immutable caching, so each
 revision gets new URLs. Clean production builds use the committed variants.

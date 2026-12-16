@@ -62,7 +62,6 @@ function ResponsiveArt({ artwork, sizes, priority }: { artwork: Artwork; sizes: 
   const srcSet = (format: 'avif' | 'webp') =>
     (useEditorial ? variants(format) : WIDTHS).map((width) => `${stem}-${width}.${format} ${width}w`).join(', ')
   const avif = srcSet('avif')
-  const priorityAttribute = priority ? { fetchpriority: 'high' } : {}
 
   // A cached image can finish before React hydrates the prerendered markup.
   const inspectImage = useCallback((img: HTMLImageElement | null) => {
@@ -85,7 +84,7 @@ function ResponsiveArt({ artwork, sizes, priority }: { artwork: Artwork; sizes: 
         alt={(useEditorial ? artwork.alt : legacy?.alt) ?? ''}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
-        {...priorityAttribute}
+        fetchPriority={priority ? 'high' : undefined}
         ref={inspectImage}
         onLoad={() => setLoadedStem(stem)}
         onError={() => {
