@@ -33,3 +33,9 @@ The optional server mode targets a single Node 24 host with a persistent local v
 5. Restrict database and backup access. Use SQLite online backups, encrypt them, apply the approved retention schedule and honor deletion requests after any restore. For an authorized erasure, use a bound parameter with `DELETE FROM access WHERE email = ?` and secure deletion enabled. Aggregate metrics contain no email identifier. The gate supplies access only. It sends no messages and grants no marketing permission.
 
 For rollback, switch the proxy to the previous site, stop collection and preserve the private databases for reconciliation under the approved retention policy. Never publish a review archive or connect it to live data.
+
+### Snapshot and restore rehearsal
+
+With the service's HP_EMAIL_DB, HP_METRICS_DB and approved HP_RETENTION_DAYS set, run `pnpm backup /absolute/private/path/new-snapshot`. The parent must already exist outside the repository with mode 0700 on encrypted storage. The command requires a new destination, copies each live database through SQLite's online backup API and checks the resulting tables and database integrity. The two stores are copied independently. Use only a completed snapshot with a successful exit status. Files are private, but SQLite does not encrypt them. Apply the approved backup expiration and deletion policy separately.
+
+To rehearse recovery, set HP_EMAIL_DB and HP_METRICS_DB for the command to the snapshot's email.sqlite and metrics.sqlite. Run the same command into a fresh private recovery directory. Keep the original service files intact. With collection stopped, reconcile erasures and retention on the recovered copy, verify aggregate totals and point the service at the recovered files. Check a restart with synthetic records on staging before repeating this procedure on a production volume.

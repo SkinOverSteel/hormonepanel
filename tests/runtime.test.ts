@@ -1,10 +1,11 @@
-import { mkdtempSync, rmSync, symlinkSync } from 'node:fs'
+import { chmodSync, existsSync, statSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { it, expect } from 'vitest'
 import { storage, requestPolicy } from '../scripts/runtime'
 import { openStore } from '../scripts/store'
+import { snapshot } from '../scripts/snapshot'
 import { origin } from '../lib/paths'
 
 it('requires the canonical origin and an IP supplied by the local proxy, with separate limits', () => {
@@ -48,6 +49,49 @@ it('requires private separate paths and an explicit retention period in producti
     access.close()
     metrics.close()
   } finally {
+    rmSync(dir, { recursive: true })
+  }
+})
+
+it('backs up active stores and restores them to new private files without replacing data', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'hp-snapshot-'))
+  const paths = (folder: string) => ({
+    HP_EMAIL_DB: join(folder, 'email.sqlite'),
+    HP_METRICS_DB: join(folder, 'metrics.sqlite'),
+    HP_RETENTION_DAYS: '7',
+  })
+  const live = openStore(storage(paths(dir), true))
+  const saved = join(dir, 'saved')
+  const restore = join(dir, 'restore')
+  try {
+    for (const file of [paths(dir).HP_EMAIL_DB, paths(dir).HP_METRICS_DB]) chmodSync(file, 0o600)
+    live.add('first@example.org')
+    live.record('page_view', true)
+    await snapshot(paths(dir), saved)
+    live.add('later@example.org')
+    await expect(snapshot(paths(dir), saved)).rejects.toThrow(/EEXIST/)
+    await expect(snapshot(paths(dir), 'relative')).rejects.toThrow(/absolute/)
+    await expect(snapshot({ ...paths(dir), HP_METRICS_DB: join(dir, 'missing') }, restore)).rejects.toThrow()
+    expect(existsSync(restore)).toBe(false)
+    expect(existsSync(join(dir, 'missing'))).toBe(false)
+    await snapshot(paths(saved), restore)
+    expect(statSync(restore).mode & 0o777).toBe(0o700)
+    const restored = storage(paths(restore), true)
+    openStore(restored).close()
+    for (const [path, query, expected] of [
+      [restored.email, 'SELECT email FROM access', { email: 'first@example.org' }],
+      [restored.counters, "SELECT total FROM counts WHERE event='sessions'", { total: 1 }],
+    ] as const) {
+      expect(statSync(path).mode & 0o777).toBe(0o600)
+      const db = new DatabaseSync(path, { readOnly: true })
+      try {
+        expect(db.prepare(query).all()).toEqual([expected])
+      } finally {
+        db.close()
+      }
+    }
+  } finally {
+    live.close()
     rmSync(dir, { recursive: true })
   }
 })
