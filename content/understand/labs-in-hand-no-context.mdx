@@ -1,5 +1,14 @@
 ---
-stage: migration
+stage: seed
+decision:
+  question: Repeat a test?
+  order: A repeat total T was requested.
+  skip: Your report already answers it.
+  onlyIf: Check timing and assay first.
+cta:
+  label: View test
+  offerId: quest-total-t
+lastVerified: 2026-11-23
 slug: labs-in-hand-no-context
 position: 1
 title: Hormone results 2026 – Read your report | hormonepanel

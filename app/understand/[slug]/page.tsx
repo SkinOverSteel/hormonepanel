@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { ClinicalPage } from '../../../components/ClinicalPage'
 import { year } from '../../../lib/content'
 import { listGuides } from '../../../lib/guides'
-import { sitePath } from '../../../lib/paths'
+
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
@@ -39,7 +39,7 @@ export default async function Guide(props: Props) {
         <span className="eyebrow">{year} testing guide</span>
         <span>{data.heading}</span>
       </h1>
-      <img width="384" height="307" src="/images/serum-384.webp" alt="" />
+      <img loading="lazy" width="384" height="307" src="/images/serum-384.webp" alt="" />
     </div>
   )
   return (
@@ -49,13 +49,7 @@ export default async function Guide(props: Props) {
         path={'/understand/' + data.slug}
         heading={heading}
         parents={[{ name: 'Understand', href: '/understand' }]}
-      >
-        {data.stage === 'migration' && (
-          <a href={sitePath(data.next.href)} className="button guide-next">
-            {data.next.label}
-          </a>
-        )}
-      </ClinicalPage>
+      />
     </article>
   )
 }

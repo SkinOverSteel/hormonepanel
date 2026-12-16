@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -49,3 +50,26 @@ jobs:
 
       - name: Verify existing production site
         run: pnpm legacy:build
+
+      - name: Check publication readiness
+        if: github.event_name == 'workflow_dispatch'
+        run: pnpm lint:publish
+
+      - name: Gate mobile Lighthouse scores
+        if: always() && github.event_name == 'workflow_dispatch' && !cancelled()
+        run: |
+          set -eu
+          test -f out/index.html
+          pnpm exec tsx scripts/preview.ts 3000 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --retry 10 --retry-delay 1 --retry-connrefused --fail --silent http://127.0.0.1:3000/ -o /dev/null
+          export CHROME_PATH="$(which google-chrome)"
+          pnpm lighthouse
+
+      - name: Save mobile audit reports
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-mobile
+          path: lighthouse-results/

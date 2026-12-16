@@ -104,7 +104,7 @@ export function HomeHero({ data }: { data: PageData }) {
         alt=""
         width={960}
         height={768}
-        fetchPriority="high"
+        loading="lazy"
         srcSet="/images/serum-384.webp 384w, /images/serum-960.webp 960w"
         sizes="(max-width: 740px) 28vw, (max-width: 1150px) 42vw, 500px"
       />

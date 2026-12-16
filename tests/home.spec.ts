@@ -45,8 +45,8 @@ test('offer attribution, restrictions, schema and draft safety', async ({ page }
   ])
   expect(graph[1]).not.toHaveProperty('reviewedBy')
   expect(graph[2].mainEntity).toHaveLength(await page.locator('#faq details').count())
-  await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(1)
-  await expect(page.locator('script[src]')).toHaveAttribute('src', '/search-cta.js')
+  await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(2)
+  await expect(page.locator('script[src="/search-cta.js"]')).toHaveAttribute('src', '/search-cta.js')
 })
 
 test('local search, keyboard dismissal and results', async ({ page }) => {

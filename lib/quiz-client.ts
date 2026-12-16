@@ -9,6 +9,9 @@ const back = form.querySelector<HTMLButtonElement>('#back')!
 const next = form.querySelector<HTMLButtonElement>('[type=submit]')!
 const error = form.querySelector<HTMLElement>('[role=alert]')!
 const none = form.querySelector<HTMLElement>('#none')!
+const start = () => document.dispatchEvent(new Event('quiz_start'))
+document.querySelector('.quiz-start')!.addEventListener('click', start)
+questions[0]!.addEventListener('change', start)
 let step = 0
 let result: string | undefined
 function render(focus = true) {
@@ -51,6 +54,7 @@ form.onsubmit = async (event) => {
   if (next.disabled) return
   if (step < 5) {
     step++
+    if (step === 5) document.dispatchEvent(new Event('quiz_complete'))
     render()
     return
   }
@@ -74,6 +78,7 @@ form.onsubmit = async (event) => {
       return
     }
     if (response.status !== 204) throw Error()
+    document.dispatchEvent(new Event('email_submit'))
     email.value = ''
     location.assign(target.href)
   } catch {
@@ -84,4 +89,3 @@ form.onsubmit = async (event) => {
   }
 }
 render(false)
-form.hidden = false

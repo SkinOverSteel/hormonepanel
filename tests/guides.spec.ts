@@ -4,6 +4,11 @@ import { offers, getOffer, displayTotal } from '../data/offers'
 import { SOURCES } from '../data/sources'
 
 const seedOffers: Record<string, string> = {
+  'cortisol-dhea-s-timing-caveats': 'marek-comprehensive',
+  'labs-in-hand-no-context': 'quest-total-t',
+  'pcos-androgen-excess-evaluation': 'labcorp-comprehensive-t',
+  'thyroid-and-hormones-together': 'marek-base',
+  'when-to-test-progesterone-amh-fsh-lh': 'everlywell-womens-health',
   'is-a-full-panel-worth-it': 'marek-comprehensive',
   'mens-t-vs-broader-panel': 'quest-total-t',
   'womens-cycle-perimenopause-panels': 'quest-menopause',
@@ -23,7 +28,7 @@ for (const article of ARTICLES) {
       'https://hormonepanel.com' + route,
     )
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
-    await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(0)
+    await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(1)
     expect(await page.locator('h1 span:last-child').textContent()).toBe(article.title)
     expect(await page.locator('.guide-summary').textContent()).toBe(article.summary)
     expect(await page.locator('.guide-category').textContent()).toBe(article.entryPoint)
@@ -73,9 +78,8 @@ for (const article of ARTICLES) {
       page.locator('.reading nav[aria-label="Related links"] a[href^="/understand/"]'),
     ).toHaveCount(3)
     await expect(page.locator('#faq details')).toHaveCount(3)
-    const offerId = seedOffers[slug]
-    await expect(page.locator('#decision')).toHaveCount(offerId ? 1 : 0)
-    if (!offerId) return
+    const offerId = seedOffers[slug]!
+    await expect(page.locator('#decision')).toHaveCount(1)
     expect(await page.locator('#decision dt').allTextContents()).toEqual(['Order', 'Skip', 'Only if'])
     await expect(page.locator('#decision strong')).toHaveText(displayTotal(getOffer(offerId)))
     const button = page.locator('#decision [data-offer]')

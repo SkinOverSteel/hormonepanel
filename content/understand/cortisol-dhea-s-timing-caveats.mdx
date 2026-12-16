@@ -1,5 +1,14 @@
 ---
-stage: migration
+stage: seed
+decision:
+  question: Need both adrenal markers?
+  order: Both are on your lab order.
+  skip: You want a stress score.
+  onlyIf: The broader panel is needed.
+cta:
+  label: View panel
+  offerId: marek-comprehensive
+lastVerified: 2026-11-23
 slug: cortisol-dhea-s-timing-caveats
 position: 9
 title: Cortisol and DHEA-S 2026 – Draw timing | hormonepanel
@@ -10,6 +19,7 @@ grade: B
 readMinutes: 5
 updated: 2026-11-24
 reviewer: null
+planning: Check whether the order calls for a blood sample or a series of saliva samples. Ask the collection site to confirm the appointment window and the instructions for recording sample times. If you work nights, describe your sleep schedule to the clinician who ordered the measurement. For a previous result, bring the collection time and the original laboratory interval along with the number.
 markerIds:
   - cortisol
   - dhea-s

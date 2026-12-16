@@ -221,7 +221,7 @@ export function Catalog({ section, id }: { section: keyof typeof sections; id?: 
           {page.data.heading}
         </h1>
       </div>
-      <img src="/images/serum-384.webp" width="384" height="307" alt="" />
+      <img loading="lazy" src="/images/serum-384.webp" width="384" height="307" alt="" />
     </div>
   )
   return (

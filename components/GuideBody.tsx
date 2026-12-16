@@ -60,6 +60,7 @@ function Sources({ page }: { page: GuidePage }) {
             <li key={id} id={'source-' + id}>
               <span>{source.publisher}</span>
               <a
+                data-offer={offer?.id}
                 href={offer ? offerUrl(offer, data.slug) : source.url}
                 rel={offer?.affiliate ? 'sponsored noreferrer' : 'noreferrer'}
               >
@@ -140,6 +141,12 @@ export async function GuideBody({ page }: { page: GuidePage }) {
       <section className="guide-copy" aria-label="Article">
         <Body components={{ Evidence, Callout, Partner, Cite }} />
       </section>
+      {data.planning && (
+        <section>
+          <h2>Before you book</h2>
+          <p>{data.planning}</p>
+        </section>
+      )}
       <Sources page={page} />
     </>
   )

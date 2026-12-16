@@ -4,7 +4,7 @@ A high-trust, evidence-graded educational companion for understanding hormone pa
 versus marketing, how collection and timing change results, and compares popular options honestly.
 It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
 
-## Phase 4 review
+## Phase 5 review
 
 Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --frozen-lockfile` on a fresh checkout.
 
@@ -17,7 +17,21 @@ Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --fro
 | `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
 | `pnpm legacy:dev`, `pnpm legacy:build` | Run or prerender the existing Vite site to `dist/` |
 
-The new homepage, ten guides, 33 catalog pages, four comparison pages and quiz are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+The new homepage, ten guides, 33 catalog pages, four comparison pages, quiz and four editorial policy pages are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+
+### Release checks
+
+Run `pnpm build` to create the 53-page review export. Then run `pnpm preview` and `pnpm lighthouse` in separate terminals. The audit uses Chromium and checks eight mobile routes by default. Set CHROME_PATH when Chromium is outside the usual locations. Pass specific local paths to the audit command to narrow or expand coverage. Machine-readable reports land in `lighthouse-results/`. An accessibility or performance score under 95, SEO below 100, LCP of 1,800 milliseconds or more, or CLS of 0.05 or more fails the command. The intentional noindex directive fails the SEO check on drafts.
+
+A manual run of the CI workflow applies both release gates and saves Lighthouse artifacts.
+
+The export checks canonical URLs, decisions and clinical credits before generating the social cards, robots.txt, sitemap.xml and llms.txt. Only indexable routes appear in the latter two files. Keep the full launch blocked until both the Lighthouse and publication checks pass. The current preview includes critical styles in the HTML. A production Content Security Policy will need to authorize each page’s inline styles, for example with generated hashes. The legacy hosting rules target a different build.
+
+### Conversion counters
+
+The preview server accepts same-origin events at `/api/events`. Only the event name and a session-start flag are allowed. It increments daily SQLite counters. A rolling timestamp in browser storage starts another session after 30 minutes without activity. If storage is unavailable each page view counts as a session. The client skips tracking when Do Not Track or Global Privacy Control is set. No page address, search query, quote, quiz response or email goes in the analytics payload.
+
+Set HP_METRICS_DB to an absolute private file path outside the checkout for both `pnpm preview` and `pnpm metrics`. Use a separate file from HP_EMAIL_DB. Without a path, counters disappear at shutdown. The report divides outbound offer clicks and accepted gate submissions by the recorded sessions and scales to 1,000 sessions. Submissions include repeat visits with a previously used address. When HP_EMAIL_DB is also provided, the report includes distinct captured addresses per 1,000 sessions. Keep the two databases on the same reporting window. This aggregate can include addresses from visitors who declined analytics. Connect both endpoints at the serving origin before collecting production traffic.
 
 ### Compare and match
 
@@ -43,11 +57,10 @@ The Next.js homepage, search and ten static guide routes read `content/understan
 
 | Guide stage | Review behavior |
 | --- | --- |
-| `migration` | An editorial draft with a link to a relevant tool. No seller decision has been added. |
 | `seed` | A draft with a validated three-row decision, a catalog offer and a dated CTA. |
 | `published` | The full publication schema applies, including a registered clinical reviewer, a Git review record and cited marker ranges. |
 
-The five seeds cover full panels, low testosterone, menopause, the comprehensive label and TRT follow-up. The last offer covers total testosterone alone. The remaining five guides cover reading results, thyroid testing, fertility timing, PCOS and cortisol.
+All ten guides have decisions. The optional planning note appears after the original article body. The build checks a minimum of 250 editorial words, excluding shared controls and repeated guide FAQ answers.
 
 Run `pnpm lint:content` to validate the review build. Run `pnpm lint:publish` to check publication readiness. The latter deliberately rejects every guide or catalog page still marked as a draft. The review build does not publish any pages.
 
@@ -57,14 +70,14 @@ The shared layout and Tailwind tokens live in `app/`. The clinical template in `
 
 ### Publication checks
 
-Keep layout samples under `drafts/` and staged pages in `content/`. Drafts require a null reviewer. Only a reviewed page may move to the published stage. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
+The homepage is in `content/home/` and the four policy pages are in `content/site/`. Drafts require a null reviewer. Only a reviewed page may move to the published stage. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
 
 Record a clinical reviewer in `data/reviewers.ts` after verifying their name and credentials. The latest commit touching the reviewed MDX must include a `Clinical-Review: reviewer-id` Git trailer documenting the actual review. The build reads the commit date and fails on uncommitted content edits or missing attribution. Preserve Git history in the build environment. A catalog check does not count as clinical review.
 
 ### Outstanding evidence
 
 - The original cortisol and DHEA-S article contains no citations. Obtain sources during clinical review.
-- Nine of the ten original article bodies contain fewer than 250 words. Before indexing, check the unique text on the full page. Exclude repeated FAQ answers and shared interface copy from the count.
+- Check the accuracy of the new buying guidance and planning notes separately from the verbatim article bodies.
 - Obtain clinical reviewer credentials and sign-off. No reviewer is attributed in the draft.
 - Review the 35 Labcorp examples covering 21 markers. Each applies only to its cited test and group. HOMA-IR has no verified interval here.
 - TODO: Verify matching listings and dates for AMH, fasting glucose, HOMA-IR, triglycerides and HDL-C before adding seller CTAs.

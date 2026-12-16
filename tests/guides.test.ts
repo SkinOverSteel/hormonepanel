@@ -8,7 +8,7 @@ describe('Understand migration', () => {
   it('keeps every original permalink in its original directory order', () => {
     expect(guides).toHaveLength(10)
     expect(guides.map((g) => g.data.slug)).toEqual(ARTICLES.map((a) => a.slug))
-    expect(guides.filter((g) => g.data.stage === 'seed')).toHaveLength(5)
+    expect(guides.filter((g) => g.data.stage === 'seed')).toHaveLength(10)
   })
 
   for (const article of ARTICLES) {

@@ -12,7 +12,7 @@ for (const path of selectionPaths)
     await expect(page.locator('#decision .button')).toBeInViewport({ ratio: 1 })
     await expect(page.locator('#decision [data-offer]')).toBeInViewport({ ratio: 1 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
-    await expect(page.locator('script[src]')).toHaveCount(path === 'quiz' ? 1 : 0)
+    await expect(page.locator('script[src]')).toHaveCount(path === 'quiz' ? 2 : 1)
     if (pair) {
       await expect(page.locator('.verdict td')).toHaveText(verdict!)
       for (const id of [pair.left, pair.right]) {
@@ -37,7 +37,7 @@ async function answer(page: Page, answers = ['estradiol', 'prolactin', 'lab', 'k
 test('five answers, results gate, email-only capture and real panel URL', async ({ page }) => {
   const posts: string[] = []
   page.on('request', (req) => {
-    if (req.method() === 'POST') posts.push(req.postData()!)
+    if (req.method() === 'POST' && req.url().endsWith('/api/quiz-email')) posts.push(req.postData()!)
   })
   await answer(page)
   await page.fill('#email', 'bad')

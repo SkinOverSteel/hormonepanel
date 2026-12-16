@@ -27,3 +27,5 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 /public/cost-cta.js
 /public/quiz.js
+/lighthouse-results/
+/public/decision.js

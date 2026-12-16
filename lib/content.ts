@@ -56,16 +56,12 @@ const guideMetadata = {
   slug: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   position: z.number().int().positive(),
   entryPoint: text,
+  planning: text.optional(),
   grade: z.enum(['A', 'B', 'C', 'D']),
   readMinutes: z.number().int().positive(),
   updated: z.iso.date(),
 }
-// A migration draft has no offer. Seed previews enforce the same offer and
-// freshness checks as the homepage. Only the published branch may be indexed.
 export const guideFrontmatter = z.discriminatedUnion('stage', [
-  draft
-    .omit({ decision: true, cta: true, lastVerified: true })
-    .extend({ ...guideMetadata, stage: z.literal('migration') }),
   draftFields.safeExtend({ ...guideMetadata, stage: z.literal('seed') }),
   frontmatter.safeExtend({ ...guideMetadata, stage: z.literal('published') }),
 ])

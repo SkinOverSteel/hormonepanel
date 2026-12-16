@@ -13,7 +13,7 @@ for (const path of catalogPaths) {
     await page.evaluate(() => document.fonts.ready)
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/)
     await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(
-      path === 'cost' ? 1 : 0,
+      path === 'cost' ? 2 : 1,
     )
     await expect(page.locator('#decision dt')).toHaveCount(3)
     const cta = page.locator('#decision .button:visible')
@@ -88,7 +88,9 @@ test('custom quote keeps blank fees unknown and validates cents without requests
   await page.goto('/cost')
   await page.waitForLoadState('networkidle')
   const requests: string[] = []
-  page.on('request', (r) => requests.push(r.url()))
+  page.on('request', (r) => {
+    if (!r.url().endsWith('/api/events')) requests.push(r.url())
+  })
   await page.selectOption('#listing', 'custom')
   await page.fill('#base', '38.10')
   const total = page.locator('output')

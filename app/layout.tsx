@@ -5,11 +5,15 @@ import { origin, sitePath } from '../lib/paths'
 import './styles.css'
 
 const sans = localFont({
+  preload: false,
+  display: 'optional',
   src: '../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2',
   variable: '--sans',
   weight: '100 900',
 })
 const serif = localFont({
+  preload: false,
+  display: 'optional',
   src: [
     {
       path: '../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2',
@@ -132,9 +136,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Educational information, not medical advice. Hormone results do not diagnose a condition.
               Discuss them with a licensed clinician.
             </p>
-            <a href={sitePath('/methodology')}>Methodology and disclosures</a>
+            <nav aria-label="Editorial">
+              <a href="/about">About</a>
+              <a href="/reviewers">Reviewers</a>
+              <a href="/methodology">Methodology</a>
+              <a href="/disclosures">Disclosures</a>
+            </nav>
           </div>
         </footer>
+        <script defer src="/decision.js" />
       </body>
     </html>
   )

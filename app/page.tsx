@@ -1,14 +1,9 @@
-import { readContent } from '../lib/content'
+import { sitePage, siteMeta } from '../lib/site'
 import { ClinicalPage } from '../components/ClinicalPage'
 import { HomeHero, HomeDirectory } from '../components/Home'
 
-const page = readContent('drafts/home.mdx')
-export const metadata = {
-  title: page.data.title,
-  description: page.data.description,
-  robots: { index: false, follow: false },
-  alternates: { canonical: '/' },
-}
+const page = sitePage('home')
+export const metadata = siteMeta('home')
 
 export default function Home() {
   return (

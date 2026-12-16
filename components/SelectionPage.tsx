@@ -117,7 +117,7 @@ export function SelectionPage({ path }: { path: string }) {
               </span>
               {page.data.heading}
             </h1>
-            <img src="/images/serum-384.webp" width="384" height="307" alt="" />
+            <img loading="lazy" src="/images/serum-384.webp" width="384" height="307" alt="" />
           </div>
         }
       >

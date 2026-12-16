@@ -41,9 +41,10 @@ export function Quiz() {
       aria-label="Panel finder"
     >
       <noscript>
+        <style>{'#match{display:none}'}</style>
         Enable JavaScript to match a panel or <a href="/panels">browse the directory</a>.
       </noscript>
-      <form id="match" hidden>
+      <form id="match">
         <p className="eyebrow" aria-live="polite" id="progress">
           Question 1 of 5
         </p>
