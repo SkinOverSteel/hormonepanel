@@ -488,3 +488,19 @@
     margin: 26px auto;
   }
 }
+
+/* These labels sit directly above the order link. Keep line breaks stable
+   while the article fonts load on a cold mobile visit. */
+@media (max-width: 740px) {
+  .catalog-heading h1,
+  .catalog .offer h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.025em;
+  }
+  .catalog-heading .eyebrow {
+    line-height: 1.35;
+  }
+  .catalog .criteria dd {
+    font-family: Arial, sans-serif;
+  }
+}

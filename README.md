@@ -23,7 +23,7 @@ The new homepage, ten guides, 34 catalog pages, four comparison pages, quiz and 
 
 ### Release checks
 
-Run `pnpm build` to create the 54-page review export. Then run `pnpm preview` and `pnpm lighthouse` in separate terminals. The audit uses Chromium and checks eight mobile routes by default. Set CHROME_PATH when Chromium is outside the usual locations. Pass specific local paths to the audit command to narrow or expand coverage. Machine-readable reports land in `lighthouse-results/`. An accessibility or performance score under 95, SEO below 100, LCP of 1,800 milliseconds or more, or CLS of 0.05 or more fails the command. The intentional noindex directive fails the SEO check on drafts.
+Run `pnpm build` to create the 54-page review export. Then run `pnpm preview` and `pnpm lighthouse` in separate terminals. The audit uses Chromium and checks ten mobile routes by default. Set CHROME_PATH when Chromium is outside the usual locations. Pass specific local paths to the audit command to narrow or expand coverage. Machine-readable reports land in `lighthouse-results/`. An accessibility or performance score under 95, SEO below 100, LCP of 1,800 milliseconds or more, or CLS of 0.05 or more fails the command. The intentional noindex directive fails the SEO check on drafts.
 
 A manual run of the CI workflow applies both release gates and saves Lighthouse artifacts.
 

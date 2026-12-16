@@ -9,6 +9,8 @@ if (!routes.length)
   routes.push(
     '/',
     '/tests/total-t',
+    '/tests/amh',
+    '/panels/labcorp-lipids',
     '/panels/quest-menopause',
     '/cost',
     '/quiz',
