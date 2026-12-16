@@ -1,10 +1,12 @@
+import { checkPublication } from './publication'
 import { test, expect, type Page } from '@playwright/test'
 import { selectionPaths, selection } from '../lib/selection'
 import { getOffer, offerUrl } from '../data/offers'
 
 for (const path of selectionPaths)
   test(path + ' keeps decisions visible and offers attributable', async ({ page }) => {
-    const { pair, verdict } = selection(path)
+    const source = selection(path)
+    const { pair, verdict } = source
     await page.setViewportSize({ width: 320, height: 568 })
     await page.goto('/' + path)
     await page.evaluate(() => document.fonts.ready)
@@ -13,6 +15,7 @@ for (const path of selectionPaths)
     await expect(page.locator('#decision [data-offer]')).toBeInViewport({ ratio: 1 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
     await expect(page.locator('script[src]')).toHaveCount(path === 'quiz' ? 2 : 1)
+    await checkPublication(page, source)
     if (pair) {
       await expect(page.locator('.verdict td')).toHaveText(verdict!)
       for (const id of [pair.left, pair.right]) {

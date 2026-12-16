@@ -66,12 +66,14 @@ function SearchAction() {
         </button>
         <div id="matches" hidden>
           <p role="status" />
-          {index.map((item) => (
-            <a key={item.label + item.terms[0]} href={item.href} data-terms={item.terms.join(' ')}>
-              {item.label}
-              <span>{item.kind}</span>
-            </a>
-          ))}
+          <template>
+            {index.map((item) => (
+              <a key={item.label + item.terms[0]} href={item.href} data-terms={item.terms.join(' ')}>
+                {item.label}
+                <span>{item.kind}</span>
+              </a>
+            ))}
+          </template>
         </div>
       </form>
       <div className="popular">
@@ -104,7 +106,7 @@ export function HomeHero({ data }: { data: PageData }) {
         alt=""
         width={960}
         height={768}
-        loading="lazy"
+        decoding="async"
         srcSet="/images/serum-384.webp 384w, /images/serum-960.webp 960w"
         sizes="(max-width: 740px) 28vw, (max-width: 1150px) 42vw, 500px"
       />

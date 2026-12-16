@@ -1,3 +1,4 @@
+import { checkPublication } from './publication'
 import { expect, test } from '@playwright/test'
 import { catalogPaths, readCatalog, bundles } from '../lib/catalog'
 import { getOffer, offers, displayTotal, offerUrl } from '../data/offers'
@@ -6,12 +7,13 @@ import { MARKERS } from '../data/glossary'
 
 for (const path of catalogPaths) {
   test(path + ' has a mobile decision, attributable links and sourced intervals', async ({ page }) => {
-    const { data } = readCatalog(path)
+    const source = readCatalog(path)
+    const { data } = source
     const slug = path.split('/').at(-1)!
     await page.setViewportSize({ width: 320, height: 568 })
     await page.goto('/' + path)
     await page.evaluate(() => document.fonts.ready)
-    await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/)
+    await checkPublication(page, source)
     await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(
       path === 'cost' ? 2 : 1,
     )

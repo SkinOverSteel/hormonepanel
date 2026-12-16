@@ -13,7 +13,7 @@ describe('lab directory', () => {
     const used = new Set<string>()
     for (const path of catalogPaths) {
       const { data, body } = readCatalog(path)
-      expect(catalogFrontmatter.safeParse({ ...data, stage: 'published' }).success).toBe(false)
+      expect(catalogFrontmatter.safeParse({ ...data, stage: 'published', reviewer: null }).success).toBe(false)
       const marker = MARKERS.find((m) => path === 'tests/' + m.id)
       if (marker) {
         const items = matchingPanels(marker.id)
@@ -40,6 +40,7 @@ describe('lab directory', () => {
     const data = {
       ...matched,
       stage: 'unmatched',
+      reviewer: null,
       lastVerified: null,
       cta: { ...matched.cta, offerId: null },
     }

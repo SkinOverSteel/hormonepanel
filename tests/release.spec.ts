@@ -1,5 +1,6 @@
+import { checkPublication } from './publication'
 import { test, expect, type Page } from '@playwright/test'
-import { infoPages } from '../lib/site'
+import { infoPages, sitePage } from '../lib/site'
 
 function eventsOn(page: Page) {
   const messages: { event: string; start: boolean }[] = []
@@ -85,5 +86,21 @@ for (const slug of infoPages)
       'content',
       'https://hormonepanel.com/og/' + slug + '.png',
     )
-    await expect(page.locator('.byline')).toContainText('Reviewed: —')
+    await checkPublication(page, sitePage(slug))
   })
+
+for (const [path, target] of [['/', '#guides'], ['/cost', '#ulta-homa-inputs']] as const) {
+  test(path + ' avoids mobile font requests and preserves offscreen anchors', async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 823 })
+    const fonts: string[] = []
+    page.on('request', (request) => {
+      if (request.resourceType() === 'font') fonts.push(request.url())
+    })
+    await page.goto(path)
+    await page.evaluate(() => document.fonts.ready)
+    await expect(page.locator('#decision .button:visible')).toBeInViewport({ ratio: 1 })
+    await page.goto(path + target)
+    await expect(page.locator(target)).toBeInViewport()
+    expect(fonts).toEqual([])
+  })
+}

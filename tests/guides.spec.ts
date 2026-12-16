@@ -1,3 +1,5 @@
+import { readGuide } from '../lib/guides'
+import { checkPublication } from './publication'
 import { test, expect } from '@playwright/test'
 import { ARTICLES } from '../src/data/articles'
 import { offers, getOffer, displayTotal } from '../data/offers'
@@ -27,7 +29,7 @@ for (const article of ARTICLES) {
       'href',
       'https://hormonepanel.com' + route,
     )
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+    await checkPublication(page, readGuide('content/understand/' + slug + '.mdx'))
     await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(1)
     expect(await page.locator('h1 span:last-child').textContent()).toBe(article.title)
     expect(await page.locator('.guide-summary').textContent()).toBe(article.summary)

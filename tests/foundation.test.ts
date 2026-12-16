@@ -41,7 +41,7 @@ describe('clinical catalog', () => {
 })
 
 describe('MDX publication gates', () => {
-  const raw = readFileSync('content/home/index.mdx', 'utf8').replace('stage: draft\n', '')
+  const raw = readFileSync('content/home/index.mdx', 'utf8').replace(/^stage: .*\n/m, '').replace(/^reviewer: .*$/m, 'reviewer: null')
   it('requires a named, registered reviewer outside drafts', () => {
     expect(frontmatter.safeParse(parseContent(raw, true).data).success).toBe(false)
     expect(() => parseContent(raw)).toThrow(/reviewer/)

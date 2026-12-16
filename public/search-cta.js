@@ -3,8 +3,14 @@
   const form = document.querySelector('#lookup')
   const input = form.querySelector('input')
   const list = form.querySelector('#matches')
-  const links = [...list.querySelectorAll('a')]
+  const template = list.querySelector('template')
+  let links
   function showResults() {
+    if (!links) {
+      // Keep the local index inert until the first query.
+      template.replaceWith(template.content)
+      links = list.querySelectorAll('a')
+    }
     const terms = input.value.trim().toLowerCase().split(/\s+/)
     let count = 0
     for (const link of links) {

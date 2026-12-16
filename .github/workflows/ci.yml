@@ -55,8 +55,8 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: pnpm lint:publish
 
-      - name: Gate mobile Lighthouse scores
-        if: always() && github.event_name == 'workflow_dispatch' && !cancelled()
+      - name: Benchmark the homepage and cost page on PRs and gate all routes on release
+        if: (success() && github.event_name == 'pull_request') || (always() && github.event_name == 'workflow_dispatch' && !cancelled())
         run: |
           set -eu
           test -f out/index.html
@@ -65,10 +65,14 @@ jobs:
           trap 'kill "$pid" || true' EXIT
           curl --retry 10 --retry-delay 1 --retry-connrefused --fail --silent http://127.0.0.1:3000/ -o /dev/null
           export CHROME_PATH="$(which google-chrome)"
-          pnpm lighthouse
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            pnpm lighthouse --mobile-pr
+          else
+            pnpm lighthouse
+          fi
 
       - name: Save mobile audit reports
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: always() && github.event_name != 'push'
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-mobile

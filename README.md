@@ -25,6 +25,8 @@ The new homepage, ten guides, 35 catalog pages, four comparison pages, quiz and 
 
 Run `pnpm build` to create the 55-page review export. Then run `pnpm preview` and `pnpm lighthouse` in separate terminals. The audit uses Chromium and checks ten mobile routes by default. Set CHROME_PATH when Chromium is outside the usual locations. Pass specific local paths to the audit command to narrow or expand coverage. Machine-readable reports land in `lighthouse-results/`. An accessibility or performance score under 95, SEO below 100, LCP of 1,800 milliseconds or more, or CLS of 0.05 or more fails the command. The intentional noindex directive fails the SEO check on drafts.
 
+Run `pnpm lighthouse --mobile-pr` against the preview to reproduce the pull request benchmark. It runs three simulated mobile audits each for the homepage and cost page. For each route, median performance must exceed 95, median LCP must stay under 1,800 ms and median CLS must stay below 0.05. All runs must score at least 95 for accessibility. The benchmark reports draft crawlability failures separately. Use the full `pnpm lighthouse` release check for SEO clearance.
+
 A manual run of the CI workflow applies both release gates and saves Lighthouse artifacts.
 
 The export checks canonical URLs, decisions and clinical credits before generating the social cards, robots.txt, sitemap.xml and llms.txt. Only indexable routes appear in the latter two files. Keep the full launch blocked until both the Lighthouse and publication checks pass. The local server generates Content Security Policy hashes for the exported inline styles. The legacy hosting rules target a different build.

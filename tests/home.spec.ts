@@ -1,3 +1,5 @@
+import { sitePage } from '../lib/site'
+import { checkPublication } from './publication'
 import { expect, test } from '@playwright/test'
 
 test('mobile decision rows and complete 48px offer CTA fit the first viewport', async ({ page }) => {
@@ -25,7 +27,7 @@ test('mobile decision rows and complete 48px offer CTA fit the first viewport', 
 
 test('offer attribution, restrictions, schema and draft safety', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/)
+  await checkPublication(page, sitePage('home'))
   await expect(page.locator('#decision .availability')).toContainText('AZ, HI, PR')
   const links = page.locator('[data-offer]')
   await expect(links).toHaveCount(4)
@@ -43,7 +45,6 @@ test('offer attribution, restrictions, schema and draft safety', async ({ page }
     'FAQPage',
     'BreadcrumbList',
   ])
-  expect(graph[1]).not.toHaveProperty('reviewedBy')
   expect(graph[2].mainEntity).toHaveLength(await page.locator('#faq details').count())
   await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(2)
   await expect(page.locator('script[src="/search-cta.js"]')).toHaveAttribute('src', '/search-cta.js')

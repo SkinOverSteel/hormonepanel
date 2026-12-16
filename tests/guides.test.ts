@@ -8,7 +8,6 @@ describe('Understand migration', () => {
   it('keeps every original permalink in its original directory order', () => {
     expect(guides).toHaveLength(10)
     expect(guides.map((g) => g.data.slug)).toEqual(ARTICLES.map((a) => a.slug))
-    expect(guides.filter((g) => g.data.stage === 'seed')).toHaveLength(10)
   })
 
   for (const article of ARTICLES) {
@@ -39,13 +38,13 @@ describe('Understand migration', () => {
         'items' in b ? b.items : ['claim' in b ? b.claim : b.text],
       )
       for (const { answer } of page.data.faq) expect(original).toContain(answer)
-      expect(page.reviewed).toBeNull()
-      expect(guideFrontmatter.safeParse({ ...page.data, stage: 'published' }).success).toBe(false)
+      expect(Boolean(page.reviewed)).toBe(page.data.stage === 'published')
+      expect(guideFrontmatter.safeParse({ ...page.data, stage: 'published', reviewer: null }).success).toBe(false)
     })
   }
 
   it('checks seed CTAs, decisions and verification and rejects partial draft offers', () => {
-    const seed = guides.find((g) => g.data.stage === 'seed')!.data
+    const seed = { ...guides[0]!.data, stage: 'seed', reviewer: null }
     for (const change of [
       { cta: undefined },
       { decision: undefined },
