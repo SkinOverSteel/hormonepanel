@@ -1,5 +1,16 @@
 # Launch review · December 16, 2026
 
+## Mobile benchmark
+
+[PR 44 on revision 72ff5a2](https://github.com/SkinOverSteel/hormonepanel/actions/runs/49890747968) ran three simulated mobile Lighthouse audits per route on the GitHub runner. The table lists all performance scores and median paint and shift measurements.
+
+| Page | Performance | Accessibility | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- |
+| Homepage | 93, 100, 100 | 100 | 69 | 1.255 s | 0 |
+| Cost | 100, 100, 100 | 100 | 66 | 1.261 s | 0 |
+
+The homepage missed the performance target on the first run. Local results varied with CPU availability. Recheck performance on the serving host. The only SEO failure was crawlability. Keep drafts excluded from indexing and run the full release checks after clinical approval.
+
 ## Evidence for the catalog
 
 The first-party product URLs and observation dates are in [the listing inventory](../data/listings.ts). These checks cover public listings. No purchase or address-specific checkout was performed. The seller checks below supersede the older pricing notes in [the comparison review](comparison-integrity.md).
