@@ -1,3 +1,5 @@
+import { GuideBody } from './GuideBody'
+import type { GuidePage } from '../lib/guides'
 import { ArrowRight, Plus } from 'lucide-react'
 import { evaluate } from '@mdx-js/mdx'
 import * as runtime from 'react/jsx-runtime'
@@ -22,7 +24,9 @@ function Ranges({ ids }: { ids: string[] }) {
         <tbody>
           {ids.map(getMarker).map((m) => (
             <tr key={m.id}>
-              <th scope="row">{m.name}</th>
+              <th scope="row">
+                <a href={sitePath('/understand#marker-' + m.id)}>{m.name}</a>
+              </th>
               <td>{m.unit ?? '—'}</td>
               <td>{m.refLow !== null && m.refHigh !== null ? m.refLow + '–' + m.refHigh : '—'}</td>
               <td>
@@ -42,15 +46,20 @@ function Ranges({ ids }: { ids: string[] }) {
   )
 }
 
-export async function PageSections({ page }: { page: ContentPage }) {
-  const { body, data, reviewer, reviewed } = page
-  // Only repository-owned MDX is compiled, at static generation time.
+async function MdxBody({ body }: { body: string }) {
   const { default: Body } = await evaluate(body, runtime)
   return (
+    <section>
+      <Body />
+    </section>
+  )
+}
+
+export function PageSections({ page }: { page: ContentPage | GuidePage }) {
+  const { body, data, reviewer, reviewed } = page
+  return (
     <div className="reading">
-      <section>
-        <Body />
-      </section>
+      {'headings' in page ? <GuideBody page={page} /> : <MdxBody body={body} />}
       <Ranges ids={data.markerIds} />
       <section id="faq">
         <h2>Frequently asked questions</h2>

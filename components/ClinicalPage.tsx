@@ -1,3 +1,5 @@
+import { GuideNavigation } from './GuideBody'
+import type { GuidePage } from '../lib/guides'
 import type { ReactNode } from 'react'
 import { year, type ContentPage } from '../lib/content'
 import { Decision } from './Decision'
@@ -11,7 +13,7 @@ export function ClinicalPage({
   children,
   parents = [],
 }: {
-  page: ContentPage
+  page: ContentPage | GuidePage
   path: string
   heading?: ReactNode
   children?: ReactNode
@@ -27,9 +29,16 @@ export function ClinicalPage({
           {page.data.heading} ({year})
         </h1>
       )}
-      <Decision data={page.data} slug={slug} />
+      {'decision' in page.data && <Decision data={page.data} slug={slug} />}
       {children}
-      <PageSections page={page} />
+      {'headings' in page ? (
+        <div className="guide-layout">
+          <GuideNavigation page={page} />
+          <PageSections page={page} />
+        </div>
+      ) : (
+        <PageSections page={page} />
+      )}
       <Schema page={page} path={path} crumbs={crumbs} />
     </>
   )

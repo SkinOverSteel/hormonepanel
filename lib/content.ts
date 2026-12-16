@@ -49,10 +49,29 @@ export const frontmatter = fields
       ),
     'Published pages require a sourced interval for each listed marker',
   )
-const draftFields = fields.extend({ reviewer: z.null() }).refine(matchesOffer, offerMessage)
+const draft = fields.extend({ reviewer: z.null() })
+const draftFields = draft.refine(matchesOffer, offerMessage)
+
+const guideMetadata = {
+  slug: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  position: z.number().int().positive(),
+  entryPoint: text,
+  grade: z.enum(['A', 'B', 'C', 'D']),
+  readMinutes: z.number().int().positive(),
+  updated: z.iso.date(),
+}
+// A migration draft has no offer. Seed previews enforce the same offer and
+// freshness checks as the homepage. Only the published branch may be indexed.
+export const guideFrontmatter = z.discriminatedUnion('stage', [
+  draft
+    .omit({ decision: true, cta: true, lastVerified: true })
+    .extend({ ...guideMetadata, stage: z.literal('migration') }),
+  draftFields.safeExtend({ ...guideMetadata, stage: z.literal('seed') }),
+  frontmatter.safeExtend({ ...guideMetadata, stage: z.literal('published') }),
+])
 export type PageData = z.infer<typeof frontmatter> | z.infer<typeof draftFields>
 
-export function parseContent(raw: string, draft = false) {
+export function splitContent(raw: string) {
   const split = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]+)$/.exec(raw)
   if (!split?.[1] || !split[2]?.trim()) throw Error('Expected YAML frontmatter and an MDX body')
   const copy = raw.toLowerCase()
@@ -65,12 +84,16 @@ export function parseContent(raw: string, draft = false) {
   ) {
     throw Error('Keep seller names, offer links, prices and marker intervals in data/*.ts')
   }
-  const data = (draft ? draftFields : frontmatter).parse(parse(split[1]))
-  return { data, body: split[2] }
+  return { header: parse(split[1]) as unknown, body: split[2] }
+}
+
+export function parseContent(raw: string, draft = false) {
+  const { header, body } = splitContent(raw)
+  return { data: (draft ? draftFields : frontmatter).parse(header), body }
 }
 
 // A general edit or build date cannot attest to a medical review.
-function reviewDate(file: string, id: string) {
+export function reviewDate(file: string, id: string) {
   const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim()
   if (git('status', '--porcelain', '--', file)) throw Error('Unreviewed changes to ' + file)
   const [date, reviewer] = git(

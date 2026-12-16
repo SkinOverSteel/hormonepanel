@@ -1,3 +1,5 @@
+import { SOURCES } from '../data/sources'
+import type { GuidePage } from '../lib/guides'
 import type { ContentPage } from '../lib/content'
 import { origin } from '../lib/paths'
 
@@ -6,7 +8,7 @@ export function Schema({
   path,
   crumbs,
 }: {
-  page: ContentPage
+  page: ContentPage | GuidePage
   path: string
   crumbs: { name: string; href: string }[]
 }) {
@@ -22,6 +24,11 @@ export function Schema({
       name: data.title,
       description: data.description,
       publisher,
+      ...('sources' in page && {
+        headline: page.data.heading,
+        dateModified: page.data.updated,
+        citation: page.sources.map((id) => SOURCES[id].url),
+      }),
       ...(reviewer &&
         reviewed && {
           reviewedBy: {

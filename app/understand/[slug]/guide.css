@@ -1,0 +1,113 @@
+.guide-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 38px 0 30px;
+}
+.guide-heading h1 {
+  font-size: clamp(46px,4.5vw,66px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  max-width: 900px;
+}
+.guide-heading .eyebrow {margin-bottom: 18px}
+.guide-heading img {width: 15%; max-width: 170px; mix-blend-mode: multiply}
+.guide-next {margin-top: -6px}
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 740px) minmax(240px, 1fr);
+  gap: clamp(40px, 7vw, 105px);
+  align-items: start;
+  margin: 50px 0 80px;
+}
+.guide-layout .reading {margin: 0; min-width: 0}
+.guide-index {grid-column: 2; grid-row: 1; position: sticky; top: 26px}
+.mobile-index {display: none}
+.guide-index nav {display: grid; gap: 15px; border-left: 1px solid var(--color-line); padding-left: 25px}
+.guide-index h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 650 16px var(--sans);
+  letter-spacing: 0;
+}
+.guide-index a {color: var(--color-pine); font-size: 15px}
+.guide-index a:hover {text-decoration: underline}
+.guide-index .h3 {padding-left: 12px}
+.grade-key {margin-top: 24px; background: var(--color-sage); padding: 13px 18px; border-radius: 12px; font-size: 14px}
+.grade-key summary, .sources summary {justify-content: space-between; gap: 8px; font-weight: 600}
+.grade-key summary::after, .sources summary::after {content: "+"; font-size: 20px; font-weight: 400}
+.grade-key[open] summary::after, .sources details[open] summary::after {content: "−"}
+.grade-key p {margin: 12px 0}
+.guide-meta, .guide-meta span {display: flex; align-items: center}
+.guide-meta {gap: 16px; flex-wrap: wrap; color: var(--color-muted); font-size: 14px}
+.guide-meta span {gap: 5px}
+.grade-label {background: var(--color-sage); color: var(--color-pine); border-radius: 6px; padding: 4px 9px; font-weight: 650}
+.guide .guide-category {font-weight: 650; font-size: 15px; margin: 22px 0 7px; color: var(--color-pine)}
+.guide .guide-summary {
+  font: 450 28px/1.35 var(--serif);
+  letter-spacing: -.015em;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 24px;
+}
+.guide-copy h2 {margin-top: 38px; font-size: 32px}
+.guide-copy h3 {margin: 28px 0 12px; font-size: 26px}
+.guide-copy ul, .guide-copy ol, .sources ol {padding-left: 1.35em; color: var(--color-text); font-size: 17px; line-height: 1.65}
+.guide-copy ul {list-style: disc}
+.guide-copy ol, .sources ol {list-style: decimal}
+.guide-copy li, .sources li {padding-left: 5px; margin-bottom: 9px}
+.guide li::marker {color: var(--color-pine); font-weight: 600}
+.guide-copy sup a {margin-left: 3px; color: var(--color-pine); font-weight: 650}
+.guide-note, .evidence {margin: 24px 0; padding: 20px 24px; border-radius: 12px}
+.guide-note {background: var(--color-sage); border-left: 3px solid var(--color-moss)}
+.guide-note[data-tone="caution"] {background: #fbf0e0; border-color: #c57442}
+.evidence {background: white; border: 1px solid var(--color-line)}
+.evidence small {display: block; margin-top: 12px; color: var(--color-muted); font-size: 14px}
+.guide-note p, .evidence p {margin: 0}
+.sources ol {font-size: 15px}
+.sources li > span:first-child {display: block; color: var(--color-muted)}
+.sources a, #ranges a {color: var(--color-pine); text-decoration: underline; text-underline-offset: 3px}
+.sources svg {display: inline; vertical-align: middle; margin-left: 4px}
+.sources .availability {margin-left: 8px}
+.sources details {margin-top: 24px; overflow-wrap: anywhere}
+.sources details summary {font-size: 16px}
+.guide .reading nav {gap: 14px 24px}
+@media(max-width: 900px) {
+  .guide-layout {display: flex; flex-direction: column-reverse; margin: 28px 0 45px; gap: 36px}
+  .guide-index {position: static; width: 100%}
+  .guide-index nav {display: none}
+  .guide-index .grade-key {margin: 0}
+  .guide .mobile-index {display: block; margin: -18px 0 24px; border-top: none; border-bottom: 1px solid var(--color-line)}
+  .guide .mobile-index summary {font-size: 15px; padding: 12px 0; color: var(--color-pine)}
+  .guide .mobile-index summary::after {content: '+'; font-size: 19px}
+  .guide .mobile-index[open] summary::after {content: '−'}
+  .guide .mobile-index nav {flex-direction: column; margin: 0 0 20px}
+  .guide-heading {margin: 24px 0 20px}
+  .guide-heading img {display: none}
+}
+@media(max-width: 740px) {
+  .guide-heading h1 {font-size: clamp(30px, 8.5vw, 40px)}
+  .guide-heading .eyebrow {margin-bottom: 12px}
+  .guide .guide-summary {font-size: 23px; padding-bottom: 18px}
+  .guide-meta {gap: 8px; font-size: 12px}
+  .guide-copy h2 {font-size: 28px}
+  .guide-note, .evidence {padding: 16px}
+  .guide .offer h3 {font-size: 20px}
+  .guide .criteria h2 {font-size: 21px}
+  .guide-copy li {padding-left: 2px}
+}
+@media(max-height: 650px) and (max-width: 740px) {
+  .guide-heading {margin: 13px 0}
+  .guide-heading h1 {font-size: 26px}
+  .guide-heading .eyebrow {margin-bottom: 7px}
+  .guide .offer h3 {font-size: 18px}
+}
+
+@media(max-width: 350px) {
+  .guide .offer-meta svg {display: none}
+  .guide .offer-meta {justify-content: space-between}
+  .guide .criteria h2 {font-size: 19px}
+  .guide .guide-meta {font-size: 11px; gap: 6px}
+}

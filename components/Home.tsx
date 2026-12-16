@@ -10,11 +10,12 @@ import {
 import { MARKERS } from '../data/glossary'
 import { getPanel, panels } from '../data/panels'
 import { displayTotal, getOffer, offerUrl } from '../data/offers'
-import { ARTICLES } from '../src/data/articles'
+import { listGuides } from '../lib/guides'
 import { year, type PageData } from '../lib/content'
 import { sitePath } from '../lib/paths'
 import { Availability } from './Decision'
 
+const guides = listGuides().map((page) => page.data)
 const guideUrl = (slug: string) => sitePath('/understand/' + slug)
 const popular = [
   ['Testosterone', 'mens-t-vs-broader-panel'],
@@ -44,8 +45,8 @@ const index = [
         ? '#decision'
         : sitePath('/compare?panel=' + p.id + '#panel-filters'),
   })),
-  ...ARTICLES.map((a) => ({
-    label: a.title,
+  ...guides.map((a) => ({
+    label: a.heading,
     terms: [a.entryPoint],
     kind: 'Guide',
     href: guideUrl(a.slug),
@@ -170,11 +171,11 @@ export function HomeDirectory() {
           </a>
         </div>
         <div className="guide-grid">
-          {ARTICLES.slice(0, 6).map((a) => (
+          {guides.slice(0, 6).map((a) => (
             <a key={a.slug} href={guideUrl(a.slug)}>
               <BookOpen aria-hidden size={20} />
               <span>
-                {a.title}
+                {a.heading}
                 <small>{a.readMinutes} min read</small>
               </span>
               <ArrowRight aria-hidden size={18} />

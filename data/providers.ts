@@ -17,3 +17,6 @@ export function isProviderListing(providerId: ProviderId, sourceUrl: string): bo
     return false
   }
 }
+
+// The original guide uses these short forms in running text.
+export const editorialNames = { labcorp: 'Labcorp', marek: 'Marek' } as const

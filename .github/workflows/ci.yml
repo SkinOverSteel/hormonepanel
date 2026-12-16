@@ -42,5 +42,10 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Verify exported article text and mobile CTAs
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:browser
+
       - name: Verify existing production site
         run: pnpm legacy:build

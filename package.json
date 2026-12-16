@@ -18,6 +18,7 @@
     "legacy:dev": "vite",
     "legacy:build": "tsc -p tsconfig.app.json && vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/prerender.mjs",
     "lint:content": "tsx scripts/lint-content.ts",
+    "lint:publish": "tsx scripts/lint-content.ts --publish",
     "legacy:preview": "vite preview",
     "test:browser": "playwright test"
   },

@@ -4,7 +4,7 @@ A high-trust, evidence-graded educational companion for understanding hormone pa
 versus marketing, how collection and timing change results, and compares popular options honestly.
 It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
 
-## Phase 1 review
+## Phase 2 review
 
 Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --frozen-lockfile` on a fresh checkout.
 
@@ -17,7 +17,21 @@ Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --fro
 | `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
 | `pnpm legacy:dev`, `pnpm legacy:build` | Run or prerender the existing Vite site to `dist/` |
 
-The new homepage is a noindex draft. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`. The ten source articles remain in `src/data/articles.ts`.
+The new homepage and ten guides are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+
+### Understand migration
+
+The Next.js homepage, search and ten static guide routes read `content/understand/*.mdx`. The existing Vite site still reads `src/data/articles.ts`. Playwright compares the rendered MDX with those original records, including block order, exact text, list items, heading IDs, evidence grades, callout tones and citation placement. The FAQ answers reuse original passages. Inline partner names come from `data/providers.ts`.
+
+| Guide stage | Review behavior |
+| --- | --- |
+| `migration` | An editorial draft with a link to a relevant tool. No seller decision has been added. |
+| `seed` | A draft with a validated three-row decision, a catalog offer and a dated CTA. |
+| `published` | The full publication schema applies, including a registered clinical reviewer, a Git review record and cited marker ranges. |
+
+The five seeds cover full panels, low testosterone, menopause, the comprehensive label and TRT follow-up. The last offer covers total testosterone alone. The remaining five guides cover reading results, thyroid testing, fertility timing, PCOS and cortisol.
+
+Run `pnpm lint:content` to validate the review build. Run `pnpm lint:publish` to check publication readiness. The latter deliberately rejects every guide still marked as a draft. The review build does not publish any pages.
 
 ### Static rendering
 
@@ -25,12 +39,14 @@ The shared layout and Tailwind tokens live in `app/`. The clinical template in `
 
 ### Publication checks
 
-Keep unpublished layout samples under `drafts/`. The draft schema requires a null reviewer and the page is explicitly excluded from indexing. Place reviewed MDX in `content/**/*.mdx`. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
+Keep layout samples under `drafts/` and staged guides in `content/understand/`. Drafts require a null reviewer. Only a reviewed guide may move to the published stage. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
 
 Record a clinical reviewer in `data/reviewers.ts` after verifying their name and credentials. The latest commit touching the reviewed MDX must include a `Clinical-Review: reviewer-id` Git trailer documenting the actual review. The build reads the commit date and fails on uncommitted content edits or missing attribution. Preserve Git history in the build environment. A catalog check does not count as clinical review.
 
 ### Outstanding evidence
 
+- The original cortisol and DHEA-S article contains no citations. Obtain sources during clinical review.
+- Nine of the ten original article bodies contain fewer than 250 words. Before indexing, check the unique text on the full page. Exclude repeated FAQ answers and shared interface copy from the count.
 - Obtain clinical reviewer credentials and sign-off. No reviewer is attributed in the draft.
 - Obtain cited intervals for the 22 glossary markers. Illustrative ranges remain confined to the existing site.
 - Confirm standard draw fees for the three Labcorp listings and prices and required fees for the four Everlywell listings. A null component suppresses the entire total. Zero means a verified inclusion.
