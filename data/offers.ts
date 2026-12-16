@@ -1,15 +1,17 @@
 import { z } from 'zod'
-import { PANELS as listings } from './listings'
+import { catalogListings as listings } from './listings'
 import { PROVIDERS, isProviderListing } from './providers'
 
 // A seller exclusion follows the resident. Collection limits can allow travel.
 export const locationSources = {
+  ulta: 'https://www.ultalabtests.com/how-it-works',
   quest: 'https://www.questhealth.com/help-center.html',
   labcorp:
     'https://support.ondemand.labcorp.com/hc/en-us/articles/360044223353-Where-do-I-go-for-testing',
 }
 const labcorpTravel = ['HI', 'ME', 'ND']
 const exclusions: Record<string, string[]> = {
+  'ulta-homa-inputs': ['HI', 'NY', 'NJ', 'RI'],
   'quest-total-t': ['AZ', 'HI', 'PR'],
   'quest-menopause': ['AZ', 'HI', 'PR'],
   'marek-base': ['NY', 'NJ', 'RI', 'HI'],
@@ -28,6 +30,7 @@ const kitQuotes: Record<string, number> = {
   'everlywell-testosterone': 69,
 }
 export const feeSources = {
+  ulta: 'https://www.ultalabtests.com/faq',
   collection:
     'https://support.ondemand.labcorp.com/hc/en-us/articles/360043703614-Are-there-any-additional-fees-at-the-lab',
   ordering:
@@ -51,6 +54,7 @@ export const offerSchema = z.strictObject({
   lastVerified: z.iso.date(),
   affiliate: z.boolean(),
   outOfStock: z.boolean(),
+  variableDraw: z.boolean(),
 })
 export type Offer = z.infer<typeof offerSchema>
 
@@ -65,6 +69,7 @@ export const offers = listings.map((row) => {
     outOfStock: row.id === 'everlywell-womens-fertility',
     // TODO: Confirm mandatory provider fees for the four home kits.
     mandatoryFees: row.requiredFeeUsd,
+    variableDraw: row.variableDraw ?? false,
     states: unavailable
       ? { kind: 'excluded', regions: unavailable }
       : row.providerId === 'labcorp' && row.collection === 'lab blood draw'

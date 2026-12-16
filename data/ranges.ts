@@ -142,7 +142,19 @@ const intervals: Record<string, ReturnType<typeof example>> = {
     '>',
     39,
   ]),
-  // TODO: HOMA-IR has no verified population-specific interval in the catalog.
+  'homa-ir': [
+    {
+      unit: 'unitless',
+      refLow: 0.39,
+      refHigh: 2.86,
+      limit: undefined,
+      source: {
+        label: 'Schrank et al. (2024)',
+        population: 'Rio de Janeiro study, ages 20–60, insulin by ECLIA. Research example only.',
+        url: 'https://doi.org/10.20945/2359-4292-2023-0483',
+      },
+    },
+  ],
 }
 
 export const ranges = MARKERS.flatMap(({ id, name }) =>
@@ -161,10 +173,7 @@ export function displayRange(m: Marker) {
   return m.limit ? m.limit + (m.refLow ?? m.refHigh) : m.refLow + '–' + m.refHigh
 }
 
-// Evidence for why an interval is omitted. Never substitutes for an assay reference range.
-export const intervalContext: Partial<Record<string, { label: string; url: string }>> = {
-  'homa-ir': {
-    label: 'EPIRCE study · variation by age and sex',
-    url: 'https://doi.org/10.1186/1472-6823-13-47',
-  },
+export const homaContext = {
+  label: 'EPIRCE study on variation by age and sex',
+  url: 'https://doi.org/10.1186/1472-6823-13-47',
 }

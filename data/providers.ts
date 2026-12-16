@@ -1,4 +1,5 @@
 export const PROVIDERS = {
+  ulta: { name: 'Ulta Lab Tests', domain: 'ultalabtests.com' },
   quest: { name: 'Quest Health', domain: 'questhealth.com' },
   labcorp: { name: 'Labcorp OnDemand', domain: 'ondemand.labcorp.com' },
   everlywell: { name: 'Everlywell', domain: 'everlywell.com' },

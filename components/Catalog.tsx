@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, ArrowLeft, FlaskConical, Clock3, ReceiptText } from 'lucide-react'
 import { MARKERS, MARKERS_BY_ID } from '../data/glossary'
-import { PANELS as listings } from '../data/listings'
+import { catalogListings as listings } from '../data/listings'
 import { getPanel, panels, type Panel } from '../data/panels'
 import { locationSources, feeSources, getOffer, offerUrl } from '../data/offers'
 import { displayTotal, dollars } from '../lib/money'
@@ -29,7 +29,9 @@ function ListingTable({ items, slug }: { items: Panel[]; slug: string }) {
             ? 'Prices and mandatory fees'
             : slug === 'panels'
               ? 'Browse panels'
-              : 'Tests that include this marker'}
+              : slug === 'homa-ir'
+                ? 'Tests for both calculation inputs'
+                : 'Tests that include this marker'}
         </h2>
         {slug !== 'cost' && (
           <a className="secondary" href="/cost">
@@ -87,7 +89,10 @@ function ListingTable({ items, slug }: { items: Panel[]; slug: string }) {
                 <small>
                   {item.effectiveCost() === null
                     ? 'Total unverified'
-                    : dollars(offer.price) + ' + ' + dollars(offer.mandatoryFees) + ' fees'}
+                    : dollars(offer.price) +
+                      ' + ' +
+                      dollars(offer.mandatoryFees) +
+                      (offer.variableDraw ? ' standard draw' : ' fees')}
                 </small>
               </div>
               <a
@@ -192,10 +197,16 @@ function PanelContents({ id }: { id: string }) {
         <p>
           {total === null
             ? 'We cannot confirm the full amount. Check the required fees before paying.'
-            : offer.mandatoryFees === 0
+            : offer.mandatoryFees === 0 || offer.variableDraw
               ? listing.priceNote
               : 'The total includes mandatory fees. Optional services are excluded.'}
         </p>
+        {offer.variableDraw && (
+          <p>
+            <a href={feeSources.ulta}>Collection fee policy</a> ·{' '}
+            <a href={locationSources.ulta}>Location restrictions</a>
+          </p>
+        )}
         <a className="secondary" href="/cost">
           Compare costs <ArrowRight size={16} aria-hidden />
         </a>
@@ -264,25 +275,6 @@ export function Catalog({ section, id }: { section: keyof typeof sections; id?: 
                 <p>{marker.caveat}</p>
               </div>
             </section>
-            {marker.id === 'homa-ir' && (
-              <section className="catalog-section">
-                <h2>Finding both inputs</h2>
-                <p>
-                  These packages list glucose and insulin with fasting instructions. We could not confirm
-                  that either reports HOMA-IR. Ask about a paired draw before buying a broad panel for
-                  two results.
-                </p>
-                <ul>
-                  {matchingPanels('fasting-insulin')
-                    .filter((p) => p.markerIds.includes('fasting-glucose'))
-                    .map((p) => (
-                      <li key={p.id}>
-                        <a href={'/panels/' + p.id}>{p.name} →</a>
-                      </li>
-                    ))}
-                </ul>
-              </section>
-            )}
             <ListingTable items={matchingPanels(marker.id)} slug={marker.id} />
           </>
         )}

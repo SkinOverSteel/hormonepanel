@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { catalogPaths, readCatalog, bundles } from '../lib/catalog'
 import { getOffer, offers, displayTotal, offerUrl } from '../data/offers'
-import { intervalContext, displayRange, ranges } from '../data/ranges'
+import { displayRange, ranges } from '../data/ranges'
 import { MARKERS } from '../data/glossary'
 
 for (const path of catalogPaths) {
@@ -55,9 +55,7 @@ for (const path of catalogPaths) {
       )
     expect(rows).toEqual(
       data.markerIds.flatMap((id) =>
-        ranges
-          .filter((m) => m.id === id)
-          .map((m) => [displayRange(m), m.source?.url ?? intervalContext[m.id]?.url ?? null]),
+        ranges.filter((m) => m.id === id).map((m) => [displayRange(m), m.source?.url ?? null]),
       ),
     )
     const bundle = bundles.find((b) => b.id === slug)
@@ -79,9 +77,7 @@ test('calculator swaps seller, total, fee disclosure and restrictions together',
     const current = page.locator('[data-quote]:visible')
     await expect(current.locator('strong')).toHaveText(displayTotal(offer))
     await expect(current.locator('a[data-offer]')).toHaveAttribute('href', offerUrl(offer, 'cost'))
-    await expect(current.locator('.availability')).toContainText(
-      offer.states?.regions.join(', ') ?? '—',
-    )
+    await expect(current.locator('.availability')).toContainText(offer.states?.regions.join(', ') ?? '—')
     if (offer.mandatoryFees === null) await expect(current).not.toContainText('$')
   }
 })

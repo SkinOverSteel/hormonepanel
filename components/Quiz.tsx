@@ -1,6 +1,6 @@
 import { bundles } from '../lib/catalog'
 import { getOffer } from '../data/offers'
-import { PANELS } from '../data/listings'
+import { catalogListings } from '../data/listings'
 import { MARKERS } from '../data/glossary'
 
 const states =
@@ -13,14 +13,16 @@ const candidates = bundles
     const offer = getOffer(panel.id)
     return {
       id: panel.id,
-      markers: panel.markerIds,
-      home: PANELS.find((p) => p.id === panel.id)!.collection.startsWith('at-home'),
+      markers: panel.calculationFor ? [...panel.markerIds, panel.calculationFor] : panel.markerIds,
+      home: catalogListings.find((p) => p.id === panel.id)!.collection.startsWith('at-home'),
       priced: panel.effectiveCost() !== null,
       excluded: offer.states?.kind === 'excluded' ? offer.states.regions : [],
       travel: offer.states?.kind === 'travel' ? offer.states.regions : [],
     }
   })
-const markers = MARKERS.map((m) => [m.id, m.name] as const)
+const markers = MARKERS.map(
+  (m) => [m.id, m.id === 'homa-ir' ? 'HOMA-IR calculation inputs' : m.name] as const,
+)
 const any = ['any', 'No preference'] as const
 const questions = [
   ['Which marker must the panel include?', markers],

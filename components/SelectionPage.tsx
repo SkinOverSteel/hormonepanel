@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { comparisons } from '../data/comparisons'
 import { getPanel } from '../data/panels'
 import { displayTotal, getOffer, offerUrl } from '../data/offers'
-import { PANELS } from '../data/listings'
+import { catalogListings } from '../data/listings'
 import { MARKERS_BY_ID } from '../data/glossary'
 import { selection } from '../lib/selection'
 import { year } from '../lib/content'
@@ -15,7 +15,7 @@ function Table({ page }: { page: ReturnType<typeof selection> }) {
   const sides = [pair.left, pair.right].map((id) => ({
     panel: getPanel(id),
     offer: getOffer(id),
-    listing: PANELS.find((p) => p.id === id)!,
+    listing: catalogListings.find((p) => p.id === id)!,
   }))
   return (
     <section className="matchup">

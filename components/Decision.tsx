@@ -43,9 +43,11 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
           <div className="fees">
             {effectiveCost(offer) === null
               ? 'total unverified'
-              : panel.markerIds.length > 1
-                ? 'panel incl. fees'
-                : 'incl. required fees'}
+              : offer.variableDraw
+                ? 'standard draw incl.'
+                : panel.markerIds.length > 1
+                  ? 'panel incl. fees'
+                  : 'incl. required fees'}
           </div>
         </div>
       </div>

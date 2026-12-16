@@ -108,3 +108,13 @@ test('out-of-state draws require a travel choice and never override a purchase e
   await page.click('#back')
   await expect(travel).toBeHidden()
 })
+
+test('calculation input matches open a real two-test panel after the gate', async ({ page }) => {
+  await answer(page, ['homa-ir', 'any', 'lab', 'known', 'CA'])
+  await page.fill('#email', 'reader@example.com')
+  await page.click('#match [type=submit]')
+  await expect(page).toHaveURL(/panels\/ulta-homa-inputs$/)
+  await expect(page.locator('.panel-inventory li')).toHaveCount(2)
+  await expect(page.locator('#decision .fees')).toContainText('standard draw')
+  await expect(page.locator('#decision .availability')).toContainText('HI, NY, NJ, RI')
+})

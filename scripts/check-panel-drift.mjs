@@ -23,7 +23,7 @@ const maxAgeDays = maxAgeArg ? Number(maxAgeArg.split('=')[1]) : 30
 function loadPanels() {
   const result = buildSync({
     stdin: {
-      contents: "export { PANELS } from './panels'; export { PROVIDERS } from './providers'; export { getOffer } from '../../data/offers'",
+      contents: "export { catalogListings as PANELS } from '../../data/listings'; export { PROVIDERS } from './providers'; export { getOffer } from '../../data/offers'",
       resolveDir: path.join(rootDir, 'src/data'),
     },
     bundle: true,
@@ -100,7 +100,7 @@ async function checkPanel(panel) {
     }
 
     const html = await res.text()
-    if (panel.providerId === 'everlywell') {
+    if (panel.providerId === 'everlywell' || panel.providerId === 'ulta') {
       // A page may include several products. Match the exact variant URL.
       const expected = getOffer(panel.id)
       const actual = findVariant(html, panel.sourceUrl)
@@ -112,7 +112,7 @@ async function checkPanel(panel) {
       }
       const stock = expected.outOfStock ? 'OutOfStock' : 'InStock'
       if (actual?.availability !== 'https://schema.org/' + stock) {
-        entry.notes.push('Check availability before including this kit in recommendations')
+        entry.notes.push('Check availability before including this listing in recommendations')
       }
     } else if (panel.priceUsd !== null) {
       const expected = `$${panel.priceUsd}`

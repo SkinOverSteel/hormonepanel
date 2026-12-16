@@ -8,8 +8,8 @@ import { effectiveCost } from '../lib/money'
 
 describe('lab directory', () => {
   it('loads all directories, bundles and marker records with matching offers', () => {
-    expect(bundles).toHaveLength(9)
-    expect(catalogPaths).toHaveLength(34)
+    expect(bundles).toHaveLength(10)
+    expect(catalogPaths).toHaveLength(35)
     const used = new Set<string>()
     for (const path of catalogPaths) {
       const { data, body } = readCatalog(path)
@@ -36,7 +36,14 @@ describe('lab directory', () => {
     expect(used).toEqual(new Set(offers.map((o) => o.id)))
   })
   it('rejects invented dates or offers on unmatched drafts', () => {
-    const { data } = readCatalog('tests/homa-ir')
+    const { data: matched } = readCatalog('tests/homa-ir')
+    const data = {
+      ...matched,
+      stage: 'unmatched',
+      lastVerified: null,
+      cta: { ...matched.cta, offerId: null },
+    }
+    expect(catalogFrontmatter.safeParse(data).success).toBe(true)
     const offer = getOffer('quest-total-t')
     for (const change of [
       { lastVerified: offer.lastVerified },
@@ -58,10 +65,18 @@ describe('lab directory', () => {
     ]) {
       expect(markerSchema.safeParse({ ...sample, ...change }).success).toBe(false)
     }
-    expect(ranges.filter((m) => !m.source).map((m) => m.id)).toEqual(['homa-ir'])
+    expect(ranges.filter((m) => !m.source).map((m) => m.id)).toEqual([])
   })
   it('adds integer cents and keeps missing components unknown', () => {
     expect(effectiveCost({ price: 0.1, mandatoryFees: 0.2 })).toBe(0.3)
     expect(effectiveCost({ price: null, mandatoryFees: 0 })).toBeNull()
   })
+})
+
+it('links a dedicated input panel without counting an unreported third result', () => {
+  const [pair] = matchingPanels('homa-ir')
+  expect(pair?.markerIds).toEqual(['fasting-glucose', 'fasting-insulin'])
+  expect(pair?.effectiveCost()).toBe(45.85)
+  expect(getOffer(pair!.id).variableDraw).toBe(true)
+  expect(ranges.find((m) => m.id === 'homa-ir')?.source?.population).toContain('Rio de Janeiro')
 })

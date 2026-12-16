@@ -314,3 +314,29 @@ export const PANELS: Panel[] = [
     notes: 'The seller specifies a twelve-hour fast with water only. Other results include total cholesterol, LDL and VLDL.',
   },
 ]
+
+// Only the new catalog can distinguish calculation inputs from a reported result.
+type CatalogListing = Pick<Panel,
+  'id' | 'providerId' | 'name' | 'markers' | 'collection' | 'priceUsd' | 'requiredFeeUsd' |
+  'priceNote' | 'turnaround' | 'affiliate' | 'sourceUrl' | 'lastVerified'
+> & { calculationFor?: 'homa-ir'; variableDraw?: boolean }
+export const catalogListings: CatalogListing[] = [
+  ...PANELS,
+  {
+    id: 'ulta-homa-inputs',
+    providerId: 'ulta',
+    name: 'HOMA-IR calculation inputs',
+    markers: ['fasting-glucose', 'fasting-insulin'],
+    calculationFor: 'homa-ir',
+    collection: 'lab blood draw',
+    // Current public price in the product Offer. No coupon required.
+    priceUsd: 32.90,
+    requiredFeeUsd: 12.95,
+    variableDraw: true,
+    priceNote: 'This total uses the standard draw fee. Some collection sites charge more. Check the site fee in your cart.',
+    turnaround: 'Typically 1–2 business days for each test. Insulin may take up to 3 business days.',
+    affiliate: false,
+    sourceUrl: 'https://www.ultalabtests.com/test/homa-ir-calculation-insulin-resistance-panel',
+    lastVerified: '2026-12-16',
+  },
+]

@@ -3,7 +3,7 @@ import type { GuidePage } from '../lib/guides'
 import { ArrowRight, Plus } from 'lucide-react'
 import { evaluate } from '@mdx-js/mdx'
 import * as runtime from 'react/jsx-runtime'
-import { intervalContext, ranges, displayRange } from '../data/ranges'
+import { homaContext, ranges, displayRange } from '../data/ranges'
 import type { ContentPage } from '../lib/content'
 import { sitePath } from '../lib/paths'
 
@@ -27,7 +27,7 @@ function Ranges({ ids }: { ids: string[] }) {
           {ids
             .flatMap((id) => ranges.filter((m) => m.id === id))
             .map((m) => {
-              const citation = m.source ?? intervalContext[m.id]
+              const citation = m.source
               return (
                 <tr key={m.id + (m.source?.population ?? '')}>
                   <th scope="row">
@@ -44,6 +44,13 @@ function Ranges({ ids }: { ids: string[] }) {
             })}
         </tbody>
       </table>
+      {ids.includes('homa-ir') && (
+        <p>
+          The HOMA-IR example is an estimated 95% reference interval for a selected study population. It
+          does not diagnose insulin resistance. See the <a href={homaContext.url}>{homaContext.label}</a>
+          .
+        </p>
+      )}
     </section>
   )
 }

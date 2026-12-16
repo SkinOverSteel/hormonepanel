@@ -5,7 +5,8 @@ import { reviewers } from '../data/reviewers'
 import { catalogFrontmatter, reviewDate, splitContent } from './content'
 
 export const bundles = panels.filter((p) => p.markerIds.length > 1)
-export const matchingPanels = (markerId: string) => panels.filter((p) => p.markerIds.includes(markerId))
+export const matchingPanels = (markerId: string) =>
+  panels.filter((p) => p.markerIds.includes(markerId) || p.calculationFor === markerId)
 export const catalogPaths = [
   'tests',
   'panels',
