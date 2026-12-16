@@ -4,7 +4,39 @@ A high-trust, evidence-graded educational companion for understanding hormone pa
 versus marketing, how collection and timing change results, and compares popular options honestly.
 It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
 
-## What's here
+## Phase 1 review
+
+Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --frozen-lockfile` on a fresh checkout.
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the Next.js 15 App Router development server |
+| `pnpm build` | Check MDX, generate static pages, and remove framework scripts from the HTML in `out/` |
+| `pnpm preview` | Serve the finished static export locally |
+| `pnpm lint`, `pnpm typecheck`, `pnpm test` | Run ESLint, strict TypeScript and Vitest across both apps |
+| `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
+| `pnpm legacy:dev`, `pnpm legacy:build` | Run or prerender the existing Vite site to `dist/` |
+
+The new homepage is a noindex draft. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`. The ten source articles remain in `src/data/articles.ts`.
+
+### Static rendering
+
+The shared layout and Tailwind tokens live in `app/`. The clinical template in `components/ClinicalPage.tsx` renders the decision, offer, MDX, intervals, FAQ, review credit and related links. JSON-LD uses the same records. Measure browser requests against the final export. The Next CLI reports framework bundle sizes before `scripts/static-html.ts` removes hydration and script preloads. The homepage alone loads a small local search script. Search terms stay in the browser.
+
+### Publication checks
+
+Keep unpublished layout samples under `drafts/`. The draft schema requires a null reviewer and the page is explicitly excluded from indexing. Place reviewed MDX in `content/**/*.mdx`. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
+
+Record a clinical reviewer in `data/reviewers.ts` after verifying their name and credentials. The latest commit touching the reviewed MDX must include a `Clinical-Review: reviewer-id` Git trailer documenting the actual review. The build reads the commit date and fails on uncommitted content edits or missing attribution. Preserve Git history in the build environment. A catalog check does not count as clinical review.
+
+### Outstanding evidence
+
+- Obtain clinical reviewer credentials and sign-off. No reviewer is attributed in the draft.
+- Obtain cited intervals for the 22 glossary markers. Illustrative ranges remain confined to the existing site.
+- Confirm standard draw fees for the three Labcorp listings and prices and required fees for the four Everlywell listings. A null component suppresses the entire total. Zero means a verified inclusion.
+- Confirm state restrictions where the catalog is silent. Only four listings document exclusions. Recheck all seller terms and referral status before launch.
+
+## Existing production site
 
 Five sections:
 
@@ -22,48 +54,6 @@ Five sections:
 5. **Methodology** (`/methodology`) — evidence grading rubric, comparison rules, ranking criteria,
    update cadence, and the full affiliate policy.
 
-## Tech
-
-- React 18 + TypeScript + Vite
-- React Router (client-side routing)
-- Tailwind CSS
-
-## Develop
-
-```bash
-npm install
-npm run dev
-```
-
-```bash
-npm run build      # typecheck + production build to dist/
-npm run preview    # serve the production build
-npm run typecheck  # types only
-npm test           # run unit tests once (Vitest)
-npm run test:watch # run unit tests in watch mode
-```
-
-Unit tests cover the pure calculators in `src/lib/` (bioavailable testosterone,
-HOMA-IR / TG:HDL, assay-quality assessment) and live beside the code as
-`*.test.ts`. CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, and a
-production build on every push to `main` and every pull request.
-
-The production build pre-renders public routes and generates the sitemap and robots.txt in `dist/`.
-Serve extensionless URLs from the matching HTML files and use `404.html` for missing paths.
-
-## Data & integrity
-
-- `src/data/markers.ts` — marker glossary (illustrative reference ranges; always read against the
-  range on your own report).
-- `src/data/articles.ts` — Understand content as structured, graded blocks.
-- `src/data/concerns.ts` — core/supporting marker sets per concern (drives the completeness checker).
-- `src/data/panels.ts` — comparison/directory listings.
-
-> **Before launch:** `src/data/panels.ts` currently holds **structural placeholders**. Prices and
-> marker lists are illustrative and must be re-verified against each seller's live page. The
-> `DATA_IS_PLACEHOLDER` flag renders a prominent pre-launch banner on `/compare` and `/find`; set it
-> to `false` only once every row's `lastVerified` date reflects a real check.
-
 ## Positioning guardrails (do not drift)
 
 - No products of our own. No supplements, no tests.
@@ -78,13 +68,13 @@ Educational use only. Not medical advice.
 Place the untracked originals `hormone-report-review.png`,
 `lab-listing-review.png`, and `perimenopause-comparison.png` in
 `assets/img/source/`, then run
-`npm run images:optimize`. The script reports dimensions and byte sizes for all
+`pnpm images:optimize`. The script reports dimensions and byte sizes for all
 AVIF and WebP variants, and fails if a variant exceeds its budget. To regenerate
 only one image, pass its name after the revision, for example
-`npm run images:optimize -- v1 perimenopause-comparison`.
+`pnpm images:optimize -- v1 perimenopause-comparison`.
 
 For changed originals or encoder settings, run
-`npm run images:optimize -- v2` with the next unused revision and update the
+`pnpm images:optimize -- v2` with the next unused revision and update the
 image URLs on the corresponding page to match. Commit the optimized outputs.
 Vercel and Netlify serve `/assets/` with one-year immutable caching, so each
 revision gets new URLs. Clean production builds use the committed variants.

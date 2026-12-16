@@ -1,6 +1,6 @@
 # Netlify deploy config for hormonepanel (pre-rendered static site).
 [build]
-  command = "npm run build"
+  command = "pnpm legacy:build"
   publish = "dist"
 
 [[headers]]
