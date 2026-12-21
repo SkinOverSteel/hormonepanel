@@ -104,17 +104,28 @@ export function parseContent(raw: string, draft = false) {
 }
 
 // A general edit or build date cannot attest to a medical review.
-export function reviewDate(file: string, id: string) {
-  const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim()
-  if (git('status', '--porcelain', '--', file)) throw Error('Unreviewed changes to ' + file)
-  const [date, reviewer] = git(
+export function reviewDate(file: string, id: string, cwd = process.cwd()) {
+  const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim()
+  if (git('rev-parse', '--is-shallow-repository') !== 'false')
+    throw Error('Clinical review requires full Git history')
+
+  // Treat shared modules as units. A page trailer never approves another page.
+  const inputs = [file, 'data', 'components', 'app', 'lib', 'scripts/static-html.ts', 'public/search-cta.js']
+  if (file === 'content/home/index.mdx') inputs.push('content/understand')
+  const dirty = git('status', '--porcelain', '--untracked-files=all', '--', ...inputs)
+  if (dirty) throw Error('Unreviewed changes affecting ' + file + ': ' + dirty)
+  const [revision, date, ...reviewers] = git(
     'log',
     '-1',
-    '--format=%cs%n%(trailers:key=Clinical-Review,valueonly)',
+    '--format=%H%n%cs%n%(trailers:key=Clinical-Review,valueonly)',
     '--',
     file,
   ).split('\n')
-  if (!date || reviewer !== id) throw Error('Latest content commit needs Clinical-Review: ' + id)
+  if (!revision || !date || reviewers.length !== 1 || reviewers[0] !== id)
+    throw Error('Latest content commit needs Clinical-Review: ' + id)
+  // Compare trees, including changes merged from a parallel branch regardless of dates.
+  const changed = git('diff', '--name-only', revision, 'HEAD', '--', ...inputs)
+  if (changed) throw Error('Clinical dependencies changed since review of ' + file + ': ' + changed)
   return date
 }
 
