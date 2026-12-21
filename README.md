@@ -6,6 +6,8 @@ It sells nothing of its own, discloses every referral fee, and ranks nothing by 
 
 ## Launch review
 
+See the [publication audit and migration checklist](docs/publication.md). From a clean checkout with full history, run `pnpm build && pnpm legacy:build && pnpm readiness`. The local `readiness.json` separates draft quality from release blockers. For publication also run `pnpm lint:publish` and `pnpm readiness --publish` along with the browser and Lighthouse release checks.
+
 See the [verification notes and production runbook](docs/launch.md).
 
 Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --frozen-lockfile` on a fresh checkout.
