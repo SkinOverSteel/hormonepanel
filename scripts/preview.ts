@@ -18,6 +18,7 @@ const payload = z.strictObject({ email: z.email().max(254) })
 createServer(async (req, res) => {
   res.setHeader('Content-Security-Policy', csp)
   res.setHeader('Referrer-Policy', 'no-referrer')
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
   res.setHeader('X-Content-Type-Options', 'nosniff')
   if (req.url !== '/api/quiz-email' && req.url !== '/api/events')
     return compress(req, res, () => serve(req, res, { public: 'out', directoryListing: false }))

@@ -1,3 +1,4 @@
+import { comparisons } from '../data/comparisons'
 import { GuideBody } from './GuideBody'
 import type { GuidePage } from '../lib/guides'
 import { ArrowRight, Plus } from 'lucide-react'
@@ -64,7 +65,18 @@ async function MdxBody({ body }: { body: string }) {
   )
 }
 
-export function PageSections({ page }: { page: ContentPage | GuidePage }) {
+export function PageSections({ page, path }: { page: ContentPage | GuidePage; path: string }) {
+  const pair = comparisons.find(({ left, right }) =>
+    path === '/panels/' + left || path === '/panels/' + right,
+  )
+  const planning = []
+  if (pair) planning.push({ href: '/compare/' + pair.slug, label: 'Compare these panel options' })
+  if (path.startsWith('/tests/'))
+    planning.push({ href: '/tools/timing-prep', label: 'Plan specimen timing and preparation' })
+  if (path.startsWith('/understand/'))
+    planning.push({ href: '/tools/results-worksheet', label: 'Organize existing results for a visit' })
+  if (path.startsWith('/panels/') || path.startsWith('/compare/'))
+    planning.push({ href: '/tools/panel-completeness', label: 'Check panel coverage and low-yield extras' })
   const { body, data, reviewer, reviewed } = page
   return (
     <div className="reading">
@@ -88,7 +100,9 @@ export function PageSections({ page }: { page: ContentPage | GuidePage }) {
         <p>Reviewed: {reviewed ? <time dateTime={reviewed}>{reviewed}</time> : '—'}</p>
       </div>
       <nav aria-label="Related links">
-        {data.links.map((link) => (
+        {[...data.links, ...planning.filter(({ href }) =>
+          data.next.href !== href && !data.links.some((link) => link.href === href),
+        )].map((link) => (
           <a href={sitePath(link.href)} key={link.href}>
             {link.label}
           </a>

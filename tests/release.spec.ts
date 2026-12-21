@@ -104,3 +104,14 @@ for (const [path, target] of [['/', '#guides'], ['/cost', '#ulta-homa-inputs']] 
     expect(fonts).toEqual([])
   })
 }
+
+test('planning links work without scripts and retain the legacy tool origin', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 360, height: 740 } })
+  const response = await page.goto('/panels/marek-base')
+  expect(response?.headers()['permissions-policy']).toBe('camera=(), microphone=(), geolocation=()')
+  const related = page.getByRole('navigation', { name: 'Related links' })
+  await expect(related.locator('a[href="https://hormonepanel.com/tools/panel-completeness"]')).toBeVisible()
+  await related.getByRole('link', { name: 'Compare these panel options' }).click()
+  await expect(page).toHaveURL(/\/compare\/marek-base-vs-marek-comprehensive$/)
+  await page.close()
+})
