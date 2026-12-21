@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { clinicalFingerprint, reviewedDate } from './clinical-review'
 import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { z } from 'zod'
@@ -103,30 +103,13 @@ export function parseContent(raw: string, draft = false) {
   return { data: (draft ? draftFields : frontmatter).parse(header), body }
 }
 
-// A general edit or build date cannot attest to a medical review.
-export function reviewDate(file: string, id: string, cwd = process.cwd()) {
-  const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim()
-  if (git('rev-parse', '--is-shallow-repository') !== 'false')
-    throw Error('Clinical review requires full Git history')
+export function fingerprint(file: string) {
+  const { header, body } = splitContent(readFileSync(file, 'utf8'))
+  return clinicalFingerprint(file, header, body)
+}
 
-  // Treat shared modules as units. A page trailer never approves another page.
-  const inputs = [file, 'data', 'components', 'app', 'lib', 'scripts/static-html.ts', 'public/search-cta.js']
-  if (file === 'content/home/index.mdx') inputs.push('content/understand')
-  const dirty = git('status', '--porcelain', '--untracked-files=all', '--', ...inputs)
-  if (dirty) throw Error('Unreviewed changes affecting ' + file + ': ' + dirty)
-  const [revision, date, ...reviewers] = git(
-    'log',
-    '-1',
-    '--format=%H%n%cs%n%(trailers:key=Clinical-Review,valueonly)',
-    '--',
-    file,
-  ).split('\n')
-  if (!revision || !date || reviewers.length !== 1 || reviewers[0] !== id)
-    throw Error('Latest content commit needs Clinical-Review: ' + id)
-  // Compare trees, including changes merged from a parallel branch regardless of dates.
-  const changed = git('diff', '--name-only', revision, 'HEAD', '--', ...inputs)
-  if (changed) throw Error('Clinical dependencies changed since review of ' + file + ': ' + changed)
-  return date
+export function reviewDate(file: string, id: string) {
+  return reviewedDate(file, id, fingerprint(file))
 }
 
 export function readContent(file: string) {
