@@ -59,6 +59,20 @@ it('separates commercial updates from clinical claims, panel contents and creden
   }
 })
 
+it('tracks common and route-specific template changes independently of stylesheets', () => {
+  const changed = (file: string, input: string) => {
+    const { header, body } = splitContent(readFileSync(file, 'utf8'))
+    const digest = clinicalFingerprint(file, header, body, path =>
+      readFileSync(path, 'utf8') + (path === input ? 'changed' : ''))
+    return digest !== fingerprint(file)
+  }
+  expect(changed(total, 'app/styles.css')).toBe(false)
+  expect(changed(total, 'lib/quiz.ts')).toBe(false)
+  expect(changed('content/quiz/index.mdx', 'lib/quiz.ts')).toBe(true)
+  expect(changed(total, 'components/Decision.tsx')).toBe(true)
+  expect(changed(total, 'data/panels.ts')).toBe(true)
+})
+
 it('binds one clinical trailer and page digest to full history, retaining date-only refreshes', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'review-test-'))
   const git = (...args: string[]) =>

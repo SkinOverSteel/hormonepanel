@@ -21,14 +21,15 @@ const fields = z.object({
 }).passthrough()
 
 function templates(section: string, detail: boolean) {
-  const files = ['app/layout.tsx', 'components/ClinicalPage.tsx', 'components/Decision.tsx',
+  const files = ['data/panels.ts', 'app/layout.tsx', 'components/ClinicalPage.tsx', 'components/Decision.tsx',
     'lib/decision-client.ts', 'components/PageSections.tsx', 'components/Schema.tsx', 'scripts/static-html.ts']
   if (section === 'home') return [...files, 'app/page.tsx', 'components/Home.tsx', 'public/search-cta.js']
   if (section === 'understand')
-    return [...files, 'app/understand/[slug]/page.tsx', 'components/GuideBody.tsx', 'lib/guide-index.ts']
+    return [...files, 'app/understand/[slug]/page.tsx', 'components/GuideBody.tsx', 'lib/guides.ts', 'lib/guide-index.ts']
   files.push('app/(catalog)/layout.tsx')
   if (section === 'site') return [...files, 'app/(catalog)/[info]/page.tsx']
   files.push('app/(catalog)/' + section + (detail ? '/[slug]' : '') + '/page.tsx')
+  if (section === 'cost') files.push('lib/cost-cta.ts')
   if (section === 'quiz') files.push('components/Quiz.tsx', 'lib/quiz.ts', 'lib/quiz-client.ts')
   if (section === 'quiz' || section === 'compare')
     return [...files, 'components/SelectionPage.tsx', 'lib/selection.ts']
@@ -47,7 +48,7 @@ function directory(section: string) {
 }
 
 // Hash resolved records instead of importing or executing code from historical commits.
-export function clinicalFingerprint(file: string, header: unknown, body: string) {
+export function clinicalFingerprint(file: string, header: unknown, body: string, readTemplate = read) {
   const data = fields.parse(header)
   const [, section, name] = file.slice(0, -4).split('/')
   if (!section || !name) throw Error('Invalid page path ' + file)
@@ -75,7 +76,7 @@ export function clinicalFingerprint(file: string, header: unknown, body: string)
     sources: sources.map(id => [id, SOURCES[id]]),
     evidence: guide ? [GRADE_META, editorialNames] : undefined,
     listings, pairs, directory: !detail || section === 'home' ? directory(section) : undefined,
-    templates: templates(section, detail).map(path => [path, read(path)]),
+    templates: templates(section, detail).map(path => [path, readTemplate(path)]),
   }
   return createHash('sha256').update(JSON.stringify(inputs)).digest('hex')
 }
