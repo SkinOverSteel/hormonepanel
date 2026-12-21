@@ -30,3 +30,4 @@ tsconfig.tsbuildinfo
 /lighthouse-results/
 /public/decision.js
 /readiness.json
+/release-manifest.json

@@ -1,3 +1,4 @@
+import { verifyProduction } from './artifacts'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { openStore } from './store'
@@ -7,6 +8,7 @@ import { z } from 'zod'
 const compress = createRequire(import.meta.url)('compression')()
 const serve = createRequire(import.meta.url)('serve-handler')
 const production = process.argv.includes('--production')
+if (production) verifyProduction()
 const port = Number(production ? (process.env.PORT ?? 3000) : (process.argv[2] ?? 3000))
 const csp = securityPolicy(production)
 const authorize = requestPolicy(production, port)
@@ -15,7 +17,7 @@ process.umask(0o077)
 const store = openStore(paths)
 const metric = z.strictObject({ event: z.enum(events), start: z.boolean() })
 const payload = z.strictObject({ email: z.email().max(254) })
-createServer(async (req, res) => {
+export const server = createServer(async (req, res) => {
   res.setHeader('Content-Security-Policy', csp)
   res.setHeader('Referrer-Policy', 'no-referrer')
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
