@@ -12,9 +12,22 @@ Baseline [main at 5360830](https://github.com/SkinOverSteel/hormonepanel/commit/
 
 ## Review workflow
 
-Use Node 24, the pinned pnpm and full Git history. Review the complete rendered page and its evidence, including population, units, collection conditions, costs and the option to skip testing. Preserve the [clinical review record](launch.md). Only after verified sign-off, commit each approved MDX revision with exactly one matching Clinical-Review trailer. Keep that commit and actual review date through merge. A trailer records attribution and cannot authenticate a clinician.
+Use Node 24, the pinned pnpm and full Git history. A fingerprint identifies inputs. It cannot authenticate a clinician or grant approval.
 
-The gate compares the reviewed Git tree with HEAD and checks staged, unstaged and untracked inputs. It covers the page, all of `data/`, `lib/`, `components/`, `app/`, the static HTML compiler and the search client. The homepage also consumes the guide directory. Independent MDX edits do not reset other pages. This conservative scope can require re-review for presentation or price-only edits. Batch shared changes before sign-off. For reapproval of unchanged prose, record the verified review in an MDX frontmatter YAML comment on each affected page and commit with the matching trailer. A shared-module trailer alone cannot renew approval. Rerun the gates on the final merge revision.
+1. Review the rendered page, decision text, citations, population, units, collection conditions, costs and option to skip testing. Preserve the [clinical review record](launch.md). Only after verified sign-off, enter the clinician's verified registry entry and set the approved page's reviewer and stage.
+2. Run `pnpm clinical:fingerprint content/tests/total-t.mdx` with the actual path or paths being approved. Without arguments it prints all current digests for inspection, including drafts. Never treat these as approvals.
+3. Commit the approved MDX with exactly one `Clinical-Review: <registered-id>` trailer and one printed `Clinical-Fingerprint: <path> <digest>` line per approved page in the same trailer block. Group pages only for the same reviewer. Preserve the actual approval commit and date through merge. Recheck the final revision.
+4. When shared clinical inputs change, obtain new sign-off for affected pages. If prose remains unchanged, record the verified review in a YAML comment on each affected page so the new commit touches it. Old or missing digests fail closed. No historical TypeScript modules are executed.
+
+The digest includes page content, decisions, reviewer credentials, referenced range records and their rendered values, glossary entries, cited and supplemental guide sources, panel composition, applicable comparison and quiz logic, directory excerpts and relevant templates. New clinical rendering dependencies must also be represented in `lib/clinical-review.ts`. CSS files and offer prices, fees and verification timestamps are excluded. Edits within a shared TSX template remain conservative and can affect several pages. After an actual price check, a committed change limited to the existing top-level `lastVerified` date can retain the clinical date. The page still has to match its offer and meet the freshness gate. Do not combine a date refresh with prose edits.
+
+## Verified release
+
+- Start with a separate full-history checkout of the intended revision, with no `out`, `dist`, `.next` or old manifest. Install locked dependencies and Chromium. Run `pnpm release:build`. It never deploys. The manual dispatch uses this command. Normal PRs run draft checks without requiring approval.
+- The command checks lint, types, unit tests, both builds, readiness, Playwright, loopback routing, clinical approval, commercial completeness and full Lighthouse. It uses temporary browser stores. A failure stops the release. The manifest covers the exact Git SHA and SHA-256 of every file in both output trees, including hidden files. Links and non-regular entries are rejected. Files must remain identical throughout validation.
+- A successful run writes `release-manifest.json` outside the public roots and prints `HP_RELEASE_SHA256`. Record that digest through the trusted release approval process. It is a checksum, not a signature. Never derive the expected value from the copy under verification. CI retains the manifest only after success. For a serving candidate preserve the actual tested directories and manifest from the same trusted run. Build IDs use the revision, but independent rebuilds can still differ.
+- Keep deployed files read-only. With the matching clean full checkout, locked dependencies and independently approved digest set in the environment, run `pnpm release:verify`. Both this command and `pnpm start` check integrity and repeat the time-sensitive publication gates. Direct production mode uses the same checks before opening databases. The preview command is strictly for local review. The gate does not change Vercel, Netlify, DNS or proxy behavior.
+- `pnpm rehearse` serves an allowlist on an ephemeral loopback port with noindex and no-store headers. It checks the expected HTML bytes and canonical on all 22 original paths, switches all routes back to legacy, and checks again. It also checks a Next-only path and a missing path. This exercise covers local HTML routing. Real proxy, browser tool workflows, retention, TLS and backup recovery still require staging sign-off.
 
 ## Staged route migration
 
@@ -38,7 +51,7 @@ pnpm install --frozen-lockfile
 pnpm lint && pnpm typecheck && pnpm test
 pnpm build && pnpm legacy:build && pnpm readiness
 pnpm check:drift --skip-network
-pnpm test:browser
+pnpm test:browser && pnpm rehearse
 # Run against pnpm preview in another terminal
 pnpm lighthouse --mobile-pr
 # Additional release checks, each required
@@ -51,9 +64,11 @@ The CI workflow saves `readiness.json` on pushes to main, PRs and dispatch. Insp
 
 ### Local verification on the implementation branch
 
-The frozen install, ESLint, TypeScript, 117 Vitest cases, 72 Playwright cases and both builds passed. The final Next export checked 2,802 relative links. The cross-build report found no broken destinations or indexing mismatches. All 55 pages were pending. Both strict commands exited 1 as expected. Offline drift checks flagged zero of 15 records. The production dependency audit returned no known advisories after the override.
+The frozen install, ESLint, TypeScript, 121 Vitest cases, 72 Playwright cases and both builds passed. The Next export checked 2,802 relative links. The cross-build report found no broken destinations or indexing mismatches. All 55 pages remained noindex and pending. Both strict commands exited 1. A separate fresh release rehearsal passed the browser checks and both 22-route probes, then rejected the unpublished content before writing a manifest. Production startup and standalone verification rejected a missing digest before database access. Synthetic tests exercise integrity failures and round-trip verification. A successful clinical release remains untested because there are no approved pages.
 
-Three local simulated mobile runs per route gave median performance 100, accessibility 100 throughout and CLS 0. Median LCP was 1.065 seconds on the homepage and 1.307 seconds on the cost page. SEO scored 69 and 66 respectively with only crawlability flagged. These runs used the export before the PostCSS override. All exported inline CSS matched byte for byte after rebuilding. Repeat on the intended host and run the full release suite after approval.
+Offline drift checks flagged zero of 15 records. The live drift script matched all 15 listed prices on retry using the environment proxy. This does not confirm checkout fees, availability in a particular state or clinical accuracy. No verification dates were changed. The production dependency audit returned no known advisories. The audit including development tools reported four high, eleven moderate and one low advisory. All four high findings were in Lighthouse dependencies. Review those upgrades separately and repeat benchmarks after changes.
+
+Three local simulated mobile runs per route gave median performance 100, accessibility 100 throughout and CLS 0. Median LCP was 1.333 seconds on the homepage and 1.261 seconds on the cost page. The ten-route release benchmark scored 95–100 for performance and 100 for accessibility, with LCP below 1.45 seconds and CLS 0. SEO scored 66–69. Intentional draft crawlability exclusions were the only failing audit, so the release benchmark exited 1. Repeat on the intended host after approval.
 
 ### Follow-up priorities
 

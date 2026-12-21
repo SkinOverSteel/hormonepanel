@@ -6,7 +6,7 @@ It sells nothing of its own, discloses every referral fee, and ranks nothing by 
 
 ## Launch review
 
-See the [publication audit and migration checklist](docs/publication.md). From a clean checkout with full history, run `pnpm build && pnpm legacy:build && pnpm readiness`. The local `readiness.json` separates draft quality from release blockers. For publication also run `pnpm lint:publish` and `pnpm readiness --publish` along with the browser and Lighthouse release checks.
+See the [publication audit and migration checklist](docs/publication.md). From a clean checkout with full history, run `pnpm build && pnpm legacy:build && pnpm readiness`. The local `readiness.json` separates draft quality from release blockers. For publication use `pnpm release:build` in a separate fresh checkout. Only a validated build can produce the manifest required by the optional production server.
 
 See the [verification notes and production runbook](docs/launch.md).
 
@@ -16,6 +16,10 @@ Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --fro
 | --- | --- |
 | `pnpm dev` | Start the Next.js 15 App Router development server |
 | `pnpm build` | Check MDX, generate static pages, and remove framework scripts from the HTML in `out/` |
+| `pnpm clinical:fingerprint content/tests/total-t.mdx` | Print the current clinical input digest. This cannot grant approval. |
+| `pnpm rehearse` | Check staged and rollback routing over loopback after building both sites |
+| `pnpm release:build` | Build and check a fresh release candidate without deploying it |
+| `pnpm release:verify` | Verify both exports against the trusted manifest digest and rerun publication checks |
 | `pnpm preview` | Serve the finished static export locally |
 | `pnpm lint`, `pnpm typecheck`, `pnpm test` | Run ESLint, strict TypeScript and Vitest across both apps |
 | `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
@@ -78,7 +82,7 @@ The shared layout and Tailwind tokens live in `app/`. The clinical template in `
 
 The homepage is in `content/home/` and the four policy pages are in `content/site/`. Drafts require a null reviewer. Only a reviewed page may move to the published stage. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
 
-Record a clinical reviewer in `data/reviewers.ts` after verifying their name and credentials. The latest commit touching the reviewed MDX must include a `Clinical-Review: reviewer-id` Git trailer documenting the actual review. The build reads the commit date and fails on uncommitted content edits or missing attribution. Preserve Git history in the build environment. A catalog check does not count as clinical review.
+Record a clinical reviewer in `data/reviewers.ts` after verifying their name and credentials. After sign-off, the approval commit must touch the reviewed MDX and include a single `Clinical-Review` trailer plus the corresponding `Clinical-Fingerprint` trailer for each approved page. Preserve full Git history. Follow the [review procedure](docs/publication.md#review-workflow) for reapproval and date-only refreshes.
 
 ### Outstanding evidence
 
