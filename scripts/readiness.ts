@@ -1,3 +1,4 @@
+import { legacyRoutes, retained } from './routes'
 import { globSync, readFileSync, writeFileSync } from 'node:fs'
 import { offers } from '../data/offers'
 import { origin } from '../lib/paths'
@@ -24,10 +25,7 @@ function output(dir: string) {
 }
 const pages = output('out')
 const legacy = output('dist')
-// Freeze the production URL contract independently of both route generators.
-const retained = ['/understand', '/find', '/metabolic', '/tools', '/tools/bioavailable-testosterone',
-  '/tools/panel-completeness', '/tools/timing-prep', '/tools/results-worksheet', '/tools/metabolic-context']
-for (const route of [...retained, '/', '/compare', '/methodology']) {
+for (const route of legacyRoutes) {
   if (!legacy.has(route)) errors.push('Lost legacy route: ' + route)
 }
 for (const [route, page] of legacy) {
@@ -71,6 +69,6 @@ const pending = sources.filter(s => !s.reviewed).length
 const quality = sources.length > 0 && !errors.length && !broken.length
 const ready = quality && !pending && !stale.length && !missingFees.length && !missingPrices.length
 const report = { quality, ready, pending, stale, missingFees, missingPrices, broken, errors, sources }
-writeFileSync('readiness.json', JSON.stringify(report, null, 2) + '\n')
+if (!process.argv.includes('--no-report')) writeFileSync('readiness.json', JSON.stringify(report, null, 2) + '\n')
 console.log({ ...report, sources: sources.length })
 if (!quality || (process.argv.includes('--publish') && !ready)) process.exitCode = 1
