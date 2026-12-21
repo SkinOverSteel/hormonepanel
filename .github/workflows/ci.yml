@@ -29,6 +29,7 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
+        id: install
         run: pnpm install --frozen-lockfile
 
       - name: Lint
@@ -43,17 +44,31 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Verify existing production site
+        run: pnpm legacy:build
+
+      - name: Audit draft safety and legacy URL parity
+        if: "!cancelled() && steps.install.outcome == 'success'"
+        run: pnpm readiness
+
+      - name: Save publication blockers without uploading draft HTML
+        if: "!cancelled() && steps.install.outcome == 'success'"
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-readiness
+          path: readiness.json
+          if-no-files-found: error
+
       - name: Verify exported article text and mobile CTAs
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm test:browser
 
-      - name: Verify existing production site
-        run: pnpm legacy:build
-
-      - name: Check publication readiness
+      - name: Require clinical approval and complete offer data for publication
         if: github.event_name == 'workflow_dispatch'
-        run: pnpm lint:publish
+        run: |
+          pnpm lint:publish
+          pnpm readiness --publish
 
       - name: Benchmark the homepage and cost page on PRs and gate all routes on release
         if: (success() && github.event_name == 'pull_request') || (always() && github.event_name == 'workflow_dispatch' && !cancelled())
