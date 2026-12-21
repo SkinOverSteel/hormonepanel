@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { clinicalFingerprint, reviewedDate } from './clinical-review'
 import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { z } from 'zod'
@@ -103,19 +103,13 @@ export function parseContent(raw: string, draft = false) {
   return { data: (draft ? draftFields : frontmatter).parse(header), body }
 }
 
-// A general edit or build date cannot attest to a medical review.
+export function fingerprint(file: string) {
+  const { header, body } = splitContent(readFileSync(file, 'utf8'))
+  return clinicalFingerprint(file, header, body)
+}
+
 export function reviewDate(file: string, id: string) {
-  const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim()
-  if (git('status', '--porcelain', '--', file)) throw Error('Unreviewed changes to ' + file)
-  const [date, reviewer] = git(
-    'log',
-    '-1',
-    '--format=%cs%n%(trailers:key=Clinical-Review,valueonly)',
-    '--',
-    file,
-  ).split('\n')
-  if (!date || reviewer !== id) throw Error('Latest content commit needs Clinical-Review: ' + id)
-  return date
+  return reviewedDate(file, id, fingerprint(file))
 }
 
 export function readContent(file: string) {

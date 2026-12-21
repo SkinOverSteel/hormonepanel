@@ -29,47 +29,61 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
+        id: install
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm run lint
+      - name: Install test browser
+        run: pnpm exec playwright install --with-deps chromium
 
-      - name: Typecheck
-        run: pnpm run typecheck
-
-      - name: Test
-        run: pnpm test
-
-      - name: Build
-        run: pnpm run build
-
-      - name: Verify exported article text and mobile CTAs
-        run: |
-          pnpm exec playwright install --with-deps chromium
-          pnpm test:browser
-
-      - name: Verify existing production site
-        run: pnpm legacy:build
-
-      - name: Check publication readiness
+      - name: Build and validate a clean release candidate
         if: github.event_name == 'workflow_dispatch'
-        run: pnpm lint:publish
+        run: CHROME_PATH="$(which google-chrome)" pnpm release:build
 
-      - name: Benchmark the homepage and cost page on PRs and gate all routes on release
-        if: (success() && github.event_name == 'pull_request') || (always() && github.event_name == 'workflow_dispatch' && !cancelled())
+      - name: Save verified manifest only after all publication gates pass
+        if: success() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: approved-manifest
+          path: release-manifest.json
+          if-no-files-found: error
+
+      - name: Validate draft sources and build both exports
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+          pnpm legacy:build
+          pnpm build
+
+      - name: Audit draft safety and legacy URL parity
+        if: "!cancelled() && steps.install.outcome == 'success'"
+        run: pnpm readiness
+
+      - name: Save publication blockers without uploading draft HTML
+        if: "!cancelled() && steps.install.outcome == 'success'"
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-readiness
+          path: readiness.json
+          if-no-files-found: error
+
+      - name: Check mobile interactions and rehearse staging and rollback
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          pnpm test:browser
+          pnpm rehearse
+
+      - name: Benchmark draft homepage and cost page
+        if: github.event_name == 'pull_request'
         run: |
           set -eu
-          test -f out/index.html
           pnpm exec tsx scripts/preview.ts 3000 &
           pid=$!
           trap 'kill "$pid" || true' EXIT
           curl --retry 10 --retry-delay 1 --retry-connrefused --fail --silent http://127.0.0.1:3000/ -o /dev/null
           export CHROME_PATH="$(which google-chrome)"
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            pnpm lighthouse --mobile-pr
-          else
-            pnpm lighthouse
-          fi
+          pnpm lighthouse --mobile-pr
 
       - name: Save mobile audit reports
         if: always() && github.event_name != 'push'

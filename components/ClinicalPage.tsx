@@ -34,10 +34,10 @@ export function ClinicalPage({
       {'headings' in page ? (
         <div className="guide-layout">
           <GuideNavigation page={page} />
-          <PageSections page={page} />
+          <PageSections page={page} path={path} />
         </div>
       ) : (
-        <PageSections page={page} />
+        <PageSections page={page} path={path} />
       )}
       <Schema page={page} path={path} crumbs={crumbs} />
     </>
