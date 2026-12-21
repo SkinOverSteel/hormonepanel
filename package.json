@@ -23,6 +23,7 @@
     "legacy:build": "tsc -p tsconfig.app.json && vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/prerender.mjs",
     "lint:content": "tsx scripts/lint-content.ts",
     "lint:publish": "tsx scripts/lint-content.ts --publish",
+    "readiness": "tsx scripts/readiness.ts",
     "legacy:preview": "vite preview",
     "test:browser": "playwright test",
     "build:cta": "esbuild lib/cost-cta.ts --bundle --minify --target=es2020 --outfile=public/cost-cta.js && esbuild lib/quiz-client.ts --bundle --minify --target=es2020 --outfile=public/quiz.js && esbuild lib/decision-client.ts --bundle --minify --target=es2020 --outfile=public/decision.js"
