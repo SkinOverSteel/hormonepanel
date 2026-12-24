@@ -150,17 +150,25 @@ export function Understand() {
                         <p className="font-serif text-base font-semibold text-ink">{m.name}</p>
                         <p className="text-xs text-ink-muted">{m.short}</p>
                       </div>
-                      <GradeBadge grade={m.grade} withLabel={false} />
+                      {m.grade && <GradeBadge grade={m.grade} withLabel={false} />}
                     </div>
-                    <p className="mt-2 text-ink-soft">{m.measures}</p>
-                    <p className="mt-2 text-ink-soft">
-                      <span className="font-medium text-ink">Why: </span>
-                      {m.why}
-                    </p>
-                    <p className="mt-2 text-ink-soft">
-                      <span className="font-medium text-ink">Watch out: </span>
-                      {m.caveat}
-                    </p>
+                    {m.measures ? (
+                      <p className="mt-2 text-ink-soft">{m.measures}</p>
+                    ) : (
+                      <p className="mt-2 text-ink-muted">Educational description pending review.</p>
+                    )}
+                    {m.why && (
+                      <p className="mt-2 text-ink-soft">
+                        <span className="font-medium text-ink">Why: </span>
+                        {m.why}
+                      </p>
+                    )}
+                    {m.caveat && (
+                      <p className="mt-2 text-ink-soft">
+                        <span className="font-medium text-ink">Watch out: </span>
+                        {m.caveat}
+                      </p>
+                    )}
                     {m.typicalRange && (
                       <p className="mt-2 text-xs text-ink-muted">
                         Illustrative range: {m.typicalRange}

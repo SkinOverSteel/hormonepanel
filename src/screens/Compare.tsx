@@ -8,6 +8,7 @@ import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
 import { CONCERNS } from '../data/concerns'
 import { panelMatchesConcern } from '../data/concernPanels'
 import { markerName } from '../data/markers'
+import { mappedMarkerSummary } from '../lib/markerCoverage'
 import { assessAssay } from '../lib/assay'
 import { analyzePanelForConcern } from '../lib/completeness'
 import { AssayBadge } from '../components/AssayBadge'
@@ -466,6 +467,9 @@ export function Compare() {
                 </div>
               )}
               <h3 className="mt-4 text-sm font-semibold text-ink">Markers covered here</h3>
+              {mappedMarkerSummary(p) && (
+                <p className="mt-1 text-sm text-ink-muted">{mappedMarkerSummary(p)}</p>
+              )}
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {p.markers.map((marker) => (
                   <li key={marker} className="rounded-sm border border-line px-2 py-1 text-sm text-ink-soft">

@@ -1,6 +1,7 @@
 import { bundles } from '../lib/catalog'
 import { getOffer } from '../data/offers'
 import { catalogListings } from '../data/listings'
+import { isCatalogMarker } from '../data/catalogMarkers'
 import { MARKERS } from '../data/glossary'
 
 const states =
@@ -20,7 +21,7 @@ const candidates = bundles
       travel: offer.states?.kind === 'travel' ? offer.states.regions : [],
     }
   })
-const markers = MARKERS.map(
+const markers = MARKERS.filter((m) => isCatalogMarker(m.id)).map(
   (m) => [m.id, m.id === 'homa-ir' ? 'HOMA-IR calculation inputs' : m.name] as const,
 )
 const any = ['any', 'No preference'] as const

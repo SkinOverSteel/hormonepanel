@@ -271,7 +271,7 @@ function ResultList({
                   ●
                 </span>
                 <span className="flex-1">{m?.name ?? id}</span>
-                {m && <GradeBadge grade={m.grade} withLabel={false} />}
+                {m?.grade && <GradeBadge grade={m.grade} withLabel={false} />}
               </li>
             )
           })}

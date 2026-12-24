@@ -15,6 +15,7 @@ import {
   formatTransparencyScore,
   transparencyScore,
 } from '../lib/transparency'
+import { mappedMarkerSummary } from '../lib/markerCoverage'
 
 export function Find() {
   const [concernId, setConcernId] = useState<string>('all')
@@ -176,6 +177,9 @@ export function Find() {
                     </div>
                   )
                 })()}
+                {mappedMarkerSummary(panel) && (
+                  <p className="mt-2 text-sm text-ink-muted">{mappedMarkerSummary(panel)}</p>
+                )}
                 {panel.notes && <p className="mt-2 max-w-xl text-sm text-ink-muted">{panel.notes}</p>}
               </div>
             </div>

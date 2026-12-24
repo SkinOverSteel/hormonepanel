@@ -7,6 +7,7 @@ import {
   TestTubes,
   BookOpen,
 } from 'lucide-react'
+import { isCatalogMarker } from '../data/catalogMarkers'
 import { MARKERS } from '../data/glossary'
 import { getPanel, panels } from '../data/panels'
 import { displayTotal, getOffer, offerUrl } from '../data/offers'
@@ -29,7 +30,7 @@ const featured = [
 ]
 
 const index = [
-  ...MARKERS.map((m) => ({
+  ...MARKERS.filter((m) => isCatalogMarker(m.id)).map((m) => ({
     label: m.name,
     terms: [m.short, ...(m.aka ?? [])],
     kind: 'Marker',

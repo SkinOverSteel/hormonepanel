@@ -51,12 +51,12 @@ describe('transparency ranking', () => {
       .sort((a, b) => b.score - a.score || compareTransparencyTies(a.panel, b.panel))
 
     expect(ranked.map(({ panel, score }) => `${score} ${PROVIDERS[panel.providerId].name} ${panel.name}`)).toEqual([
+      '5 Labcorp OnDemand Cholesterol and Lipid Panel Test',
       '5 Marek Diagnostics Base Lab Panel (male)',
       '5 Marek Diagnostics Total Health Panel — Comprehensive',
       '5 Quest Health Menopause & Perimenopause Assessment Panel',
       "4 Everlywell Women's Fertility Test",
       "4 Everlywell Women's Health Test",
-      '4 Labcorp OnDemand Cholesterol and Lipid Panel Test',
       '4 Labcorp OnDemand Comprehensive Testosterone Test',
       '4 Labcorp OnDemand Fasting Glucose Test',
       '4 Labcorp OnDemand Menopause Test',

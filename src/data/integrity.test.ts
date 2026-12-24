@@ -28,9 +28,17 @@ describe('markers dataset', () => {
     expectNoDuplicates(MARKERS.map((m) => m.id), 'MARKERS')
   })
 
-  it('every marker has a valid evidence grade', () => {
+  it('every graded marker has a valid evidence grade', () => {
     for (const m of MARKERS) {
+      if (m.grade == null) continue
       expect(VALID_GRADES.has(m.grade), `marker ${m.id} grade ${m.grade}`).toBe(true)
+    }
+  })
+
+  it('leaves new lipid and ApoB markers ungraded until a review supplies a grade', () => {
+    for (const id of ['total-cholesterol', 'ldl-c', 'vldl-c', 'apob']) {
+      expect(MARKERS_BY_ID[id], id).toBeDefined()
+      expect(MARKERS_BY_ID[id]?.grade, id).toBeUndefined()
     }
   })
 

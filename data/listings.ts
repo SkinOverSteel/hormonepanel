@@ -150,6 +150,7 @@ export const PANELS: Panel[] = [
     affiliate: false,
     sourceUrl: 'https://marekdiagnostics.com/products/total-health-panel-comprehensive',
     lastVerified: '2026-12-16',
+    publishedMarkerCount: '80+',
     assay: { totalT: 'lc-ms', freeT: 'equilibrium-dialysis', estradiol: 'sensitive-lc-ms' },
     notes:
       '80+ biomarkers. Notably uses the better assays where it counts: total T by LC/MS, free T by equilibrium dialysis, and sensitive estradiol by LC-MS/MS — the methods we recommend. In-person blood draw at partnered labs (2,000+ US locations). Not available in NY, NJ, RI, HI. Optional paid coaching add-on.',
@@ -233,6 +234,7 @@ export const PANELS: Panel[] = [
     affiliate: false,
     sourceUrl: 'https://www.everlywell.com/products/womens-health-test/',
     lastVerified: '2026-12-16',
+    publishedMarkerCount: 10,
     notes:
       'Ten biomarkers on the listing (also includes salivary DHEA and TPO antibodies, which are outside our glossary). At-home finger-prick AND saliva collection, with cortisol collected four times across the day — note salivary measurement differs from a venous draw. No SHBG, so no calculated free T. Collection is timed to your cycle if you have one.',
   },
@@ -298,7 +300,7 @@ export const PANELS: Panel[] = [
     id: 'labcorp-lipids',
     providerId: 'labcorp',
     name: 'Cholesterol and Lipid Panel Test',
-    markers: ['triglycerides', 'hdl-c'],
+    markers: ['triglycerides', 'hdl-c', 'total-cholesterol', 'ldl-c', 'vldl-c'],
     collection: 'lab blood draw',
     priceUsd: 59,
     requiredFeeUsd: 0,

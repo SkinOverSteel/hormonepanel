@@ -183,7 +183,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
                   className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink-soft"
                 >
                   {m.name}
-                  <GradeBadge grade={m.grade} withLabel={false} />
+                  {m.grade && <GradeBadge grade={m.grade} withLabel={false} />}
                 </Link>
               ))}
             </div>
