@@ -15,7 +15,8 @@ describe('find directory', () => {
   it('starts on all concerns and lists every panel', () => {
     const html = renderFind()
     expect(html).toContain('All concerns')
-    expect(html).toContain('14 panels')
+    expect(html).toContain('15 panels')
+    expect(html).toContain('PCOS (PMOS) Hormone Test')
     expect(html).toContain('Menopause &amp; Perimenopause Assessment Panel')
     expect(html).toContain('Fasting Glucose Test')
     expect(html).toContain('5 of 5')

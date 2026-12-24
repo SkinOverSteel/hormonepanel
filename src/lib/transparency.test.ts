@@ -52,6 +52,7 @@ describe('transparency ranking', () => {
 
     expect(ranked.map(({ panel, score }) => `${score} ${PROVIDERS[panel.providerId].name} ${panel.name}`)).toEqual([
       '5 Labcorp OnDemand Cholesterol and Lipid Panel Test',
+      '5 Labcorp OnDemand PCOS (PMOS) Hormone Test',
       '5 Marek Diagnostics Base Lab Panel (male)',
       '5 Marek Diagnostics Total Health Panel — Comprehensive',
       '5 Quest Health Menopause & Perimenopause Assessment Panel',

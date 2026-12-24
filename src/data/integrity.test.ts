@@ -36,7 +36,7 @@ describe('markers dataset', () => {
   })
 
   it('leaves new lipid and ApoB markers ungraded until a review supplies a grade', () => {
-    for (const id of ['total-cholesterol', 'ldl-c', 'vldl-c', 'apob', 'dhea-saliva', 'tpo-ab']) {
+    for (const id of ['total-cholesterol', 'ldl-c', 'vldl-c', 'apob', 'dhea-saliva', 'tpo-ab', 'free-t-percent', 'ohp-17']) {
       expect(MARKERS_BY_ID[id], id).toBeDefined()
       expect(MARKERS_BY_ID[id]?.grade, id).toBeUndefined()
     }
@@ -119,6 +119,27 @@ describe('panels dataset', () => {
       expect(date.getTime(), p.id).toBeLessThanOrEqual(Date.now())
       for (const id of p.marketedFor) expect(CONCERNS_BY_ID[id], p.id).toBeDefined()
     }
+  })
+
+  it('maps only the seller-named PCOS results and leaves free T assay unset', () => {
+    const panel = PANELS.find((p) => p.id === 'labcorp-pcos')
+    expect(panel?.markers).toEqual([
+      'tsh',
+      'total-t',
+      'free-t-percent',
+      'free-t',
+      'lh',
+      'fsh',
+      'prolactin',
+      'ohp-17',
+      'dhea-s',
+      'shbg',
+      'estradiol',
+      'amh',
+    ])
+    expect(panel?.assay).toBeUndefined()
+    expect(panel?.priceUsd).toBe(589)
+    expect(panel?.requiredFeeUsd).toBe(0)
   })
 
 })

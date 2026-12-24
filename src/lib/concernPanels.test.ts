@@ -58,8 +58,17 @@ describe('concern-to-panel mapping', () => {
     expect(ids).not.toContain('labcorp-lipids')
   })
 
-  it('returns no panels for androgen excess until a listing is sold for that concern', () => {
-    expect(panelsForConcern(PANELS, 'androgen-excess-women')).toEqual([])
-    expect(PANELS.some((panel) => panel.marketedFor.includes('androgen-excess-women'))).toBe(false)
+  it('returns only the listing sold for androgen excess', () => {
+    const matches = panelsForConcern(PANELS, 'androgen-excess-women')
+    expect(matches.map((panel) => panel.id)).toEqual(['labcorp-pcos'])
+    expect(matches.map((panel) => panel.name)).toEqual(['PCOS (PMOS) Hormone Test'])
+  })
+
+  it('does not place menopause or wellness panels under androgen excess', () => {
+    const ids = panelsForConcern(PANELS, 'androgen-excess-women').map((panel) => panel.id)
+    expect(ids).not.toContain('quest-menopause')
+    expect(ids).not.toContain('labcorp-menopause')
+    expect(ids).not.toContain('everlywell-womens-health')
+    expect(ids).not.toContain('everlywell-womens-fertility')
   })
 })

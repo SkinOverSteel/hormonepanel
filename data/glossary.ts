@@ -34,6 +34,18 @@ export const MARKERS: Marker[] = [
     units: 'ng/dL',
   },
   {
+    id: 'free-t-percent',
+    name: 'Percent Free Testosterone',
+    short: '% Free T',
+    aka: ['% Free Testosterone', '% Free Testosterone (Dialysis)'],
+    measures: 'The share of total testosterone that is unbound, reported as a percentage.',
+    why: 'Some androgen panels report this percentage alongside total and free testosterone.',
+    caveat:
+      'A percentage is not the same result as a free testosterone concentration. Compare reports only when the method and units match.',
+    relevantFor: 'any',
+    group: 'androgens',
+  },
+  {
     id: 'shbg',
     name: 'Sex Hormone Binding Globulin',
     short: 'SHBG',
@@ -201,6 +213,18 @@ export const MARKERS: Marker[] = [
     grade: 'B',
     relevantFor: 'female',
     group: 'estrogens',
+  },
+  {
+    id: 'ohp-17',
+    name: '17-Hydroxyprogesterone',
+    short: '17-OHP',
+    aka: ['17-Alpha-Hydroxyprogesterone', '17-OH progesterone'],
+    measures: 'A hormone involved in adrenal and ovarian steroid production.',
+    why: 'Some androgen-excess panels include it to help separate look-alike causes of similar symptoms.',
+    caveat:
+      'This is not the same measurement as progesterone. Read the exact name, timing, and range on your own report.',
+    relevantFor: 'any',
+    group: 'adrenal',
   },
   {
     id: 'amh',

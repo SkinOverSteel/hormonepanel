@@ -8,8 +8,8 @@ import { effectiveCost } from '../lib/money'
 
 describe('lab directory', () => {
   it('loads all directories, bundles and marker records with matching offers', () => {
-    expect(bundles).toHaveLength(10)
-    expect(catalogPaths).toHaveLength(35)
+    expect(bundles).toHaveLength(11)
+    expect(catalogPaths).toHaveLength(36)
     const used = new Set<string>()
     for (const path of catalogPaths) {
       const { data, body } = readCatalog(path)
@@ -67,8 +67,10 @@ describe('lab directory', () => {
       expect(markerSchema.safeParse({ ...sample, ...change }).success).toBe(false)
     }
     expect(ranges.filter((m) => !m.source).map((m) => m.id)).toEqual([
+      'free-t-percent',
       'tpo-ab',
       'dhea-saliva',
+      'ohp-17',
       'total-cholesterol',
       'ldl-c',
       'vldl-c',
