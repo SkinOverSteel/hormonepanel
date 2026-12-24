@@ -17,7 +17,7 @@ describe('clinical catalog', () => {
     expect(effectiveCost(included)).toBe(included.price)
     for (const offer of offers.filter((o) => o.mandatoryFees === null || o.price === null)) {
       expect(effectiveCost(offer)).toBeNull()
-      expect(displayTotal(offer)).toBe('—')
+      expect(displayTotal(offer)).toBe('unknown')
     }
     expect(() => getPanel(included.id).effectiveCost('quest-total-t')).toThrow()
   })

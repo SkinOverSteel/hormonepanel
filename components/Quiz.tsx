@@ -1,6 +1,5 @@
 import { bundles } from '../lib/catalog'
-import { getOffer } from '../data/offers'
-import { catalogListings } from '../data/listings'
+import { bundleCandidates } from '../lib/quiz-candidates'
 import { isCatalogMarker } from '../data/catalogMarkers'
 import { MARKERS } from '../data/glossary'
 
@@ -8,19 +7,7 @@ const states =
   'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(
     ' ',
   )
-const candidates = bundles
-  .filter((p) => !getOffer(p.id).outOfStock)
-  .map((panel) => {
-    const offer = getOffer(panel.id)
-    return {
-      id: panel.id,
-      markers: panel.calculationFor ? [...panel.markerIds, panel.calculationFor] : panel.markerIds,
-      home: catalogListings.find((p) => p.id === panel.id)!.collection.startsWith('at-home'),
-      priced: panel.effectiveCost() !== null,
-      excluded: offer.states?.kind === 'excluded' ? offer.states.regions : [],
-      travel: offer.states?.kind === 'travel' ? offer.states.regions : [],
-    }
-  })
+const candidates = bundleCandidates()
 const markers = MARKERS.filter((m) => isCatalogMarker(m.id)).map(
   (m) => [m.id, m.id === 'homa-ir' ? 'HOMA-IR calculation inputs' : m.name] as const,
 )

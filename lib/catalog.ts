@@ -1,9 +1,27 @@
 import { readFileSync } from 'node:fs'
 import { isCatalogMarker } from '../data/catalogMarkers'
 import { MARKERS } from '../data/glossary'
-import { panels } from '../data/panels'
+import { getOffer } from '../data/offers'
+import { getPanel, panels } from '../data/panels'
 import { reviewers } from '../data/reviewers'
 import { catalogFrontmatter, reviewDate, splitContent } from './content'
+import { WORKSHEET_HREF, assertCatalogFees, incompleteTotal } from './fees'
+
+assertCatalogFees()
+
+export function featuredTotalIncomplete(offerId: string | null) {
+  if (!offerId) return false
+  const offer = getOffer(offerId)
+  return incompleteTotal(offer) || getPanel(offerId).effectiveCost() === null
+}
+
+export function assertWorksheetForIncompleteFees(
+  path: string,
+  data: { cta: { offerId: string | null }; next: { href: string } },
+) {
+  if (featuredTotalIncomplete(data.cta.offerId) && data.next.href !== WORKSHEET_HREF)
+    throw Error('Incomplete fee totals must surface the worksheet CTA for ' + path)
+}
 
 export const bundles = panels.filter((p) => p.markerIds.length > 1)
 export const matchingPanels = (markerId: string) =>
@@ -34,6 +52,7 @@ export function readCatalog(path: string) {
     )
       throw Error('Test must link to a matching offer or explicitly record no match for ' + path)
   } else if (!data.cta.offerId) throw Error('Missing hub offer for ' + path)
+  assertWorksheetForIncompleteFees(path, data)
   const reviewer = reviewers.find((r) => r.id === data.reviewer)
   const reviewed = reviewer ? reviewDate(file, reviewer.id) : null
   return { data, body, reviewer, reviewed }

@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { reviewers } from '../data/reviewers'
 import { supplementalSources } from '../data/sources'
 import { guideFrontmatter, reviewDate, splitContent } from './content'
+import { assertWorksheetForIncompleteFees } from './catalog'
 
 const directory = 'content/understand'
 
@@ -11,6 +12,7 @@ export function readGuide(file: string) {
   const { header, body } = splitContent(readFileSync(file, 'utf8'))
   const data = guideFrontmatter.parse(header)
   if (file !== directory + '/' + data.slug + '.mdx') throw Error('Guide slug does not match ' + file)
+  assertWorksheetForIncompleteFees('understand/' + data.slug, data)
   const reviewer = reviewers.find((r) => r.id === data.reviewer)
   const reviewed = reviewer ? reviewDate(file, reviewer.id) : null
   const { headings, sources } = guideIndex(body)

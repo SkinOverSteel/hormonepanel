@@ -12,6 +12,8 @@ function panel(overrides: Partial<Panel>): Panel {
     collection: 'lab blood draw',
     priceUsd: null,
     requiredFeeUsd: null,
+    feeNote: 'Required fees unconfirmed.',
+    feeVerified: null,
     turnaround: '3 days',
     physicianReview: false,
     hsaFsaEligible: 'varies',

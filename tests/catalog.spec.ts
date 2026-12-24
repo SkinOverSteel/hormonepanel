@@ -30,8 +30,14 @@ for (const path of catalogPaths) {
     }
     if (data.cta.offerId) {
       const offer = getOffer(data.cta.offerId)
-      await expect(cta).toHaveAttribute('data-offer', offer.id)
-      await expect(page.locator('#decision strong:visible')).toHaveText(displayTotal(offer))
+      if (offer.mandatoryFees === null || offer.price === null) {
+        await expect(cta).toHaveAttribute('href', /results-worksheet/)
+        await expect(page.locator('#decision [data-offer]')).toHaveAttribute('data-offer', offer.id)
+        await expect(page.locator('#decision strong:visible')).toHaveText('unknown')
+      } else {
+        await expect(cta).toHaveAttribute('data-offer', offer.id)
+        await expect(page.locator('#decision strong:visible')).toHaveText(displayTotal(offer))
+      }
       await expect(page.locator('#decision .disclosure:visible')).toContainText('commission')
       await expect(page.locator('#decision .availability:visible')).toContainText(
         offer.states?.regions.join(', ') ?? '—',
@@ -100,14 +106,14 @@ test('custom quote keeps blank fees unknown and validates cents without requests
   await page.selectOption('#listing', 'custom')
   await page.fill('#base', '38.10')
   const total = page.locator('output')
-  await expect(total).toHaveText('—')
+  await expect(total).toHaveText('unknown')
   for (const [value, expected] of [
     ['0', '$38.10'],
     ['.20', '$38.30'],
-    ['-1', '—'],
-    ['1.123', '—'],
-    ['bad', '—'],
-    ['', '—'],
+    ['-1', 'unknown'],
+    ['1.123', 'unknown'],
+    ['bad', 'unknown'],
+    ['', 'unknown'],
   ] as const) {
     await page.fill('#fees', value)
     await expect(total).toHaveText(expected)

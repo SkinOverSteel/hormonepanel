@@ -22,7 +22,7 @@ const fields = z.object({
 
 function templates(section: string, detail: boolean) {
   const files = ['data/panels.ts', 'app/layout.tsx', 'components/ClinicalPage.tsx', 'components/Decision.tsx',
-    'lib/decision-client.ts', 'components/PageSections.tsx', 'components/Schema.tsx', 'scripts/static-html.ts']
+    'lib/decision-client.ts', 'lib/fees.ts', 'components/PageSections.tsx', 'components/Schema.tsx', 'scripts/static-html.ts']
   if (section === 'home') return [...files, 'app/page.tsx', 'components/Home.tsx', 'public/search-cta.js']
   if (section === 'understand')
     return [...files, 'app/understand/[slug]/page.tsx', 'components/GuideBody.tsx', 'lib/guides.ts', 'lib/guide-index.ts']
@@ -30,7 +30,7 @@ function templates(section: string, detail: boolean) {
   if (section === 'site') return [...files, 'app/(catalog)/[info]/page.tsx']
   files.push('app/(catalog)/' + section + (detail ? '/[slug]' : '') + '/page.tsx')
   if (section === 'cost') files.push('lib/cost-cta.ts')
-  if (section === 'quiz') files.push('components/Quiz.tsx', 'lib/quiz.ts', 'lib/quiz-client.ts')
+  if (section === 'quiz') files.push('components/Quiz.tsx', 'lib/quiz.ts', 'lib/quiz-candidates.ts', 'lib/quiz-client.ts')
   if (section === 'quiz' || section === 'compare')
     return [...files, 'components/SelectionPage.tsx', 'lib/selection.ts']
   return [...files, 'components/Catalog.tsx', 'lib/catalog.ts']

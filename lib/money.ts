@@ -14,5 +14,6 @@ export function dollars(value: number | null) {
   }).format(value)
 }
 export function displayTotal(charges: Charges) {
-  return dollars(effectiveCost(charges))
+  const total = effectiveCost(charges)
+  return total === null ? 'unknown' : dollars(total)
 }
