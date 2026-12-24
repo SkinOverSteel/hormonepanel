@@ -25,5 +25,10 @@ export function recommend(
         !p.excluded.includes(state) &&
         (allowTravel || !p.travel?.includes(state)),
     )
-    .sort((a, b) => a.markers.length - b.markers.length || Number(b.priced) - Number(a.priced))[0]?.id
+    .sort(
+      (a, b) =>
+        a.markers.length - b.markers.length ||
+        Number(b.priced) - Number(a.priced) ||
+        items.indexOf(a) - items.indexOf(b),
+    )[0]?.id
 }

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { catalogListings as listings } from './listings'
 import { PROVIDERS, isProviderListing } from './providers'
+import { assertCatalogFees, assertFeeRecord } from '../lib/fees'
 
 // A seller exclusion follows the resident. Collection limits can allow travel.
 export const locationSources = {
@@ -22,13 +23,6 @@ const exclusions: Record<string, string[]> = {
   'everlywell-mens-health': ['NY'],
 }
 
-// Seller Product/Offer metadata. The legacy catalog cannot display partial quotes.
-const kitQuotes: Record<string, number> = {
-  'everlywell-mens-health': 249,
-  'everlywell-womens-health': 249,
-  'everlywell-womens-fertility': 149,
-  'everlywell-testosterone': 69,
-}
 export const feeSources = {
   ulta: 'https://www.ultalabtests.com/faq',
   collection:
@@ -45,6 +39,8 @@ export const offerSchema = z.strictObject({
   url: z.url({ protocol: /^https$/ }),
   price: money,
   mandatoryFees: money,
+  feeNote: z.string().trim().min(1),
+  feeVerified: z.iso.date().nullable(),
   states: z
     .discriminatedUnion('kind', [
       z.strictObject({ kind: z.literal('excluded'), regions }),
@@ -58,17 +54,21 @@ export const offerSchema = z.strictObject({
 })
 export type Offer = z.infer<typeof offerSchema>
 
+assertCatalogFees()
+
 export const offers = listings.map((row) => {
   if (!isProviderListing(row.providerId, row.sourceUrl)) throw Error('Invalid seller URL for ' + row.id)
+  assertFeeRecord(row)
   const unavailable = exclusions[row.id]
   return offerSchema.parse({
     id: row.id,
     partner: PROVIDERS[row.providerId].name,
     url: row.sourceUrl,
-    price: row.priceUsd ?? kitQuotes[row.id] ?? null,
+    price: row.priceUsd,
     outOfStock: row.id === 'everlywell-womens-fertility',
-    // TODO: Confirm mandatory provider fees for the four home kits.
     mandatoryFees: row.requiredFeeUsd,
+    feeNote: row.feeNote,
+    feeVerified: row.feeVerified,
     variableDraw: row.variableDraw ?? false,
     states: unavailable
       ? { kind: 'excluded', regions: unavailable }

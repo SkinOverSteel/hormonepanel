@@ -122,6 +122,12 @@ describe('panels dataset', () => {
         if (amount == null) continue
         expect(Number.isFinite(amount) && amount >= 0, p.id).toBe(true)
       }
+      expect(p.feeNote.trim().length, p.id).toBeGreaterThan(10)
+      if (p.requiredFeeUsd == null) expect(p.feeVerified, p.id).toBeNull()
+      else {
+        expect(p.feeVerified, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+        if (p.requiredFeeUsd === 0) expect(p.feeNote, p.id).toMatch(/includ/i)
+      }
       expect(p.lastVerified, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       const date = new Date(p.lastVerified + 'T00:00:00Z')
       expect(date.toISOString().slice(0, 10), p.id).toBe(p.lastVerified)

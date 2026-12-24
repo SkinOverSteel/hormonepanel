@@ -12,6 +12,10 @@ import type { Panel } from '../src/data/types'
 //
 // Set affiliate only for a link with an active referral arrangement. All current
 // URLs are plain product links according to the catalog record.
+//
+// Mandatory fees are either confirmed with `feeNote` and `feeVerified`, or left
+// null. A numeric zero is allowed only when inclusion is verified. A null fee
+// keeps the listing total unknown.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const DATA_IS_PLACEHOLDER = false
@@ -25,6 +29,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 69,
     requiredFeeUsd: 6,
+    feeNote: 'Product page lists a $6 physician service fee beside the regular price.',
+    feeVerified: '2026-12-24',
     priceNote: 'Includes a $6 physician fee. Optional mobile draw costs $99 where available.',
     turnaround: 'Results in 3–5 business days',
     physicianReview: true,
@@ -45,6 +51,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 69,
     requiredFeeUsd: 0,
+    feeNote: 'OnDemand support states sample collection and ordering provider services are included in the purchase price.',
+    feeVerified: '2026-12-24',
     priceNote: 'Standard sample collection and ordering provider services are included.',
     turnaround: '1 day from when your sample arrives at the lab',
     physicianReview: true,
@@ -65,6 +73,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 159,
     requiredFeeUsd: 0,
+    feeNote: 'OnDemand support states sample collection and ordering provider services are included in the purchase price.',
+    feeVerified: '2026-12-24',
     priceNote: 'Standard sample collection and ordering provider services are included.',
     turnaround: '1 day from when your sample arrives at the lab',
     physicianReview: true,
@@ -84,8 +94,10 @@ export const PANELS: Panel[] = [
     name: "Men's Health Test",
     markers: ['total-t', 'cortisol', 'dhea-s', 'estradiol'],
     collection: 'at-home finger-stick and saliva',
-    priceUsd: null,
+    priceUsd: 249,
     requiredFeeUsd: null,
+    feeNote: 'Shipping is included. The listing describes clinician review, but a mandatory provider fee is not confirmed.',
+    feeVerified: null,
     priceNote: 'Standard shipping is included. Confirm mandatory provider fees before ordering.',
     turnaround: 'Typically 10–14 days after you order, including shipping',
     physicianReview: true,
@@ -104,8 +116,10 @@ export const PANELS: Panel[] = [
     name: 'Testosterone Test',
     markers: ['total-t'],
     collection: 'at-home finger-stick',
-    priceUsd: null,
+    priceUsd: 69,
     requiredFeeUsd: null,
+    feeNote: 'Shipping is included. The listing describes clinician review, but a mandatory provider fee is not confirmed.',
+    feeVerified: null,
     priceNote: 'Standard shipping is included. Confirm mandatory provider fees before ordering.',
     turnaround: 'Typically 10–14 days after you order, including shipping',
     physicianReview: true,
@@ -142,6 +156,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 495,
     requiredFeeUsd: 0,
+    feeNote: 'The panel page and how-it-works FAQ state the expert-built panel includes venipuncture, with no extra lab payment.',
+    feeVerified: '2026-12-24',
     priceNote: 'Regular panel price includes the lab draw. Optional services and promotional discounts are excluded.',
     turnaround: 'Typically within 14 business days',
     physicianReview: true,
@@ -164,6 +180,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 250,
     requiredFeeUsd: 0,
+    feeNote: 'The panel page and how-it-works FAQ state the expert-built panel includes venipuncture, with no extra lab payment.',
+    feeVerified: '2026-12-24',
     priceNote: 'Regular panel price includes the lab draw. Optional services and promotional discounts are excluded.',
     turnaround: 'Typically within 14 business days',
     physicianReview: true,
@@ -185,6 +203,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 155,
     requiredFeeUsd: 6,
+    feeNote: 'Product page lists a $6 physician service fee beside the regular price.',
+    feeVerified: '2026-12-24',
     priceNote: 'Includes a $6 physician fee. Optional mobile draw costs $99 where available.',
     turnaround: 'Results in 2–3 business days',
     physicianReview: true,
@@ -206,6 +226,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 139,
     requiredFeeUsd: 0,
+    feeNote: 'OnDemand support states sample collection and ordering provider services are included in the purchase price.',
+    feeVerified: '2026-12-24',
     priceNote: 'Standard sample collection and ordering provider services are included.',
     turnaround: '6–10 days from when your sample arrives at the lab',
     physicianReview: true,
@@ -224,8 +246,10 @@ export const PANELS: Panel[] = [
     name: "Women's Health Test",
     markers: ['estradiol', 'progesterone', 'lh', 'fsh', 'cortisol', 'tsh', 'free-t4', 'total-t', 'dhea-saliva', 'tpo-ab'],
     collection: 'at-home finger-stick and saliva',
-    priceUsd: null,
+    priceUsd: 249,
     requiredFeeUsd: null,
+    feeNote: 'Shipping is included. The listing describes clinician review, but a mandatory provider fee is not confirmed.',
+    feeVerified: null,
     priceNote: 'Standard shipping is included. Confirm mandatory provider fees before ordering.',
     turnaround: 'Typically 10–14 days after you order, including shipping',
     physicianReview: true,
@@ -245,8 +269,10 @@ export const PANELS: Panel[] = [
     name: "Women's Fertility Test",
     markers: ['estradiol', 'lh', 'fsh', 'tsh', 'total-t'],
     collection: 'at-home finger-stick',
-    priceUsd: null,
+    priceUsd: 149,
     requiredFeeUsd: null,
+    feeNote: 'Shipping is included. The listing describes clinician review, but a mandatory provider fee is not confirmed.',
+    feeVerified: null,
     priceNote: 'Standard shipping is included. Confirm mandatory provider fees before ordering.',
     turnaround: 'Physician-reviewed results in a few days after the lab receives your sample',
     physicianReview: true,
@@ -267,6 +293,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 139,
     requiredFeeUsd: 0,
+    feeNote: 'OnDemand support states sample collection and ordering provider services are included in the purchase price.',
+    feeVerified: '2026-12-24',
     priceNote: 'Standard sample collection and ordering provider services are included.',
     turnaround: '4–10 days from when your sample arrives at the lab',
     physicianReview: true,
@@ -286,6 +314,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 39,
     requiredFeeUsd: 0,
+    feeNote: 'OnDemand support states sample collection and ordering provider services are included in the purchase price.',
+    feeVerified: '2026-12-24',
     priceNote: 'Standard sample collection and ordering provider services are included.',
     turnaround: '1 day from when your sample arrives at the lab',
     physicianReview: true,
@@ -305,6 +335,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 59,
     requiredFeeUsd: 0,
+    feeNote: 'OnDemand support states sample collection and ordering provider services are included in the purchase price.',
+    feeVerified: '2026-12-24',
     priceNote: 'Standard sample collection and ordering provider services are included.',
     turnaround: '1 day from when your sample arrives at the lab',
     physicianReview: true,
@@ -337,6 +369,8 @@ export const PANELS: Panel[] = [
     collection: 'lab blood draw',
     priceUsd: 589,
     requiredFeeUsd: 0,
+    feeNote: 'OnDemand support states sample collection and ordering provider services are included in the purchase price.',
+    feeVerified: '2026-12-24',
     priceNote: 'Standard sample collection and ordering provider services are included.',
     turnaround: '7–10 days from when your sample arrives at the lab',
     physicianReview: true,
@@ -354,7 +388,7 @@ export const PANELS: Panel[] = [
 // Only the new catalog can distinguish calculation inputs from a reported result.
 type CatalogListing = Pick<Panel,
   'id' | 'providerId' | 'name' | 'markers' | 'collection' | 'priceUsd' | 'requiredFeeUsd' |
-  'priceNote' | 'turnaround' | 'affiliate' | 'sourceUrl' | 'lastVerified'
+  'feeNote' | 'feeVerified' | 'priceNote' | 'turnaround' | 'affiliate' | 'sourceUrl' | 'lastVerified'
 > & { calculationFor?: 'homa-ir'; variableDraw?: boolean }
 export const catalogListings: CatalogListing[] = [
   ...PANELS,
@@ -368,6 +402,8 @@ export const catalogListings: CatalogListing[] = [
     // Current public price in the product Offer. No coupon required.
     priceUsd: 32.90,
     requiredFeeUsd: 12.95,
+    feeNote: 'The product page and FAQ list a $12.95 standard draw fee. Some collection sites charge more.',
+    feeVerified: '2026-12-24',
     variableDraw: true,
     priceNote: 'This total uses the standard draw fee. Some collection sites charge more. Check the site fee in your cart.',
     turnaround: 'Typically 1–2 business days for each test. Insulin may take up to 3 business days.',

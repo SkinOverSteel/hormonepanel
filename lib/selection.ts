@@ -4,6 +4,7 @@ import { getPanel } from '../data/panels'
 import { getOffer } from '../data/offers'
 import { catalogFrontmatter, isFresh, reviewDate, splitContent } from './content'
 import { reviewers } from '../data/reviewers'
+import { assertWorksheetForIncompleteFees } from './catalog'
 import { z } from 'zod'
 
 export const selectionPaths = ['quiz', 'compare', ...comparisons.map((p) => 'compare/' + p.slug)]
@@ -30,6 +31,7 @@ export function selection(path: string) {
     )
       throw Error('Check comparison markers, offer and verification dates')
   }
+  assertWorksheetForIncompleteFees(path, data)
   const reviewer = reviewers.find((r) => r.id === data.reviewer)
   return {
     data,

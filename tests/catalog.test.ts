@@ -4,7 +4,8 @@ import { getOffer, offers } from '../data/offers'
 import { displayRange, markerSchema, ranges } from '../data/ranges'
 import { bundles, catalogPaths, matchingPanels, readCatalog } from '../lib/catalog'
 import { catalogFrontmatter } from '../lib/content'
-import { effectiveCost } from '../lib/money'
+import { displayTotal, effectiveCost } from '../lib/money'
+import { WORKSHEET_HREF } from '../lib/fees'
 
 describe('lab directory', () => {
   it('loads all directories, bundles and marker records with matching offers', () => {
@@ -20,6 +21,10 @@ describe('lab directory', () => {
         for (const panel of items) used.add(panel.id)
         if (!items.length) expect(data.stage).toBe('unmatched')
         else expect(items.map((p) => p.id)).toContain(data.cta.offerId)
+      }
+      if (data.cta.offerId && getOffer(data.cta.offerId).mandatoryFees === null) {
+        expect(displayTotal(getOffer(data.cta.offerId))).toBe('unknown')
+        expect(data.next.href).toBe(WORKSHEET_HREF)
       }
       const words = [
         body,
@@ -75,6 +80,7 @@ describe('lab directory', () => {
   it('adds integer cents and keeps missing components unknown', () => {
     expect(effectiveCost({ price: 0.1, mandatoryFees: 0.2 })).toBe(0.3)
     expect(effectiveCost({ price: null, mandatoryFees: 0 })).toBeNull()
+    expect(effectiveCost({ price: 249, mandatoryFees: null })).toBeNull()
   })
 })
 

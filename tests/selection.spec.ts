@@ -81,7 +81,9 @@ test('unavailable kits stay visible for comparison and out of quiz recommendatio
 }) => {
   await page.goto('/panels/everlywell-womens-fertility')
   await expect(page.locator('#decision .availability')).toContainText('Out of stock')
+  await expect(page.locator('#decision .button')).toHaveAttribute('href', /results-worksheet/)
   await expect(page.locator('#decision [data-offer]')).toContainText('Check stock')
+  await expect(page.locator('#decision strong')).toHaveText('unknown')
   await page.goto('/quiz')
   const options = await page.locator('[data-options]').getAttribute('data-options')
   expect(JSON.parse(options!).map((o: { id: string }) => o.id)).not.toContain(

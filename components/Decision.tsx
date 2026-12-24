@@ -4,6 +4,7 @@ import type { PageData } from '../lib/content'
 import { getOffer, offers, offerUrl, displayTotal, type Offer } from '../data/offers'
 import { getPanel } from '../data/panels'
 import { dollars, effectiveCost } from '../lib/money'
+import { WORKSHEET_HREF, WORKSHEET_LABEL, incompleteTotal } from '../lib/fees'
 
 export function Availability({ offer }: { offer: Offer }) {
   return (
@@ -50,6 +51,7 @@ function verifiedLabel(offer: Offer) {
 
 export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: string; label: string }) {
   const panel = getPanel(offer.id)
+  const unknown = incompleteTotal(offer)
   return (
     <>
       {slug === 'quiz' && (
@@ -79,24 +81,43 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
         <Availability offer={offer} />
       </div>
       <div className="actions">
-        <a
-          className={slug === 'quiz' ? 'secondary' : 'button'}
-          data-offer={offer.id}
-          href={offerUrl(offer, slug)}
-          rel={offer.affiliate ? 'sponsored noreferrer' : 'noreferrer'}
-        >
-          {slug === 'cost' ? (
-            <span>{offer.outOfStock ? 'Check stock' : label}</span>
-          ) : offer.outOfStock ? (
-            'Check stock'
-          ) : (
-            label
-          )}{' '}
-          <ArrowUpRight aria-hidden size={18} />
-        </a>
-        <a className="secondary" href={slug === 'panels' ? '#listings' : '/panels'}>
-          See all panels <ArrowRight aria-hidden size={17} />
-        </a>
+        {unknown && slug !== 'quiz' ? (
+          <a className="button" href={sitePath(WORKSHEET_HREF)}>
+            {WORKSHEET_LABEL}
+            <ArrowRight aria-hidden size={17} />
+          </a>
+        ) : (
+          <a
+            className={slug === 'quiz' ? 'secondary' : 'button'}
+            data-offer={offer.id}
+            href={offerUrl(offer, slug)}
+            rel={offer.affiliate ? 'sponsored noreferrer' : 'noreferrer'}
+          >
+            {slug === 'cost' ? (
+              <span>{offer.outOfStock ? 'Check stock' : label}</span>
+            ) : offer.outOfStock ? (
+              'Check stock'
+            ) : (
+              label
+            )}{' '}
+            <ArrowUpRight aria-hidden size={18} />
+          </a>
+        )}
+        {unknown && slug !== 'quiz' ? (
+          <a
+            className="secondary"
+            data-offer={offer.id}
+            href={offerUrl(offer, slug)}
+            rel={offer.affiliate ? 'sponsored noreferrer' : 'noreferrer'}
+          >
+            {offer.outOfStock ? 'Check stock' : 'Check fees'}{' '}
+            <ArrowUpRight aria-hidden size={17} />
+          </a>
+        ) : (
+          <a className="secondary" href={slug === 'panels' ? '#listings' : '/panels'}>
+            See all panels <ArrowRight aria-hidden size={17} />
+          </a>
+        )}
       </div>
     </>
   )
@@ -162,7 +183,7 @@ function CostAction({ initial, label }: { initial: Offer; label: string }) {
         <p className="quote-total">
           Your total{' '}
           <output htmlFor="base fees" aria-live="polite">
-            —
+            unknown
           </output>
         </p>
         <p id="quote-help">Enter both amounts. Use zero only for confirmed included fees.</p>

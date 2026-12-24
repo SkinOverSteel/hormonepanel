@@ -89,7 +89,7 @@ function ListingTable({ items, slug }: { items: Panel[]; slug: string }) {
                 <b>{displayTotal(offer)}</b>
                 <small>
                   {item.effectiveCost() === null
-                    ? 'Total unverified'
+                    ? 'Total unknown'
                     : dollars(offer.price) +
                       ' + ' +
                       dollars(offer.mandatoryFees) +

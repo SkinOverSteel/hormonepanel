@@ -96,6 +96,10 @@ export interface Panel {
   priceUsd: number | null
   // Additional required testing fees for the standard collection option. Null if unconfirmed.
   requiredFeeUsd: number | null
+  // What was confirmed about mandatory fees, or why the amount remains unknown.
+  feeNote: string
+  // Date the mandatory fee was confirmed. Null when the fee is still unknown.
+  feeVerified: string | null
   priceNote?: string
   turnaround: string
   physicianReview: boolean
