@@ -35,11 +35,20 @@ describe('markers dataset', () => {
     }
   })
 
-  it('leaves new lipid and ApoB markers ungraded until a review supplies a grade', () => {
-    for (const id of ['total-cholesterol', 'ldl-c', 'vldl-c', 'apob', 'dhea-saliva', 'tpo-ab', 'free-t-percent', 'ohp-17']) {
+  it('leaves VLDL and salivary DHEA ungraded until a sourced review supplies a grade', () => {
+    for (const id of ['vldl-c', 'dhea-saliva']) {
       expect(MARKERS_BY_ID[id], id).toBeDefined()
       expect(MARKERS_BY_ID[id]?.grade, id).toBeUndefined()
     }
+  })
+
+  it('records sourced grades for the reviewed lipid, thyroid, and androgen markers', () => {
+    expect(MARKERS_BY_ID['total-cholesterol']?.grade).toBe('A')
+    expect(MARKERS_BY_ID['ldl-c']?.grade).toBe('A')
+    expect(MARKERS_BY_ID.apob?.grade).toBe('B')
+    expect(MARKERS_BY_ID['tpo-ab']?.grade).toBe('B')
+    expect(MARKERS_BY_ID['free-t-percent']?.grade).toBe('B')
+    expect(MARKERS_BY_ID['ohp-17']?.grade).toBe('B')
   })
 
   it('MARKERS_BY_ID maps every marker by its id', () => {
