@@ -95,7 +95,7 @@ Record a clinical reviewer in `data/reviewers.ts` after verifying their name and
 
 ## Existing production site
 
-Vercel deploys a commit only when its author is the GitHub account connected to the Vercel team owner. Merge pull requests from that account, or the production deployment is blocked.
+Vercel blocks a deployment when the commit author has no access to the project on Vercel. A merge commit is authored by whoever merges, so merge pull requests from the GitHub account connected to the team owner's Vercel login.
 
 Five sections:
 
