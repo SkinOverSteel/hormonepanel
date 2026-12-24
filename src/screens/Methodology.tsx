@@ -140,7 +140,8 @@ export function Methodology() {
           <h2 id="ranking">Ranking criteria (the "Find" directory)</h2>
           <p>
             The directory is ordered by a transparency score built only from things a buyer can verify
-            independently:
+            independently. Each criterion is worth one point, for a maximum of 5. The listing shows
+            both met and unmet checks.
           </p>
           <ul>
             <li>Runs in a CLIA-certified lab</li>
@@ -149,6 +150,10 @@ export function Methodology() {
             <li>Stated HSA/FSA eligibility</li>
             <li>Physician review included</li>
           </ul>
+          <p>
+            When two options have the same score, they are ordered alphabetically by seller, then by
+            panel name.
+          </p>
           <p>
             <strong>Affiliate payout contributes nothing to the ranking.</strong> A seller we earn
             nothing from can rank above one that pays us, and that is by design. Affiliate status is

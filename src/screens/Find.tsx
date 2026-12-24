@@ -6,39 +6,15 @@ import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
 import { CONCERNS, CONCERNS_BY_ID } from '../data/concerns'
 import { panelsForConcern } from '../data/concernPanels'
-import { panelTotalUsd } from '../lib/panelPrice'
 import { assessAssay } from '../lib/assay'
 import { analyzePanelForConcern } from '../lib/completeness'
 import { AssayBadge } from '../components/AssayBadge'
 import { useSeo } from '../lib/seo'
-
-// Transparency score is derived from published, checkable criteria only —
-// never from affiliate payout. Each point is something a buyer can verify.
-function transparencyScore(p: (typeof PANELS)[number]): { score: number; reasons: string[] } {
-  const reasons: string[] = []
-  let score = 0
-  if (p.cliaLab) {
-    score += 2
-    reasons.push('Runs in a CLIA-certified lab')
-  }
-  if (panelTotalUsd(p) !== null) {
-    score += 1
-    reasons.push('Regular price and required testing fees confirmed')
-  }
-  if (p.physicianReview) {
-    score += 1
-    reasons.push('Includes physician review')
-  }
-  if (p.markers.length >= 5) {
-    score += 1
-    reasons.push('Discloses a detailed marker list')
-  }
-  if (p.hsaFsaEligible !== 'varies') {
-    score += 1
-    reasons.push('Clear HSA/FSA eligibility')
-  }
-  return { score, reasons }
-}
+import {
+  compareTransparencyTies,
+  formatTransparencyScore,
+  transparencyScore,
+} from '../lib/transparency'
 
 export function Find() {
   const [concernId, setConcernId] = useState<string>('all')
@@ -66,15 +42,15 @@ export function Find() {
           return (
             b.concernAnalysis.coverage - a.concernAnalysis.coverage ||
             b.score - a.score ||
-            PROVIDERS[a.panel.providerId].name.localeCompare(PROVIDERS[b.panel.providerId].name)
+            compareTransparencyTies(a.panel, b.panel)
           )
         }
         if (effectiveSort === 'cost') {
           const ca = a.concernAnalysis.costPerRelevantMarker ?? Number.POSITIVE_INFINITY
           const cb = b.concernAnalysis.costPerRelevantMarker ?? Number.POSITIVE_INFINITY
-          return ca - cb || b.score - a.score || PROVIDERS[a.panel.providerId].name.localeCompare(PROVIDERS[b.panel.providerId].name)
+          return ca - cb || b.score - a.score || compareTransparencyTies(a.panel, b.panel)
         }
-        return b.score - a.score || PROVIDERS[a.panel.providerId].name.localeCompare(PROVIDERS[b.panel.providerId].name)
+        return b.score - a.score || compareTransparencyTies(a.panel, b.panel)
       })
   }, [activeConcern, concernId, effectiveSort])
 
@@ -87,9 +63,10 @@ export function Find() {
       />
 
       <Callout tone="key">
-        How the order works: each option earns points only for things you can verify yourself (CLIA
-        lab, published price, disclosed markers, stated HSA/FSA eligibility, physician review).
-        Affiliate status is shown but contributes <strong>zero</strong> to the ranking.{' '}
+        How the order works: each option earns one point for each thing you can verify yourself (CLIA
+        lab, published price, disclosed markers, stated HSA/FSA eligibility, physician review), for a
+        maximum of 5. Ties break alphabetically by seller, then by panel name. Affiliate status is
+        shown but contributes <strong>zero</strong> to the ranking.{' '}
         <Link to="/methodology#ranking" className="underline">
           Full ranking criteria
         </Link>
@@ -156,7 +133,7 @@ export function Find() {
         </p>
       ) : (
       <div className="mt-6 space-y-4">
-        {ranked.map(({ panel, score, reasons }, idx) => (
+        {ranked.map(({ panel, score, max, checks }, idx) => (
           <Card as="article" key={panel.id} className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div className="flex min-w-0 gap-3 sm:gap-4">
               <div className="grid h-10 w-10 flex-none place-items-center rounded-full bg-brand-wash font-serif text-lg font-semibold text-brand-dark">
@@ -166,12 +143,15 @@ export function Find() {
                 <h2 className="font-serif text-lg font-semibold text-ink">{panel.name}</h2>
                 <p className="text-sm text-ink-muted">{PROVIDERS[panel.providerId].name} / {PROVIDERS[panel.providerId].domain}</p>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
-                  {reasons.map((r) => (
-                    <li key={r} className="flex items-center gap-1.5">
-                      <span className="text-brand-dark" aria-hidden>
-                        ✓
+                  {checks.map((check) => (
+                    <li key={check.id} className="flex items-center gap-1.5">
+                      <span className={check.met ? 'text-brand-dark' : 'text-ink-muted'} aria-hidden>
+                        {check.met ? '✓' : '–'}
                       </span>
-                      {r}
+                      <span>
+                        {check.label}
+                        <span className="sr-only">{check.met ? ' met' : ' not met'}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -201,8 +181,8 @@ export function Find() {
             </div>
             <div className="flex flex-none items-center gap-4 md:flex-col md:items-end">
               <div className="text-right">
-                <p className="font-serif text-2xl font-semibold text-ink">{score}</p>
-                <p className="text-xs text-ink-muted">transparency pts</p>
+                <p className="font-serif text-2xl font-semibold text-ink">{formatTransparencyScore(score, max)}</p>
+                <p className="text-xs text-ink-muted">transparency score</p>
               </div>
               <div className="text-right">
                 <a
