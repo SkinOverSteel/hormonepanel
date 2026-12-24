@@ -31,3 +31,8 @@ tsconfig.tsbuildinfo
 /public/decision.js
 /readiness.json
 /release-manifest.json
+
+# Secrets. Commit only a .env.example without real values.
+.env
+.env.*
+!.env.example
