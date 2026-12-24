@@ -95,6 +95,8 @@ Record a clinical reviewer in `data/reviewers.ts` after verifying their name and
 
 ## Existing production site
 
+Vercel deploys a commit only when its author is the GitHub account connected to the Vercel team owner. Merge pull requests from that account, or the production deployment is blocked.
+
 Five sections:
 
 1. **Understand** (`/understand`) — situational entry points and a plain-language marker glossary,
