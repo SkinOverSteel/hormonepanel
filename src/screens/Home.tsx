@@ -2,9 +2,15 @@ import { PROVIDERS } from '../data/providers'
 import { track } from '@vercel/analytics'
 import { Link } from 'react-router-dom'
 import { BiomarkerShowcaseCard } from '../components/BiomarkerShowcaseCard'
+import { ChecklistCapture } from '../components/ChecklistCapture'
+import { PanelComparisonPreview } from '../components/PanelComparisonPreview'
 import { Page, Card } from '../components/ui'
-import { ARTICLES_BY_SLUG } from '../data/articles'
 import { DATA_IS_PLACEHOLDER, PANELS } from '../data/panels'
+import {
+  HOME_FAQ,
+  HOME_GUIDES,
+  HOME_HERO_IMAGE_ALT,
+} from '../data/homepage'
 import { markerName } from '../data/markers'
 import { panelPriceLabel } from '../lib/panelPrice'
 import { GradeBadge } from '../components/GradeBadge'
@@ -38,12 +44,6 @@ const START_PATHS = [
     cta: 'Browse the marker reference',
   },
 ]
-
-const FEATURED_GUIDES = [
-  'mens-t-vs-broader-panel',
-  'womens-cycle-perimenopause-panels',
-  'thyroid-and-hormones-together',
-].map((slug) => ARTICLES_BY_SLUG[slug])
 
 const LISTING_EXAMPLE = DATA_IS_PLACEHOLDER
   ? undefined
@@ -102,10 +102,31 @@ export function Home() {
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: SITE.name,
-      url: SITE.url,
-      description: SITE.defaultDescription,
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: SITE.name,
+          url: SITE.url,
+          description: SITE.defaultDescription,
+        },
+        {
+          '@type': 'MedicalWebPage',
+          name: SITE.defaultTitle,
+          url: SITE.url + '/',
+          description: SITE.defaultDescription,
+          audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
+          disclaimer:
+            'Educational information, not medical advice. Hormone results do not diagnose a condition. Discuss them with a licensed clinician.',
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: HOME_FAQ.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+          })),
+        },
+      ],
     },
   })
   return (
@@ -151,8 +172,8 @@ export function Home() {
             artwork={{
               slot: 'hormone-report-review',
               height: 900,
-              alt: 'A person reviewing a lab report in a sunlit studio',
-              legacy: { height: 800, alt: 'Illustration of a person reviewing hormone blood test results at a desk' },
+              alt: HOME_HERO_IMAGE_ALT,
+              legacy: { height: 800, alt: HOME_HERO_IMAGE_ALT },
             }}
             sizes="(min-width: 72rem) 524px, (min-width: 64rem) 46vw, calc(100vw - 2rem)"
             priority
@@ -192,10 +213,12 @@ export function Home() {
               />
               <h3 className="mt-5 text-2xl font-semibold">Genetic testing</h3>
               <p className="mt-2 flex-1 text-ink-soft">Learn what genetic tests look for and what their results can tell you.</p>
-              <a href="https://medlineplus.gov/genetics/understanding/testing/genetictesting/" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Read the MedlinePlus guide</a>
+              <Link to="/genetic-testing" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Read the genetic testing overview</Link>
             </Card>
           </div>
         </section>
+
+        <PanelComparisonPreview />
 
         <section className="mt-12" aria-labelledby="start-heading">
           <h2 id="start-heading" className="mb-5 text-2xl font-semibold text-ink">What brings you here?</h2>
@@ -217,6 +240,8 @@ export function Home() {
           </div>
         </section>
 
+        <ChecklistCapture />
+
         <section className="mt-16">
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-2xl font-semibold text-ink">Hormone testing guides</h2>
@@ -225,7 +250,7 @@ export function Home() {
             </Link>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {FEATURED_GUIDES.map((a) => (
+            {HOME_GUIDES.map((a) => (
               <Card as="article" key={a.slug} className="flex flex-col">
                 <div className="mb-3 flex items-center justify-between">
                   <GradeBadge grade={a.grade} />
@@ -241,6 +266,18 @@ export function Home() {
                 </h3>
                 <p className="mt-2 flex-1 text-sm text-ink-soft">{a.summary}</p>
               </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-16" aria-labelledby="home-faq-heading">
+          <h2 id="home-faq-heading" className="text-2xl font-semibold text-ink">Common questions</h2>
+          <div className="mt-4 divide-y divide-line rounded-2xl border border-line bg-surface">
+            {HOME_FAQ.map(({ question, answer }) => (
+              <details key={question} className="px-4 py-3">
+                <summary className="cursor-pointer font-semibold text-ink">{question}</summary>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{answer}</p>
+              </details>
             ))}
           </div>
         </section>

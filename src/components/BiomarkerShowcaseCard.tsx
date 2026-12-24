@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { MARKER_PREVIEWS, type GenomicMarkerPreview, type MarkerPreviewId } from '../data/homepage'
 
 const WIDTHS = [480, 800, 1200, 1920]
 const EDITORIAL_FILES = new Set(__EDITORIAL_IMAGES__)
@@ -16,7 +17,7 @@ type Artwork = {
 
 type Props = {
   motif: Motif
-  example: keyof typeof EXAMPLES
+  example: MarkerPreviewId
   artwork?: Artwork
   sizes?: string
   priority?: boolean
@@ -97,27 +98,15 @@ function ResponsiveArt({ artwork, sizes, priority }: { artwork: Artwork; sizes: 
   )
 }
 
-const EXAMPLES = {
-  freeTestosterone: 'Free testosterone',
-  estradiol: 'Estradiol',
-  apob: 'ApoB',
-  totalTestosterone: 'Total testosterone',
-  mthfr: 'MTHFR',
-} as const
-
-function ExampleReadout({ example }: Pick<Props, 'example'>) {
+function GenomicReadout({ preview }: { preview: GenomicMarkerPreview }) {
   const [focused, setFocused] = useState(false)
-  const genomic = example === 'mthfr'
-  const labels = genomic ? ['Report entry', 'Interpretation'] : ['Lab range', 'Example target']
-  const descriptions = genomic
-    ? ['Gene named in a sample report.', 'Review the specific variant and clinical context.']
-    : ['Example falls within the shown lab interval.', 'Same example falls outside a hypothetical narrower interval.']
-  const active = Number(focused)
+  const labels = ['Report entry', 'Interpretation']
+  const descriptions = [preview.reportCopy, preview.interpretationCopy]
   const badgeLabels = ['Gene identifier', 'Context required']
-
+  const active = Number(focused)
   return (
     <>
-      <div role="group" aria-label={`${EXAMPLES[example]} example views`} className="mt-2 grid grid-cols-2 gap-1.5">
+      <div role="group" aria-label={`${preview.name} example views`} className="mt-2 grid grid-cols-2 gap-1.5">
         {labels.map((label, index) => (
           <button
             key={label}
@@ -131,21 +120,13 @@ function ExampleReadout({ example }: Pick<Props, 'example'>) {
         ))}
       </div>
       <div aria-hidden="true" className="mt-3">
-        {genomic ? (
-          <div className="grid justify-items-start">
-            {badgeLabels.map((label, index) => (
-              <span key={label} className={`col-start-1 row-start-1 rounded-full border border-clinical-dark bg-clinical-wash px-2 py-1 text-xs font-semibold text-clinical-dark ${index === active ? '' : 'invisible'}`}>
-                {label}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <svg aria-hidden="true" viewBox="0 0 200 16" preserveAspectRatio="none" className="block h-4 w-full">
-            <rect x="1" y="3" width="198" height="10" rx="5" className="fill-card stroke-control" strokeWidth="1.5" />
-            <rect x={focused ? 91 : 39} y="3" width={focused ? 43 : 115} height="10" rx="5" className="fill-botanical" />
-            <line x1="72" x2="72" y1="1" y2="15" className="stroke-ink" strokeWidth="2.5" />
-          </svg>
-        )}
+        <div className="grid justify-items-start">
+          {badgeLabels.map((label, index) => (
+            <span key={label} className={`col-start-1 row-start-1 rounded-full border border-clinical-dark bg-clinical-wash px-2 py-1 text-xs font-semibold text-clinical-dark ${index === active ? '' : 'invisible'}`}>
+              {label}
+            </span>
+          ))}
+        </div>
         <div className="mt-1.5 grid text-xs leading-relaxed text-ink">
           {descriptions.map((description, index) => (
             <p key={description} className={`col-start-1 row-start-1 ${index === active ? '' : 'invisible'}`}>
@@ -155,8 +136,40 @@ function ExampleReadout({ example }: Pick<Props, 'example'>) {
         </div>
       </div>
       <p role="status" className="sr-only">
-        {genomic && `${badgeLabels[active]}. `}{descriptions[active]}
+        {badgeLabels[active]}. {descriptions[active]}
       </p>
+    </>
+  )
+}
+
+function ExampleReadout({ example }: Pick<Props, 'example'>) {
+  const preview = MARKER_PREVIEWS[example]
+
+  if (preview.kind === 'genomic') {
+    return <GenomicReadout preview={preview} />
+  }
+
+  return (
+    <>
+      <div
+        role="img"
+        aria-label={preview.rangeAriaLabel}
+        className="mt-3"
+      >
+        <svg aria-hidden="true" viewBox="0 0 200 18" preserveAspectRatio="none" className="block h-4 w-full">
+          <rect x="1" y="4" width="198" height="10" rx="5" className="fill-card stroke-control" strokeWidth="1.5" />
+          <rect x="39" y="4" width="115" height="10" rx="5" className="fill-botanical/35" />
+          <rect x="91" y="4" width="43" height="10" rx="5" className="fill-botanical" />
+          <line x1="72" x2="72" y1="1" y2="17" className="stroke-ink" strokeWidth="2.5" />
+        </svg>
+        <div className="mt-1.5 flex justify-between gap-2 text-[11px] font-medium text-ink-muted">
+          <span>Lab reference range</span>
+          <span>Narrower target</span>
+        </div>
+      </div>
+      <p className="mt-2 text-xs leading-relaxed text-ink">{preview.note}</p>
+      <p className="mt-1 text-xs leading-relaxed text-ink-soft">{preview.labCopy}</p>
+      <p className="text-xs leading-relaxed text-ink-soft">{preview.targetCopy}</p>
     </>
   )
 }
@@ -175,7 +188,7 @@ export function BiomarkerShowcaseCard({
           <BiomarkerMotif motif={motif} className="size-9 shrink-0 rounded-lg bg-clinical-wash p-1 text-clinical-dark" />
           <div className="min-w-0">
             <span className="block text-xs font-medium text-clinical-dark">Illustrative example</span>
-            <span className="block text-sm font-semibold text-ink">{EXAMPLES[example]}</span>
+            <span className="block text-sm font-semibold text-ink">{MARKER_PREVIEWS[example].name}</span>
           </div>
         </div>
         <ExampleReadout key={example} example={example} />

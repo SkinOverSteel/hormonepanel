@@ -16,6 +16,7 @@ export const routes: RouteObject[] = [
       { path: 'understand/:slug', lazy: page(() => import('./screens/ArticlePage'), 'ArticlePage') },
       { path: 'compare', lazy: page(() => import('./screens/Compare'), 'Compare') },
       { path: 'metabolic', lazy: page(() => import('./screens/Metabolic'), 'Metabolic') },
+      { path: 'genetic-testing', lazy: page(() => import('./screens/GeneticTesting'), 'GeneticTesting') },
       { path: 'tools', lazy: page(() => import('./screens/Tools'), 'Tools') },
       { path: 'tools/bioavailable-testosterone', lazy: page(() => import('./screens/tools/BioavailableT'), 'BioavailableT') },
       { path: 'tools/panel-completeness', lazy: page(() => import('./screens/tools/PanelCompleteness'), 'PanelCompleteness') },

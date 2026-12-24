@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { MedicalDisclaimer } from './Disclosure'
 
 const NAV = [
-  { to: '/understand', label: 'Understand' },
-  { to: '/metabolic', label: 'Metabolic' },
-  { to: '/compare', label: 'Compare' },
-  { to: '/tools', label: 'Tools' },
-  { to: '/find', label: 'Find' },
+  { to: '/understand', label: 'Hormone guides' },
+  { to: '/metabolic', label: 'Blood markers' },
+  { to: '/compare', label: 'Compare panels' },
+  { to: '/genetic-testing', label: 'Genetic testing' },
+  { to: '/tools', label: 'Planning tools' },
+  { to: '/find', label: 'Testing directory' },
   { to: '/methodology', label: 'Methodology' },
 ]
 
@@ -26,18 +27,43 @@ function Logo() {
   )
 }
 
+function NavItems({ stacked = false }: { stacked?: boolean }) {
+  return NAV.map((n) => (
+    <NavLink
+      key={n.to}
+      to={n.to}
+      className={({ isActive }) =>
+        `${stacked ? 'block' : ''} rounded-md px-3 ${stacked ? 'py-2.5' : 'py-2'} text-sm font-medium transition-colors ${
+          isActive ? 'bg-brand-wash text-brand-dark' : 'text-ink-soft hover:bg-card hover:text-ink'
+        }`
+      }
+    >
+      {n.label}
+    </NavLink>
+  ))
+}
+
 export function Layout() {
   const { pathname, hash } = useLocation()
-  // The menu is open only for the location it was opened on, so navigating closes it.
   const location = pathname + hash
   const [openAt, setOpenAt] = useState<string | null>(null)
   const open = openAt === location
+  const menuId = useId()
 
   useEffect(() => {
     const section = hash && document.getElementById(hash.slice(1))
     if (section) section.scrollIntoView()
     else window.scrollTo(0, 0)
   }, [pathname, hash])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenAt(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -48,30 +74,20 @@ export function Layout() {
         Skip to content
       </a>
       <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5">
           <Logo />
-          <nav className="hidden items-center gap-1 md:flex">
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                className={({ isActive }) =>
-                  `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive ? 'bg-brand-wash text-brand-dark' : 'text-ink-soft hover:bg-card hover:text-ink'
-                  }`
-                }
-              >
-                {n.label}
-              </NavLink>
-            ))}
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            <NavItems />
           </nav>
           <button
-            className="rounded-md p-2 text-ink-soft md:hidden"
+            type="button"
+            className="rounded-md p-2 text-ink-soft lg:hidden"
             onClick={() => setOpenAt(open ? null : location)}
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls={menuId}
           >
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               {open ? (
                 <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
               ) : (
@@ -81,20 +97,8 @@ export function Layout() {
           </button>
         </div>
         {open && (
-          <nav className="border-t border-line bg-paper px-4 pb-3 md:hidden">
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                className={({ isActive }) =>
-                  `block rounded-md px-3 py-2.5 text-sm font-medium ${
-                    isActive ? 'bg-brand-wash text-brand-dark' : 'text-ink-soft'
-                  }`
-                }
-              >
-                {n.label}
-              </NavLink>
-            ))}
+          <nav id={menuId} aria-label="Main" className="border-t border-line bg-paper px-4 pb-3 lg:hidden">
+            <NavItems stacked />
           </nav>
         )}
       </header>
@@ -114,6 +118,7 @@ const FOOTER_GROUPS = [
     links: [
       { to: '/understand', label: 'Hormone guides' },
       { to: '/metabolic', label: 'Metabolic markers' },
+      { to: '/genetic-testing', label: 'Genetic testing' },
       { to: '/understand/is-a-full-panel-worth-it', label: 'Is a full panel worth it?' },
     ],
   },
