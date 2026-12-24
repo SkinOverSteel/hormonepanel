@@ -139,9 +139,13 @@
   align-items: start;
   gap: clamp(28px, 6vw, 95px);
 }
-.panel-inventory li a {
+.panel-inventory li a,
+.panel-inventory li > span {
   padding: 16px 0;
   font-weight: 400;
+}
+.panel-inventory li > span {
+  display: block;
 }
 .panel-inventory li b {
   font-size: 18px;

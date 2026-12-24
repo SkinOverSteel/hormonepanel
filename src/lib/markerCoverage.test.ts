@@ -26,16 +26,33 @@ describe('panel marker coverage', () => {
     expect(panel.markers).not.toContain('apob')
   })
 
-  it('does not attach ApoB to any panel by assumption', () => {
-    expect(PANELS.every((panel) => !panel.markers.includes('apob'))).toBe(true)
+  it('attaches ApoB only where the seller listing names it', () => {
+    const withApob = PANELS.filter((panel) => panel.markers.includes('apob')).map((panel) => panel.id)
+    expect(withApob).toEqual(['marek-comprehensive'])
+    expect(PANELS.find((panel) => panel.id === 'labcorp-lipids')?.markers).not.toContain('apob')
+    expect(PANELS.find((panel) => panel.id === 'marek-base')?.markers).not.toContain('apob')
+  })
+
+  it('keeps reflex free T4 off the Quest menopause marker list', () => {
+    const quest = PANELS.find((panel) => panel.id === 'quest-menopause')!
+    expect(quest.markers).toEqual(['estradiol', 'fsh', 'lh', 'tsh', 'prolactin'])
+    expect(quest.markers).not.toContain('free-t4')
+    expect(quest.notes).toMatch(/reflex/)
+  })
+
+  it('maps salivary DHEA separately from blood DHEA-S', () => {
+    const womens = PANELS.find((panel) => panel.id === 'everlywell-womens-health')!
+    expect(womens.markers).toContain('dhea-saliva')
+    expect(womens.markers).toContain('tpo-ab')
+    expect(womens.markers).not.toContain('dhea-s')
   })
 
   it('shows mapped counts only when the seller published a higher count', () => {
     const marek = PANELS.find((panel) => panel.id === 'marek-comprehensive')!
     const womens = PANELS.find((panel) => panel.id === 'everlywell-womens-health')!
     const lipids = PANELS.find((panel) => panel.id === 'labcorp-lipids')!
-    expect(mappedMarkerSummary(marek)).toBe('19 of 80+ markers mapped')
-    expect(mappedMarkerSummary(womens)).toBe('8 of 10 markers mapped')
+    expect(mappedMarkerSummary(marek)).toBe('23 of 80+ markers mapped')
+    expect(mappedMarkerSummary(womens)).toBeNull()
     expect(mappedMarkerSummary(lipids)).toBeNull()
   })
 

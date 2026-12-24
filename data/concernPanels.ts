@@ -15,7 +15,8 @@ export const CONCERN_PANEL_IDS = {
     'marek-comprehensive',
     'marek-base',
   ],
-  'androgen-excess-women': [],
+  // Only listings the seller markets for this concern. Marker overlap is not enough.
+  'androgen-excess-women': ['labcorp-pcos'],
   perimenopause: [
     'quest-menopause',
     'labcorp-menopause',
