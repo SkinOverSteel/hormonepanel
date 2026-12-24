@@ -25,11 +25,11 @@ Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --fro
 | `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
 | `pnpm legacy:dev`, `pnpm legacy:build` | Run or prerender the existing Vite site to `dist/` |
 
-The new homepage, ten guides, 35 catalog pages, four comparison pages, quiz and four editorial policy pages are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
+The new homepage, ten guides, 35 catalog pages, four comparison pages, quiz, cost page, genetic report guide and four editorial policy pages are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
 
 ### Release checks
 
-Run `pnpm build` to create the 55-page review export. Then run `pnpm preview` and `pnpm lighthouse` in separate terminals. The audit uses Chromium and checks ten mobile routes by default. Set CHROME_PATH when Chromium is outside the usual locations. Pass specific local paths to the audit command to narrow or expand coverage. Machine-readable reports land in `lighthouse-results/`. An accessibility or performance score under 95, SEO below 100, LCP of 1,800 milliseconds or more, or CLS of 0.05 or more fails the command. The intentional noindex directive fails the SEO check on drafts.
+Run `pnpm build` to create the 57-page review export. Then run `pnpm preview` and `pnpm lighthouse` in separate terminals. The audit uses Chromium and checks ten mobile routes by default. Set CHROME_PATH when Chromium is outside the usual locations. Pass specific local paths to the audit command to narrow or expand coverage. Machine-readable reports land in `lighthouse-results/`. An accessibility or performance score under 95, SEO below 100, LCP of 1,800 milliseconds or more, or CLS of 0.05 or more fails the command. The intentional noindex directive fails the SEO check on drafts.
 
 Run `pnpm lighthouse --mobile-pr` against the preview to reproduce the pull request benchmark. It runs three simulated mobile audits each for the homepage and cost page. For each route, median performance must exceed 95, median LCP must stay under 1,800 ms and median CLS must stay below 0.05. All runs must score at least 95 for accessibility. The benchmark reports draft crawlability failures separately. Use the full `pnpm lighthouse` release check for SEO clearance.
 
@@ -80,7 +80,7 @@ The shared layout and Tailwind tokens live in `app/`. The clinical template in `
 
 ### Publication checks
 
-The homepage is in `content/home/` and the four policy pages are in `content/site/`. Drafts require a null reviewer. Only a reviewed page may move to the published stage. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
+The homepage is in `content/home/`. The four policy pages and the genetic report guide are in `content/site/`. The live `/genetic-testing` page renders the same modules from `src/data/genetics.ts`, and `tests/genetics.test.ts` fails when the two copies differ. Update both together. Drafts require a null reviewer. Only a reviewed page may move to the published stage. The build validates frontmatter and compiles every MDX file. It checks the CTA against the actual listing date, requires verification within 90 days, and checks the decision, links, FAQ, reviewer and referenced markers. Put prices and required fees in `data/listings.ts`, sellers in `data/providers.ts`, state exclusions in `data/offers.ts`, and cited intervals with their population in `data/ranges.ts`.
 
 Record a clinical reviewer in `data/reviewers.ts` after verifying their name and credentials. After sign-off, the approval commit must touch the reviewed MDX and include a single `Clinical-Review` trailer plus the corresponding `Clinical-Fingerprint` trailer for each approved page. Preserve full Git history. Follow the [review procedure](docs/publication.md#review-workflow) for reapproval and date-only refreshes.
 

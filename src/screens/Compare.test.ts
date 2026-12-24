@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
+import { PANELS } from '../data/panels'
 import { Compare } from './Compare'
 
 function renderComparison(query: string) {
@@ -43,6 +44,15 @@ describe('comparison links', () => {
     const html = renderComparison('panel=quest-total-t&panel=quest-total-t&panel=unknown')
     expect(html).toContain('Choose one more.')
     expect(html).not.toContain('Side-by-side comparison')
+  })
+
+  it('labels each unknown total and links it to the worksheet', () => {
+    const rows = PANELS.filter((panel) => panel.collection.includes('finger-stick'))
+    expect(rows.every((panel) => panel.requiredFeeUsd === null)).toBe(true)
+    const html = renderComparison('collection=finger-stick')
+    expect(html.split('Total unknown · ').length - 1).toBe(rows.length)
+    expect(html.split('href="/tools/results-worksheet"').length - 1).toBe(rows.length)
+    expect(renderComparison('collection=lab')).not.toContain('Total unknown · ')
   })
 
   it('filters by collection=saliva and collection=finger-stick', () => {

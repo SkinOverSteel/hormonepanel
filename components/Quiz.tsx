@@ -68,6 +68,9 @@ export function Quiz() {
             Enter your email to open the panel page. We collect the address for access only. Your choices
             stay on this device. No newsletter or marketing.
           </p>
+          <p id="unpriced" hidden>
+            This match has a required fee we could not confirm, so its total is unknown.
+          </p>
           <label htmlFor="email">Email address</label>
           <input
             type="email"

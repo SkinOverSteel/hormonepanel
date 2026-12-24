@@ -4,6 +4,7 @@ import { BiomarkerShowcaseCard } from '../components/BiomarkerShowcaseCard'
 import { GradeBadge } from '../components/GradeBadge'
 import { MedicalDisclaimer } from '../components/Disclosure'
 import { ARTICLES_BY_SLUG } from '../data/articles'
+import { GENETIC_MODULES } from '../data/genetics'
 import { MARKERS } from '../data/markers'
 import { useSeo } from '../lib/seo'
 
@@ -99,8 +100,17 @@ export function Understand() {
               sizes="(min-width: 72rem) 504px, (min-width: 48rem) 44vw, calc(100vw - 4.5rem)"
             />
             <Link to="/genetic-testing" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4">
-              Read the genetic testing overview
+              Read the genetic report guide
             </Link>
+            <ul className="mt-2 text-sm">
+              {GENETIC_MODULES.map((block) => block.type === 'h2' && (
+                <li key={block.id}>
+                  <Link to={`/genetic-testing#${block.id}`} className="inline-block py-1.5 text-brand-dark hover:underline">
+                    {block.text}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </Card>
         </div>
       </section>

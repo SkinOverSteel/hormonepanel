@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page, Callout, Card } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
+import { PrivacyNote, TOOL_BUTTON } from '../../components/ToolFields'
 import { useSeo } from '../../lib/seo'
 
 interface ChecklistItem {
@@ -96,21 +97,20 @@ export function TimingChecklist() {
     [items],
   )
 
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState('')
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(copyText)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      setCopyStatus('Checklist copied.')
     } catch {
-      setCopied(false)
+      setCopyStatus('Your browser blocked copying. Print the checklist or select the text below.')
     }
   }
 
   return (
     <Page className="max-w-none">
       <div className="mx-auto max-w-3xl">
-        <Link to="/tools" className="text-sm font-medium text-brand-dark hover:underline">
+        <Link to="/tools" className="text-sm font-medium text-brand-dark hover:underline print:hidden">
           ← Tools
         </Link>
         <h1 className="mt-4 text-3xl font-semibold text-ink md:text-4xl">Timing &amp; prep checklist</h1>
@@ -119,19 +119,21 @@ export function TimingChecklist() {
           questions and get a tailored checklist to prepare for your draw.
         </p>
 
+        <PrivacyNote />
+
         <Callout tone="note">
           General preparation guidance, not instructions for your specific test. Always follow the
           timing your clinician or test kit specifies — it wins over anything here.
         </Callout>
 
-        <Card className="mt-6">
+        <Card className="mt-6 print:hidden">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm">
               <span className="mb-1 block font-medium text-ink">Sex</span>
               <select
                 value={sex}
                 onChange={(e) => setSex(e.target.value as 'male' | 'female')}
-                className="w-full rounded-lg border border-line bg-paper px-3 py-2"
+                className="min-h-11 w-full rounded-lg border border-line bg-paper px-3 py-2 text-base"
               >
                 <option value="male">Male</option>
                 <option value="female">Female</option>
@@ -147,20 +149,19 @@ export function TimingChecklist() {
           </div>
         </Card>
 
-        <div className="mt-6 flex items-center justify-between">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-serif text-xl font-semibold text-ink">Your checklist</h2>
-          <button
-            onClick={copy}
-            className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink-soft hover:border-brand-light"
-          >
-            {copied ? 'Copied ✓' : 'Copy to clipboard'}
-          </button>
+          <div className="flex flex-wrap gap-2 print:hidden">
+            <button type="button" onClick={copy} className={TOOL_BUTTON}>Copy checklist</button>
+            <button type="button" onClick={() => window.print()} className={TOOL_BUTTON}>Print / save as PDF</button>
+          </div>
         </div>
+        <p role="status" className="mt-2 text-sm text-ink-soft print:hidden">{copyStatus}</p>
         <ul className="mt-3 space-y-2.5">
-          {items.map((it, i) => (
-            <li key={i} className="flex gap-3 rounded-lg border border-line bg-surface p-3">
+          {items.map((it) => (
+            <li key={it.text} className="flex break-inside-avoid gap-3 rounded-lg border border-line bg-surface p-3">
               <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-sm border border-brand-light text-brand-dark">
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 print:hidden" fill="none" stroke="currentColor" strokeWidth="3">
                   <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
@@ -190,7 +191,7 @@ function Check({
   onChange: (v: boolean) => void
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2 self-end rounded-lg border border-line bg-paper px-3 py-2 text-sm">
+    <label className="flex min-h-11 cursor-pointer items-center gap-2 self-end rounded-lg border border-line bg-paper px-3 py-2 text-sm">
       <input
         type="checkbox"
         checked={checked}

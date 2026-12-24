@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page, Callout, Card } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
+import { LabValueField, PrivacyNote } from '../../components/ToolFields'
 import { useSeo } from '../../lib/seo'
+import { parsePositive } from '../../lib/toolInput'
 import {
   calcHomaIr,
   homaBand,
@@ -13,22 +15,17 @@ import {
   MMOLL_TO_MGDL_CHOL,
 } from '../../lib/metabolic'
 
-type GlucoseUnit = 'mgdl' | 'mmoll'
-type LipidUnit = 'mgdl' | 'mmoll'
+type MassUnit = 'mgdl' | 'mmoll'
 
-function num(v: string): number | null {
-  if (v.trim() === '') return null
-  const n = Number(v)
-  return Number.isFinite(n) && n > 0 ? n : null
-}
+const UNITS = [['mgdl', 'mg/dL'], ['mmoll', 'mmol/L']] as const
 
 export function MetabolicContext() {
   const [glucose, setGlucose] = useState('')
-  const [glucoseUnit, setGlucoseUnit] = useState<GlucoseUnit>('mgdl')
+  const [glucoseUnit, setGlucoseUnit] = useState<MassUnit>('mgdl')
   const [insulin, setInsulin] = useState('')
   const [tg, setTg] = useState('')
   const [hdl, setHdl] = useState('')
-  const [lipidUnit, setLipidUnit] = useState<LipidUnit>('mgdl')
+  const [lipidUnit, setLipidUnit] = useState<MassUnit>('mgdl')
 
   useSeo({
     title: 'Metabolic context calculator',
@@ -38,8 +35,8 @@ export function MetabolicContext() {
   })
 
   const homa = useMemo(() => {
-    const g = num(glucose)
-    const i = num(insulin)
+    const g = parsePositive(glucose)
+    const i = parsePositive(insulin)
     if (g == null || i == null) return null
     const gMgdl = glucoseUnit === 'mmoll' ? mmollToMgdlGlucose(g) : g
     const value = calcHomaIr({ fastingGlucoseMgdl: gMgdl, fastingInsulinUiuMl: i })
@@ -47,8 +44,8 @@ export function MetabolicContext() {
   }, [glucose, glucoseUnit, insulin])
 
   const ratio = useMemo(() => {
-    const t = num(tg)
-    const h = num(hdl)
+    const t = parsePositive(tg)
+    const h = parsePositive(hdl)
     if (t == null || h == null) return null
     const tMgdl = lipidUnit === 'mmoll' ? t * MMOLL_TO_MGDL_TG : t
     const hMgdl = lipidUnit === 'mmoll' ? h * MMOLL_TO_MGDL_CHOL : h
@@ -59,7 +56,7 @@ export function MetabolicContext() {
   return (
     <Page className="max-w-none">
       <div className="mx-auto max-w-3xl">
-        <Link to="/tools" className="text-sm font-medium text-brand-dark hover:underline">
+        <Link to="/tools" className="text-sm font-medium text-brand-dark hover:underline print:hidden">
           ← Tools
         </Link>
         <h1 className="mt-4 text-3xl font-semibold text-ink md:text-4xl">
@@ -71,8 +68,10 @@ export function MetabolicContext() {
           <strong>triglyceride-to-HDL ratio</strong>. Both are often asked about in the GLP-1 era.
         </p>
 
+        <PrivacyNote />
+
         <Callout tone="note">
-          Everything runs in your browser — nothing is uploaded. These are research-grade surrogates,
+          These are research-grade surrogates,
           not diagnostic tests. Cutoffs vary by population and assay, so the band labels are
           descriptive context, never a verdict. Read your own lab&apos;s reference ranges, and decide
           anything real with a clinician.
@@ -83,50 +82,35 @@ export function MetabolicContext() {
           <h2 className="font-serif text-lg font-semibold text-ink">HOMA-IR</h2>
           <p className="mt-1 text-sm text-ink-soft">Insulin resistance estimate from two fasting values.</p>
           <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <Field label="Fasting glucose">
-              <div className="flex gap-2">
-                <input
-                  inputMode="decimal"
-                  value={glucose}
-                  onChange={(e) => setGlucose(e.target.value)}
-                  placeholder={glucoseUnit === 'mgdl' ? 'e.g. 92' : 'e.g. 5.1'}
-                  className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2"
-                />
-                <UnitToggle
-                  value={glucoseUnit}
-                  onChange={(v) => setGlucoseUnit(v as GlucoseUnit)}
-                  options={[
-                    ['mgdl', 'mg/dL'],
-                    ['mmoll', 'mmol/L'],
-                  ]}
-                />
-              </div>
-            </Field>
-            <Field label="Fasting insulin">
-              <div className="flex gap-2">
-                <input
-                  inputMode="decimal"
-                  value={insulin}
-                  onChange={(e) => setInsulin(e.target.value)}
-                  placeholder="e.g. 8"
-                  className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2"
-                />
-                <span className="grid place-items-center rounded-lg border border-line bg-surface px-3 text-sm text-ink-muted">
-                  µIU/mL
-                </span>
-              </div>
-            </Field>
-          </div>
-          {homa ? (
-            <Result
-              label="Estimated HOMA-IR"
-              primary={homa.value.toFixed(1)}
-              band={homa.band.label}
-              secondary={homa.band.note}
+            <LabValueField
+              label="Fasting glucose"
+              value={glucose}
+              onChange={setGlucose}
+              placeholder={glucoseUnit === 'mgdl' ? 'e.g. 92' : 'e.g. 5.1'}
+              unit={glucoseUnit}
+              units={UNITS}
+              onUnitChange={setGlucoseUnit}
             />
-          ) : (
-            <p className="mt-4 text-sm text-ink-muted">Enter fasting glucose and insulin to estimate.</p>
-          )}
+            <LabValueField
+              label="Fasting insulin"
+              value={insulin}
+              onChange={setInsulin}
+              placeholder="e.g. 8"
+              unit="µIU/mL"
+            />
+          </div>
+          <div role="status">
+            {homa ? (
+              <Result
+                label="Estimated HOMA-IR"
+                primary={homa.value.toFixed(1)}
+                band={homa.band.label}
+                secondary={homa.band.note}
+              />
+            ) : (
+              <p className="mt-4 text-sm text-ink-muted">Enter fasting glucose and insulin to estimate.</p>
+            )}
+          </div>
         </Card>
 
         {/* TG:HDL */}
@@ -136,50 +120,35 @@ export function MetabolicContext() {
             A low-cost surrogate some studies link with insulin resistance. Use the same unit for both.
           </p>
           <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <Field label="Triglycerides">
-              <div className="flex gap-2">
-                <input
-                  inputMode="decimal"
-                  value={tg}
-                  onChange={(e) => setTg(e.target.value)}
-                  placeholder={lipidUnit === 'mgdl' ? 'e.g. 110' : 'e.g. 1.2'}
-                  className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2"
-                />
-                <UnitToggle
-                  value={lipidUnit}
-                  onChange={(v) => setLipidUnit(v as LipidUnit)}
-                  options={[
-                    ['mgdl', 'mg/dL'],
-                    ['mmoll', 'mmol/L'],
-                  ]}
-                />
-              </div>
-            </Field>
-            <Field label="HDL cholesterol">
-              <div className="flex gap-2">
-                <input
-                  inputMode="decimal"
-                  value={hdl}
-                  onChange={(e) => setHdl(e.target.value)}
-                  placeholder={lipidUnit === 'mgdl' ? 'e.g. 55' : 'e.g. 1.4'}
-                  className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2"
-                />
-                <span className="grid place-items-center rounded-lg border border-line bg-surface px-3 text-sm text-ink-muted">
-                  {lipidUnit === 'mgdl' ? 'mg/dL' : 'mmol/L'}
-                </span>
-              </div>
-            </Field>
-          </div>
-          {ratio ? (
-            <Result
-              label="TG : HDL ratio"
-              primary={ratio.value.toFixed(1)}
-              band={ratio.band.label}
-              secondary={ratio.band.note}
+            <LabValueField
+              label="Triglycerides"
+              value={tg}
+              onChange={setTg}
+              placeholder={lipidUnit === 'mgdl' ? 'e.g. 110' : 'e.g. 1.2'}
+              unit={lipidUnit}
+              units={UNITS}
+              onUnitChange={setLipidUnit}
             />
-          ) : (
-            <p className="mt-4 text-sm text-ink-muted">Enter triglycerides and HDL to estimate.</p>
-          )}
+            <LabValueField
+              label="HDL cholesterol"
+              value={hdl}
+              onChange={setHdl}
+              placeholder={lipidUnit === 'mgdl' ? 'e.g. 55' : 'e.g. 1.4'}
+              unit={lipidUnit === 'mgdl' ? 'mg/dL' : 'mmol/L'}
+            />
+          </div>
+          <div role="status">
+            {ratio ? (
+              <Result
+                label="TG : HDL ratio"
+                primary={ratio.value.toFixed(1)}
+                band={ratio.band.label}
+                secondary={ratio.band.note}
+              />
+            ) : (
+              <p className="mt-4 text-sm text-ink-muted">Enter triglycerides and HDL to estimate.</p>
+            )}
+          </div>
         </Card>
 
         <div className="mt-8 space-y-3 text-sm text-ink-soft">
@@ -211,51 +180,6 @@ export function MetabolicContext() {
         </p>
       </div>
     </Page>
-  )
-}
-
-function Field({
-  label,
-  hint,
-  children,
-}: {
-  label: string
-  hint?: string
-  children: React.ReactNode
-}) {
-  return (
-    <label className="block text-sm">
-      <span className="mb-1 block font-medium text-ink">{label}</span>
-      {children}
-      {hint && <span className="mt-1 block text-xs text-ink-muted">{hint}</span>}
-    </label>
-  )
-}
-
-function UnitToggle({
-  value,
-  onChange,
-  options,
-}: {
-  value: string
-  onChange: (v: string) => void
-  options: [string, string][]
-}) {
-  return (
-    <div className="flex flex-none overflow-hidden rounded-lg border border-line">
-      {options.map(([v, label]) => (
-        <button
-          key={v}
-          type="button"
-          onClick={() => onChange(v)}
-          className={`whitespace-nowrap px-2.5 py-2 text-xs font-medium ${
-            value === v ? 'bg-brand text-surface' : 'bg-surface text-ink-soft'
-          }`}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
   )
 }
 

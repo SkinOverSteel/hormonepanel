@@ -2,17 +2,16 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page, Callout, Card } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
+import { LabValueField, PrivacyNote } from '../../components/ToolFields'
 import { calcBioavailableT, ngdlToNmol, freeTpgml } from '../../lib/testosterone'
+import { parsePositive } from '../../lib/toolInput'
 import { useSeo } from '../../lib/seo'
 
 type TUnit = 'ngdl' | 'nmoll'
 type AlbUnit = 'gdl' | 'gl'
 
-function num(v: string): number | null {
-  if (v.trim() === '') return null
-  const n = Number(v)
-  return Number.isFinite(n) && n > 0 ? n : null
-}
+const T_UNITS = [['ngdl', 'ng/dL'], ['nmoll', 'nmol/L']] as const
+const ALB_UNITS = [['gdl', 'g/dL'], ['gl', 'g/L']] as const
 
 export function BioavailableT() {
   const [totalT, setTotalT] = useState('')
@@ -29,9 +28,9 @@ export function BioavailableT() {
   })
 
   const parsed = useMemo(() => {
-    const t = num(totalT)
-    const s = num(shbg)
-    const a = num(albumin)
+    const t = parsePositive(totalT)
+    const s = parsePositive(shbg)
+    const a = parsePositive(albumin)
     if (t == null || s == null || a == null) return null
     const totalTnmolL = tUnit === 'ngdl' ? ngdlToNmol(t) : t
     const albuminGL = albUnit === 'gdl' ? a * 10 : a
@@ -41,7 +40,7 @@ export function BioavailableT() {
   return (
     <Page className="max-w-none">
       <div className="mx-auto max-w-3xl">
-        <Link to="/tools" className="text-sm font-medium text-brand-dark hover:underline">
+        <Link to="/tools" className="text-sm font-medium text-brand-dark hover:underline print:hidden">
           ← Tools
         </Link>
         <h1 className="mt-4 text-3xl font-semibold text-ink md:text-4xl">
@@ -53,93 +52,71 @@ export function BioavailableT() {
           albumin using the standard Vermeulen method.
         </p>
 
+        <PrivacyNote />
+
         <Callout tone="note">
-          Everything runs in your browser — nothing is uploaded. This is an estimate, not a diagnosis;
+          This is an estimate, not a diagnosis;
           the lab reference method is equilibrium dialysis. Use calculated values to have a better
           conversation, not to self-treat.
         </Callout>
 
         <Card className="mt-6">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Total testosterone">
-              <div className="flex gap-2">
-                <input
-                  inputMode="decimal"
-                  value={totalT}
-                  onChange={(e) => setTotalT(e.target.value)}
-                  placeholder={tUnit === 'ngdl' ? 'e.g. 450' : 'e.g. 15.6'}
-                  className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2"
-                />
-                <UnitToggle
-                  value={tUnit}
-                  onChange={(v) => setTUnit(v as TUnit)}
-                  options={[
-                    ['ngdl', 'ng/dL'],
-                    ['nmoll', 'nmol/L'],
-                  ]}
-                />
-              </div>
-            </Field>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <LabValueField
+              label="Total testosterone"
+              value={totalT}
+              onChange={setTotalT}
+              placeholder={tUnit === 'ngdl' ? 'e.g. 450' : 'e.g. 15.6'}
+              unit={tUnit}
+              units={T_UNITS}
+              onUnitChange={setTUnit}
+            />
 
-            <Field label="SHBG">
-              <div className="flex gap-2">
-                <input
-                  inputMode="decimal"
-                  value={shbg}
-                  onChange={(e) => setShbg(e.target.value)}
-                  placeholder="e.g. 35"
-                  className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2"
-                />
-                <span className="grid place-items-center rounded-lg border border-line bg-surface px-3 text-sm text-ink-muted">
-                  nmol/L
-                </span>
-              </div>
-            </Field>
+            <LabValueField
+              label="SHBG"
+              value={shbg}
+              onChange={setShbg}
+              placeholder="e.g. 35"
+              unit="nmol/L"
+            />
 
-            <Field label="Albumin" hint="Defaults to 4.3 g/dL if you don't have it.">
-              <div className="flex gap-2">
-                <input
-                  inputMode="decimal"
-                  value={albumin}
-                  onChange={(e) => setAlbumin(e.target.value)}
-                  placeholder={albUnit === 'gdl' ? 'e.g. 4.3' : 'e.g. 43'}
-                  className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2"
-                />
-                <UnitToggle
-                  value={albUnit}
-                  onChange={(v) => setAlbUnit(v as AlbUnit)}
-                  options={[
-                    ['gdl', 'g/dL'],
-                    ['gl', 'g/L'],
-                  ]}
-                />
-              </div>
-            </Field>
+            <LabValueField
+              label="Albumin"
+              hint="Defaults to 4.3 g/dL if you don't have it."
+              value={albumin}
+              onChange={setAlbumin}
+              placeholder={albUnit === 'gdl' ? 'e.g. 4.3' : 'e.g. 43'}
+              unit={albUnit}
+              units={ALB_UNITS}
+              onUnitChange={setAlbUnit}
+            />
           </div>
         </Card>
 
-        {parsed ? (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <Result
-              label="Free testosterone"
-              primary={`${parsed.freeTngdl.toFixed(1)} ng/dL`}
-              secondary={`${freeTpgml(parsed.freeTnmolL).toFixed(0)} pg/mL · ${parsed.freeTpct.toFixed(
-                2,
-              )}% of total`}
-            />
-            <Result
-              label="Bioavailable testosterone"
-              primary={`${parsed.bioTngdl.toFixed(0)} ng/dL`}
-              secondary={`${parsed.bioTnmolL.toFixed(1)} nmol/L · ${parsed.bioTpct.toFixed(
-                1,
-              )}% of total`}
-            />
-          </div>
-        ) : (
-          <p className="mt-6 text-sm text-ink-muted">
-            Enter total testosterone, SHBG, and albumin to see calculated values.
-          </p>
-        )}
+        <div role="status">
+          {parsed ? (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <Result
+                label="Free testosterone"
+                primary={`${parsed.freeTngdl.toFixed(1)} ng/dL`}
+                secondary={`${freeTpgml(parsed.freeTnmolL).toFixed(0)} pg/mL · ${parsed.freeTpct.toFixed(
+                  2,
+                )}% of total`}
+              />
+              <Result
+                label="Bioavailable testosterone"
+                primary={`${parsed.bioTngdl.toFixed(0)} ng/dL`}
+                secondary={`${parsed.bioTnmolL.toFixed(1)} nmol/L · ${parsed.bioTpct.toFixed(
+                  1,
+                )}% of total`}
+              />
+            </div>
+          ) : (
+            <p className="mt-6 text-sm text-ink-muted">
+              Enter total testosterone, SHBG, and albumin to see calculated values.
+            </p>
+          )}
+        </div>
 
         <div className="mt-8 space-y-3 text-sm text-ink-soft">
           <h2 className="font-serif text-lg font-semibold text-ink">How to read this</h2>
@@ -167,51 +144,6 @@ export function BioavailableT() {
         </p>
       </div>
     </Page>
-  )
-}
-
-function Field({
-  label,
-  hint,
-  children,
-}: {
-  label: string
-  hint?: string
-  children: React.ReactNode
-}) {
-  return (
-    <label className="block text-sm">
-      <span className="mb-1 block font-medium text-ink">{label}</span>
-      {children}
-      {hint && <span className="mt-1 block text-xs text-ink-muted">{hint}</span>}
-    </label>
-  )
-}
-
-function UnitToggle({
-  value,
-  onChange,
-  options,
-}: {
-  value: string
-  onChange: (v: string) => void
-  options: [string, string][]
-}) {
-  return (
-    <div className="flex flex-none overflow-hidden rounded-lg border border-line">
-      {options.map(([v, label]) => (
-        <button
-          key={v}
-          type="button"
-          onClick={() => onChange(v)}
-          className={`whitespace-nowrap px-2.5 py-2 text-xs font-medium ${
-            value === v ? 'bg-brand text-surface' : 'bg-surface text-ink-soft'
-          }`}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
   )
 }
 

@@ -93,6 +93,7 @@ test('calculator swaps seller, total, fee disclosure and restrictions together',
     await expect(current.locator('a[data-offer]')).toHaveAttribute('href', offerUrl(offer, 'cost'))
     await expect(current.locator('.availability')).toContainText(offer.states?.regions.join(', ') ?? '—')
     if (offer.mandatoryFees === null) await expect(current).not.toContainText('$')
+    await expect(page.locator('#unknown-total')).toBeVisible({ visible: displayTotal(offer) === 'unknown' })
   }
 })
 
@@ -107,6 +108,7 @@ test('custom quote keeps blank fees unknown and validates cents without requests
   await page.fill('#base', '38.10')
   const total = page.locator('output')
   await expect(total).toHaveText('unknown')
+  await expect(page.locator('#unknown-total a')).toHaveAttribute('href', /results-worksheet/)
   for (const [value, expected] of [
     ['0', '$38.10'],
     ['.20', '$38.30'],
@@ -117,6 +119,7 @@ test('custom quote keeps blank fees unknown and validates cents without requests
   ] as const) {
     await page.fill('#fees', value)
     await expect(total).toHaveText(expected)
+    await expect(page.locator('#unknown-total')).toBeVisible({ visible: expected === 'unknown' })
   }
   expect(requests).toEqual([])
 })

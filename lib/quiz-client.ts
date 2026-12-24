@@ -18,6 +18,7 @@ const back = form.querySelector<HTMLButtonElement>('#back')!
 const next = form.querySelector<HTMLButtonElement>('[type=submit]')!
 const error = form.querySelector<HTMLElement>('[role=alert]')!
 const none = form.querySelector<HTMLElement>('#none')!
+const unpriced = form.querySelector<HTMLElement>('#unpriced')!
 const start = () => document.dispatchEvent(new Event('quiz_start'))
 document.querySelector('.quiz-start')!.addEventListener('click', start)
 questions[0]!.addEventListener('change', start)
@@ -40,6 +41,7 @@ function render(focus = true) {
   email.disabled = !result
   email.parentElement!.hidden = !result
   none.hidden = !done || !!result
+  unpriced.hidden = candidates.find((p) => p.id === result)?.priced !== false
   back.hidden = !step
   next.hidden = !none.hidden
   next.textContent = done ? 'Open my panel →' : step === 4 ? 'Find my match →' : 'Next →'

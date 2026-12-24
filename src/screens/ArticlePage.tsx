@@ -6,6 +6,7 @@ import { SOURCES } from '../data/sources'
 import { GradeBadge } from '../components/GradeBadge'
 import { GRADE_META } from '../data/types'
 import { ArticleBody } from '../components/ArticleBody'
+import { SourceList } from '../components/SourceList'
 import { MedicalDisclaimer } from '../components/Disclosure'
 import { ARTICLES_BY_SLUG } from '../data/articles'
 import { MARKERS_BY_ID } from '../data/markers'
@@ -158,19 +159,7 @@ function ArticleContent({ article }: { article: (typeof ARTICLES_BY_SLUG)[string
 
         <ArticleBody blocks={article.body} sourceIds={sourceIds} />
 
-        <section id="sources" aria-labelledby="sources-heading" className="mt-10 scroll-mt-24 border-t border-line pt-6">
-          <h2 id="sources-heading" className="font-serif text-2xl font-semibold text-ink">Sources</h2>
-          <ol className="mt-4 list-decimal space-y-4 pl-5 text-sm text-ink-soft">
-            {sourceIds.map((id) => (
-              <li key={id} id={`source-${id}`} className="scroll-mt-24 pl-1">
-                <span className="block text-ink-muted">{SOURCES[id].publisher}</span>
-                <a href={SOURCES[id].url} className="font-medium text-brand-dark underline underline-offset-4">
-                  {SOURCES[id].title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <SourceList ids={sourceIds} />
 
         {related.length > 0 && (
           <section className="mt-12">

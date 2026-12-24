@@ -152,7 +152,7 @@ function previewFromSeed(seed: HomePanelSeed): HomePanelPreview {
     priceNote:
       panel.requiredFeeUsd && panel.requiredFeeUsd > 0
         ? `Includes $${panel.requiredFeeUsd} required fee`
-        : panel.priceNote ?? 'Required fees as listed by the seller',
+        : panel.priceNote ?? (panel.requiredFeeUsd === null ? 'Required fees unconfirmed' : 'Required fees included'),
     lastChecked: seed.lastChecked,
     listingUrl: panel.sourceUrl,
     affiliate: panel.affiliate,
@@ -210,22 +210,4 @@ export const CHECKLIST_OFFER = {
     'List medicines and supplements, including biotin, before the draw.',
     'Keep the full report, units, and the lab’s own reference interval with your questions.',
   ],
-} as const
-
-export const GENETIC_TESTING_PAGE = {
-  title: 'Genetic testing reports',
-  description:
-    'What direct-to-consumer genetic reports typically list, why MTHFR needs clinical context, and where to read a public MedlinePlus overview.',
-  lead: 'A consumer genetic report usually names genes and variants. It does not diagnose a condition, and it is not a substitute for a clinician who knows your history.',
-  covers: [
-    'Which genes or variants the laboratory chose to report.',
-    'The laboratory’s own wording for a result, which can differ from another company’s report.',
-    'Limits of the test, including variants the assay may not detect.',
-  ],
-  mthfr:
-    'MTHFR is a common example. A report may name the gene or a variant such as C677T. That label is not a diagnosis. Interpretation depends on the specific variant, other findings, and clinical context.',
-  medlinePlus: {
-    href: 'https://medlineplus.gov/genetics/understanding/testing/genetictesting/',
-    label: 'MedlinePlus overview of genetic testing',
-  },
 } as const

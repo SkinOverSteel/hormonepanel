@@ -212,8 +212,8 @@ export function Home() {
                 sizes={TOPIC_SIZES} wide
               />
               <h3 className="mt-5 text-2xl font-semibold">Genetic testing</h3>
-              <p className="mt-2 flex-1 text-ink-soft">Learn what genetic tests look for and what their results can tell you.</p>
-              <Link to="/genetic-testing" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Read the genetic testing overview</Link>
+              <p className="mt-2 flex-1 text-ink-soft">See what consumer reports list, what they can miss, and how to read one beside hormone results.</p>
+              <Link to="/genetic-testing" className="mt-4 self-start font-semibold text-brand-dark underline underline-offset-4">Read the genetic report guide</Link>
             </Card>
           </div>
         </section>

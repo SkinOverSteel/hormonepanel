@@ -9,6 +9,9 @@ import { recommend } from '../lib/quiz'
 import { bundleCandidates } from '../lib/quiz-candidates'
 import { selection, selectionPaths } from '../lib/selection'
 import { listGuides } from '../lib/guides'
+import { CONCERNS } from '../src/data/concerns'
+import { analyzePanelForConcern } from '../src/lib/completeness'
+import { panelPriceLabel, panelTotalUsd } from '../src/lib/panelPrice'
 
 describe('fee completeness', () => {
   it('requires a verification note and date, or an explicit unknown fee', () => {
@@ -121,5 +124,46 @@ describe('incomplete-fee catalog and quiz behavior', () => {
     expect(recommend([incomplete, completeSame], ['a', 'b', 'any', 'any', 'any'])).toBe('same')
     expect(recommend([incomplete, completeSame], ['a', 'b', 'any', 'known', 'any'])).toBe('same')
     expect(recommend([incomplete], ['a', 'b', 'any', 'known', 'any'])).toBeUndefined()
+  })
+})
+
+describe('incomplete totals across every listing', () => {
+  const unknown = catalogListings.filter((row) => row.requiredFeeUsd === null || row.priceUsd === null)
+
+  it('never lets a confirmed-price answer reach a listing with an unknown total', () => {
+    const items = bundleCandidates()
+    const unpriced = new Set(unknown.map((row) => row.id))
+    for (const item of items) expect(item.priced, item.id).toBe(!unpriced.has(item.id))
+    const markers = [...new Set(items.flatMap((item) => item.markers))]
+    for (const core of markers) {
+      for (const extra of ['any', ...markers.filter((id) => id !== core)]) {
+        for (const method of ['any', 'lab', 'home']) {
+          const match = recommend(items, [core, extra, method, 'known', 'any'], true)
+          if (match) expect(unpriced.has(match), [core, extra, method, match].join()).toBe(false)
+        }
+      }
+    }
+  })
+
+  it('ranks an unknown total behind an equal match with a known one, whatever the catalog order', () => {
+    const known = { id: 'known', markers: ['a', 'b'], priced: true, home: true, excluded: [] }
+    const missing = { ...known, id: 'missing', priced: false }
+    for (const items of [[known, missing], [missing, known]])
+      expect(recommend(items, ['a', 'b', 'any', 'any', 'any'])).toBe('known')
+  })
+
+  it('gives the quiz no field that carries seller compensation or a partial price', () => {
+    for (const item of bundleCandidates())
+      expect(Object.keys(item).sort()).toEqual(['excluded', 'home', 'id', 'markers', 'priced', 'travel'])
+  })
+
+  it('omits every derived cost on the live site and says the total is unknown', () => {
+    expect(unknown.length).toBeGreaterThan(0)
+    for (const row of unknown) {
+      expect(panelTotalUsd(row), row.id).toBeNull()
+      expect(panelPriceLabel(row), row.id).toMatch(/^Total unknown · \$\d+ list price, required fees unconfirmed$/)
+      for (const concern of CONCERNS)
+        expect(analyzePanelForConcern(row, concern).costPerRelevantMarker, row.id).toBeNull()
+    }
   })
 })

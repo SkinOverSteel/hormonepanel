@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Page, Callout } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
+import { PrivacyNote, TOOL_BUTTON } from '../../components/ToolFields'
 import { MARKERS, markerName } from '../../data/markers'
 import { CONCERNS_BY_ID } from '../../data/concerns'
 import { useSeo } from '../../lib/seo'
@@ -95,7 +96,11 @@ export function ResultsWorksheet() {
   const addRow = () => setRows((r) => [...r, emptyWorksheetRow('shbg')])
   const update = (i: number, patch: Partial<WorksheetRow>) =>
     setRows((r) => r.map((row, j) => (j === i ? { ...row, ...patch } : row)))
-  const remove = (i: number) => setRows((r) => r.filter((_, j) => j !== i))
+  const addButton = useRef<HTMLButtonElement>(null)
+  const remove = (i: number) => {
+    setRows((r) => r.filter((_, j) => j !== i))
+    addButton.current?.focus()
+  }
 
   const filled = useMemo(() => rows.filter((r) => r.value.trim() !== ''), [rows])
 
@@ -136,9 +141,13 @@ export function ResultsWorksheet() {
           is a focused conversation — not a diagnosis you make yourself.
         </p>
 
+        <PrivacyNote>
+          Entries clear when you close or reload the page, unless you save a draft in this browser.
+        </PrivacyNote>
+
         <div className="print:hidden">
           <Callout tone="key">
-            <label className="flex min-h-10 items-center gap-2 font-medium">
+            <label className="flex min-h-11 items-center gap-2 font-medium">
               <input
                 type="checkbox"
                 checked={remember}
@@ -149,7 +158,7 @@ export function ResultsWorksheet() {
               Save a draft in this browser
             </label>
             <p id="worksheet-storage-note" className="mt-1">
-              Your entries stay on this device. Turn saving off to remove the saved copy while you
+              A saved draft stays on this device. Turn saving off to remove the saved copy while you
               continue working. Anyone using this browser profile may be able to see a saved draft.
             </p>
             {storageError && <p role="status" className="mt-2 font-semibold">{storageError}</p>}
@@ -178,7 +187,7 @@ export function ResultsWorksheet() {
                       unitOther: '',
                       unitNeedsConfirm: false,
                     })}
-                    className="w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                    className="w-full min-w-0 min-h-11 rounded-lg border border-line bg-paper px-3 py-2 text-base sm:text-sm"
                   >
                     {MARKERS.map((m) => (
                       <option key={m.id} value={m.id}>
@@ -192,7 +201,7 @@ export function ResultsWorksheet() {
                   <input
                     value={row.value}
                     onChange={(e) => update(i, { value: e.target.value })}
-                    className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                    className="w-full min-h-11 rounded-lg border border-line bg-paper px-3 py-2 text-base sm:text-sm"
                   />
                 </label>
                 <label className="min-w-32 flex-1 text-sm">
@@ -200,7 +209,7 @@ export function ResultsWorksheet() {
                   <select
                     value={row.unitNeedsConfirm ? '' : row.unit}
                     onChange={(e) => update(i, { unit: e.target.value, unitNeedsConfirm: false })}
-                    className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                    className="w-full min-h-11 rounded-lg border border-line bg-paper px-3 py-2 text-base sm:text-sm"
                   >
                     <option value="">Match your lab report</option>
                     {units.map((unit) => (
@@ -215,7 +224,7 @@ export function ResultsWorksheet() {
                     <input
                       value={row.unitOther}
                       onChange={(e) => update(i, { unitOther: e.target.value })}
-                      className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                      className="w-full min-h-11 rounded-lg border border-line bg-paper px-3 py-2 text-base sm:text-sm"
                     />
                   </label>
                 )}
@@ -224,7 +233,7 @@ export function ResultsWorksheet() {
                   <input
                     value={row.range}
                     onChange={(e) => update(i, { range: e.target.value })}
-                    className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                    className="w-full min-h-11 rounded-lg border border-line bg-paper px-3 py-2 text-base sm:text-sm"
                   />
                 </label>
                 <label className="text-sm">
@@ -232,7 +241,7 @@ export function ResultsWorksheet() {
                   <select
                     value={row.flag}
                     onChange={(e) => update(i, { flag: e.target.value as WorksheetRow['flag'] })}
-                    className="rounded-lg border border-line bg-paper px-2 py-2 text-sm"
+                    className="min-h-11 rounded-lg border border-line bg-paper px-2 py-2 text-base sm:text-sm"
                   >
                     <option value="">flag…</option>
                     <option value="low">Low</option>
@@ -241,9 +250,10 @@ export function ResultsWorksheet() {
                   </select>
                 </label>
                 <button
+                  type="button"
                   onClick={() => remove(i)}
-                  className="rounded-lg border border-line px-2 py-2 text-sm text-ink-muted hover:text-garnet-dark"
-                  aria-label="Remove row"
+                  className="min-h-11 min-w-11 rounded-lg border border-line px-2 py-2 text-sm text-ink-muted hover:text-garnet-dark"
+                  aria-label={`Remove ${markerName(row.markerId)}, row ${i + 1}`}
                 >
                   ✕
                 </button>
@@ -256,8 +266,10 @@ export function ResultsWorksheet() {
             })}
           </div>
           <button
+            ref={addButton}
+            type="button"
             onClick={addRow}
-            className="mt-3 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-brand-dark hover:border-brand-light"
+            className={`mt-3 ${TOOL_BUTTON}`}
           >
             + Add a marker
           </button>
@@ -286,8 +298,9 @@ export function ResultsWorksheet() {
 
         <div className="mt-8 flex flex-wrap gap-3 print:hidden">
           <button
+            type="button"
             onClick={() => window.print()}
-            className="rounded-lg bg-brand px-4 py-2 font-medium text-surface hover:bg-brand-dark"
+            className="min-h-11 rounded-lg bg-brand px-4 py-2 font-medium text-surface hover:bg-brand-dark"
           >
             Print / save as PDF
           </button>
@@ -305,12 +318,19 @@ export function ResultsWorksheet() {
             <p className="mt-1 text-sm text-ink-muted">No results entered yet.</p>
           ) : (
             <table className="mt-2 w-full table-fixed text-sm wrap-anywhere">
+              <thead>
+                <tr className="border-b border-line text-left text-ink-muted">
+                  <th scope="col" className="py-1.5 pr-3 font-medium">Marker</th>
+                  <th scope="col" className="py-1.5 pr-3 font-medium">Result</th>
+                  <th scope="col" className="py-1.5 font-medium">Flag you entered</th>
+                </tr>
+              </thead>
               <tbody>
                 {filled.map((r, i) => {
                   const m = MARKERS.find((x) => x.id === r.markerId)
                   return (
-                    <tr key={i} className="border-b border-line last:border-0">
-                      <td className="py-1.5 pr-3 font-medium text-ink">{m?.name}</td>
+                    <tr key={i} className="break-inside-avoid border-b border-line last:border-0">
+                      <th scope="row" className="py-1.5 pr-3 text-left font-medium text-ink">{m?.name}</th>
                       <td className="py-1.5 pr-3 text-ink-soft">{formatWorksheetResult(r)}</td>
                       <td className="py-1.5 text-ink-muted">{r.flag && r.flag !== 'ok' ? r.flag : ''}</td>
                     </tr>
@@ -352,7 +372,7 @@ function Textarea({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         rows={2}
-        className="w-full rounded-lg border border-line bg-paper px-3 py-2"
+        className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-base"
       />
     </label>
   )
