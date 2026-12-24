@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page, Callout, Card } from '../../components/ui'
 import { MedicalDisclaimer } from '../../components/Disclosure'
+import { PrivacyNote } from '../../components/ToolFields'
 import { GradeBadge } from '../../components/GradeBadge'
 import { MARKERS, MARKERS_BY_ID } from '../../data/markers'
 import { CONCERNS, CONCERNS_BY_ID } from '../../data/concerns'
@@ -49,7 +50,7 @@ export function PanelCompleteness() {
   return (
     <Page className="max-w-none">
       <div className="mx-auto max-w-4xl">
-        <Link to="/tools" className="text-sm font-medium text-brand-dark hover:underline">
+        <Link to="/tools" className="text-sm font-medium text-brand-dark hover:underline print:hidden">
           ← Tools
         </Link>
         <h1 className="mt-4 text-3xl font-semibold text-ink md:text-4xl">Panel completeness checker</h1>
@@ -58,6 +59,8 @@ export function PanelCompleteness() {
           what&apos;s missing for that concern, and where a panel is padded with markers that rarely
           change the answer.
         </p>
+
+        <PrivacyNote />
 
         <Callout tone="key">
           "Complete" here is opinionated and documented, not a clinical standard — it reflects a
@@ -78,7 +81,7 @@ export function PanelCompleteness() {
                 onChange={(e) => {
                   setConcernId(e.target.value)
                 }}
-                className="w-full rounded-lg border border-line bg-surface px-3 py-2"
+                className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base"
               >
                 {CONCERNS.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -99,7 +102,7 @@ export function PanelCompleteness() {
                   const found = PANELS.find((p) => p.id === nextId)
                   setSelected(found ? new Set(found.markers) : new Set())
                 }}
-                className="w-full rounded-lg border border-line bg-surface px-3 py-2"
+                className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base"
               >
                 <option value="">Custom marker selection</option>
                 {PANELS.map((p) => (
@@ -111,8 +114,8 @@ export function PanelCompleteness() {
             </label>
 
             <div className="mt-5">
-              <p className="mb-2 text-sm font-medium text-ink">Markers in the panel</p>
-              <div className="max-h-88 space-y-1.5 overflow-y-auto rounded-lg border border-line bg-surface p-3">
+              <p id="panel-markers" className="mb-2 text-sm font-medium text-ink">Markers in the panel</p>
+              <div role="group" aria-labelledby="panel-markers" className="max-h-88 overflow-y-auto rounded-lg print:max-h-none border border-line bg-surface p-3">
                 {relevantMarkers.map((m) => {
                   const role = concern.coreMarkers.includes(m.id)
                     ? 'core'
@@ -122,7 +125,7 @@ export function PanelCompleteness() {
                   return (
                     <label
                       key={m.id}
-                      className="flex cursor-pointer items-center gap-2 rounded-sm px-1 py-1 text-sm hover:bg-paper"
+                      className="flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-1 py-1 text-sm print:min-h-0 hover:bg-paper"
                     >
                       <input
                         type="checkbox"
@@ -159,7 +162,7 @@ export function PanelCompleteness() {
               </div>
             ) : (
               <>
-                <div className="flex items-center justify-between">
+                <div role="status" className="flex items-center justify-between">
                   <p className="font-serif text-lg font-semibold text-ink">Coverage for this concern</p>
                   <span className="font-serif text-2xl font-semibold text-brand-dark">
                     {analysis.coverage}%
@@ -211,14 +214,14 @@ export function PanelCompleteness() {
                 )}
               </>
             )}
-            <div className="mt-6 border-t border-line pt-4">
+            <div className="mt-6 border-t border-line pt-4 print:hidden">
               <Link
                 to={`/tools/results-worksheet#${new URLSearchParams({
                   concern: concernId,
                   ...(analysis.coreMissing.length ? { missing: analysis.coreMissing.join(',') } : {}),
                   ...(selected.size ? { have: Array.from(selected).join(',') } : {}),
                 }).toString()}`}
-                className="inline-flex min-h-10 items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
+                className="inline-flex min-h-11 items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
               >
                 Take this to your Results Worksheet →
               </Link>
