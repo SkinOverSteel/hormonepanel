@@ -6,6 +6,7 @@ import { Page, PageHeader, Callout } from '../components/ui'
 import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
 import { CONCERNS } from '../data/concerns'
+import { panelMatchesConcern } from '../data/concernPanels'
 import { markerName } from '../data/markers'
 import { assessAssay } from '../lib/assay'
 import { analyzePanelForConcern } from '../lib/completeness'
@@ -275,7 +276,7 @@ export function Compare() {
   })
 
   const rows = PANELS.filter((p) => {
-    if (concern !== 'all' && !p.marketedFor.includes(concern)) return false
+    if (!panelMatchesConcern(p, concern)) return false
     if (collection === 'lab' && !p.collection.includes('lab')) return false
     if (collection === 'finger-stick' && !p.collection.includes('finger-stick')) return false
     if (collection === 'saliva' && !p.collection.includes('saliva')) return false

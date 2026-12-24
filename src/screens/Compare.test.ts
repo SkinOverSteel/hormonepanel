@@ -70,4 +70,14 @@ describe('comparison links', () => {
     expect(html).toContain('/ relevant marker')
     expect(html).toContain('Missing for')
   })
+
+  it('filters by the shared men’s testosterone mapping', () => {
+    const html = renderComparison('concern=low-t-men')
+    expect(html).toContain('7 panels')
+    expect(html).toContain('Comprehensive Testosterone Test')
+    expect(html).toContain('Base Lab Panel (male)')
+    expect(html).not.toContain('Women&#x27;s Health Test')
+    expect(html).not.toContain('Menopause Test')
+    expect(html).not.toContain('Fasting Glucose Test')
+  })
 })
