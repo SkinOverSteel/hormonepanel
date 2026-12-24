@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { isCatalogMarker } from '../data/catalogMarkers'
 import { MARKERS } from '../data/glossary'
 import { panels } from '../data/panels'
 import { reviewers } from '../data/reviewers'
@@ -11,7 +12,7 @@ export const catalogPaths = [
   'tests',
   'panels',
   'cost',
-  ...MARKERS.map((m) => 'tests/' + m.id),
+  ...MARKERS.filter((m) => isCatalogMarker(m.id)).map((m) => 'tests/' + m.id),
   ...bundles.map((p) => 'panels/' + p.id),
 ]
 

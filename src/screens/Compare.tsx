@@ -6,7 +6,9 @@ import { Page, PageHeader, Callout } from '../components/ui'
 import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
 import { CONCERNS } from '../data/concerns'
+import { panelMatchesConcern } from '../data/concernPanels'
 import { markerName } from '../data/markers'
+import { mappedMarkerSummary } from '../lib/markerCoverage'
 import { assessAssay } from '../lib/assay'
 import { analyzePanelForConcern } from '../lib/completeness'
 import { AssayBadge } from '../components/AssayBadge'
@@ -275,7 +277,7 @@ export function Compare() {
   })
 
   const rows = PANELS.filter((p) => {
-    if (concern !== 'all' && !p.marketedFor.includes(concern)) return false
+    if (!panelMatchesConcern(p, concern)) return false
     if (collection === 'lab' && !p.collection.includes('lab')) return false
     if (collection === 'finger-stick' && !p.collection.includes('finger-stick')) return false
     if (collection === 'saliva' && !p.collection.includes('saliva')) return false
@@ -465,6 +467,9 @@ export function Compare() {
                 </div>
               )}
               <h3 className="mt-4 text-sm font-semibold text-ink">Markers covered here</h3>
+              {mappedMarkerSummary(p) && (
+                <p className="mt-1 text-sm text-ink-muted">{mappedMarkerSummary(p)}</p>
+              )}
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {p.markers.map((marker) => (
                   <li key={marker} className="rounded-sm border border-line px-2 py-1 text-sm text-ink-soft">

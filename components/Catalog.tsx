@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, ArrowLeft, FlaskConical, Clock3, ReceiptText } from 'lucide-react'
+import { isCatalogMarker } from '../data/catalogMarkers'
 import { MARKERS, MARKERS_BY_ID } from '../data/glossary'
 import { catalogListings as listings } from '../data/listings'
 import { getPanel, panels, type Panel } from '../data/panels'
@@ -132,7 +133,7 @@ function MarkerDirectory() {
         {Object.entries(groups).map(([key, name]) => (
           <div key={key}>
             <h3>{name}</h3>
-            {MARKERS.filter((m) => m.group === key).map((m) => (
+            {MARKERS.filter((m) => m.group === key && isCatalogMarker(m.id)).map((m) => (
               <a key={m.id} href={'/tests/' + m.id}>
                 {m.name}
                 <ArrowRight aria-hidden size={16} />
@@ -161,15 +162,22 @@ function PanelContents({ id }: { id: string }) {
         <ul>
           {panel.markerIds.map((key) => {
             const marker = MARKERS_BY_ID[key]!
+            const body = (
+              <span>
+                <b>{marker.name}</b>
+                <small>{marker.measures || 'Guide pending review.'}</small>
+              </span>
+            )
             return (
               <li key={key}>
-                <a href={'/tests/' + key}>
-                  <span>
-                    <b>{marker.name}</b>
-                    <small>{marker.measures}</small>
-                  </span>
-                  <ArrowRight size={17} aria-hidden />
-                </a>
+                {isCatalogMarker(key) ? (
+                  <a href={'/tests/' + key}>
+                    {body}
+                    <ArrowRight size={17} aria-hidden />
+                  </a>
+                ) : (
+                  body
+                )}
               </li>
             )
           })}

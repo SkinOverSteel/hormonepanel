@@ -20,7 +20,7 @@ export const GRADE_META: Record<EvidenceGrade, GradeMeta> = {
     grade: 'A',
     label: 'Strong',
     blurb:
-      'Consistent, high-quality evidence and broad clinical-guideline agreement. Safe to rely on.',
+      'Consistent, high-quality evidence and broad clinical-guideline agreement. Well supported for most people. Your situation may differ.',
   },
   B: {
     grade: 'B',
@@ -55,7 +55,7 @@ export interface Marker {
   why: string
   // Honest note on interpretation pitfalls.
   caveat: string
-  grade: EvidenceGrade
+  grade?: EvidenceGrade
   // Rough relevance so the completeness checker can reason about panels.
   relevantFor: Sex
   // Grouping for display.
@@ -111,6 +111,9 @@ export interface Panel {
   // Assay methods where the seller discloses them (drives the assay-quality signal).
   assay?: AssayInfo
   notes?: string
+  // Seller-published marker count when the listing states one. Use a number, or
+  // a label such as "80+" when the seller publishes an open-ended count.
+  publishedMarkerCount?: number | string
 }
 
 export interface ConcernProfile {

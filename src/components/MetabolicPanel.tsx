@@ -40,7 +40,7 @@ export function MetabolicPanelCard({ panel }: { panel: PanelDef }) {
                 <p className="mt-0.5 text-xs text-ink-muted">Typical: {m.typicalRange}</p>
               )}
             </div>
-            <GradeBadge grade={m.grade} withLabel={false} />
+            {m.grade && <GradeBadge grade={m.grade} withLabel={false} />}
           </li>
         ))}
       </ul>

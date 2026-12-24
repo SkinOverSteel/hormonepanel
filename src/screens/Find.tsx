@@ -5,42 +5,20 @@ import { Page, PageHeader, Callout, Card } from '../components/ui'
 import { AffiliateDisclosure } from '../components/Disclosure'
 import { PANELS, DATA_IS_PLACEHOLDER } from '../data/panels'
 import { CONCERNS, CONCERNS_BY_ID } from '../data/concerns'
-import { panelTotalUsd } from '../lib/panelPrice'
+import { panelsForConcern } from '../data/concernPanels'
 import { assessAssay } from '../lib/assay'
 import { analyzePanelForConcern } from '../lib/completeness'
 import { AssayBadge } from '../components/AssayBadge'
 import { useSeo } from '../lib/seo'
-
-// Transparency score is derived from published, checkable criteria only —
-// never from affiliate payout. Each point is something a buyer can verify.
-function transparencyScore(p: (typeof PANELS)[number]): { score: number; reasons: string[] } {
-  const reasons: string[] = []
-  let score = 0
-  if (p.cliaLab) {
-    score += 2
-    reasons.push('Runs in a CLIA-certified lab')
-  }
-  if (panelTotalUsd(p) !== null) {
-    score += 1
-    reasons.push('Regular price and required testing fees confirmed')
-  }
-  if (p.physicianReview) {
-    score += 1
-    reasons.push('Includes physician review')
-  }
-  if (p.markers.length >= 5) {
-    score += 1
-    reasons.push('Discloses a detailed marker list')
-  }
-  if (p.hsaFsaEligible !== 'varies') {
-    score += 1
-    reasons.push('Clear HSA/FSA eligibility')
-  }
-  return { score, reasons }
-}
+import {
+  compareTransparencyTies,
+  formatTransparencyScore,
+  transparencyScore,
+} from '../lib/transparency'
+import { mappedMarkerSummary } from '../lib/markerCoverage'
 
 export function Find() {
-  const [concernId, setConcernId] = useState<string>(CONCERNS[0].id)
+  const [concernId, setConcernId] = useState<string>('all')
   const [sortBy, setSortBy] = useState<'transparency' | 'completeness' | 'cost'>('transparency')
 
   useSeo({
@@ -49,32 +27,33 @@ export function Find() {
       'Directory of hormone testing options ranked by verifiable transparency criteria: CLIA accreditation, upfront pricing, and disclosed markers.',
     path: '/find',
   })
-  const activeConcern = CONCERNS_BY_ID[concernId] ?? CONCERNS[0]
-  const canScore = activeConcern.coreMarkers.length > 0
+  const activeConcern = concernId === 'all' ? undefined : CONCERNS_BY_ID[concernId]
+  const canScore = Boolean(activeConcern && activeConcern.coreMarkers.length > 0)
   const effectiveSort = canScore ? sortBy : 'transparency'
   const ranked = useMemo(() => {
-    return [...PANELS]
+    const concernForSort = activeConcern ?? CONCERNS[0]
+    return panelsForConcern(PANELS, concernId)
       .map((p) => ({
         panel: p,
         ...transparencyScore(p),
-        concernAnalysis: analyzePanelForConcern(p, activeConcern),
+        concernAnalysis: analyzePanelForConcern(p, concernForSort),
       }))
       .sort((a, b) => {
         if (effectiveSort === 'completeness') {
           return (
             b.concernAnalysis.coverage - a.concernAnalysis.coverage ||
             b.score - a.score ||
-            PROVIDERS[a.panel.providerId].name.localeCompare(PROVIDERS[b.panel.providerId].name)
+            compareTransparencyTies(a.panel, b.panel)
           )
         }
         if (effectiveSort === 'cost') {
           const ca = a.concernAnalysis.costPerRelevantMarker ?? Number.POSITIVE_INFINITY
           const cb = b.concernAnalysis.costPerRelevantMarker ?? Number.POSITIVE_INFINITY
-          return ca - cb || b.score - a.score || PROVIDERS[a.panel.providerId].name.localeCompare(PROVIDERS[b.panel.providerId].name)
+          return ca - cb || b.score - a.score || compareTransparencyTies(a.panel, b.panel)
         }
-        return b.score - a.score || PROVIDERS[a.panel.providerId].name.localeCompare(PROVIDERS[b.panel.providerId].name)
+        return b.score - a.score || compareTransparencyTies(a.panel, b.panel)
       })
-  }, [activeConcern, effectiveSort])
+  }, [activeConcern, concernId, effectiveSort])
 
   return (
     <Page>
@@ -85,9 +64,10 @@ export function Find() {
       />
 
       <Callout tone="key">
-        How the order works: each option earns points only for things you can verify yourself (CLIA
-        lab, published price, disclosed markers, stated HSA/FSA eligibility, physician review).
-        Affiliate status is shown but contributes <strong>zero</strong> to the ranking.{' '}
+        How the order works: each option earns one point for each thing you can verify yourself (CLIA
+        lab, published price, disclosed markers, stated HSA/FSA eligibility, physician review), for a
+        maximum of 5. Ties break alphabetically by seller, then by panel name. Affiliate status is
+        shown but contributes <strong>zero</strong> to the ranking.{' '}
         <Link to="/methodology#ranking" className="underline">
           Full ranking criteria
         </Link>
@@ -115,6 +95,7 @@ export function Find() {
             onChange={(e) => setConcernId(e.target.value)}
             className="w-full max-w-full rounded-xl border border-line bg-surface px-3 py-2"
           >
+            <option value="all">All concerns</option>
             {CONCERNS.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.label}
@@ -137,10 +118,23 @@ export function Find() {
         </label>
       </div>
 
-      {!canScore && <p className="mt-3 text-sm text-ink-soft">{activeConcern.description}</p>}
+      {activeConcern && !canScore && (
+        <p className="mt-3 text-sm text-ink-soft">{activeConcern.description}</p>
+      )}
 
+      <p className="mt-4 text-sm text-ink-muted" role="status">
+        {ranked.length === 1 ? '1 panel' : `${ranked.length} panels`}
+        {activeConcern ? ` for ${activeConcern.label}` : ''}
+      </p>
+
+      {ranked.length === 0 ? (
+        <p className="mt-4 rounded-xl border border-line p-5 text-ink-muted">
+          No listed panels are mapped to this concern. Choose All concerns to see the full directory,
+          or pick another concern.
+        </p>
+      ) : (
       <div className="mt-6 space-y-4">
-        {ranked.map(({ panel, score, reasons }, idx) => (
+        {ranked.map(({ panel, score, max, checks }, idx) => (
           <Card as="article" key={panel.id} className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div className="flex min-w-0 gap-3 sm:gap-4">
               <div className="grid h-10 w-10 flex-none place-items-center rounded-full bg-brand-wash font-serif text-lg font-semibold text-brand-dark">
@@ -150,12 +144,15 @@ export function Find() {
                 <h2 className="font-serif text-lg font-semibold text-ink">{panel.name}</h2>
                 <p className="text-sm text-ink-muted">{PROVIDERS[panel.providerId].name} / {PROVIDERS[panel.providerId].domain}</p>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
-                  {reasons.map((r) => (
-                    <li key={r} className="flex items-center gap-1.5">
-                      <span className="text-brand-dark" aria-hidden>
-                        ✓
+                  {checks.map((check) => (
+                    <li key={check.id} className="flex items-center gap-1.5">
+                      <span className={check.met ? 'text-brand-dark' : 'text-ink-muted'} aria-hidden>
+                        {check.met ? '✓' : '–'}
                       </span>
-                      {r}
+                      <span>
+                        {check.label}
+                        <span className="sr-only">{check.met ? ' met' : ' not met'}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -180,13 +177,16 @@ export function Find() {
                     </div>
                   )
                 })()}
+                {mappedMarkerSummary(panel) && (
+                  <p className="mt-2 text-sm text-ink-muted">{mappedMarkerSummary(panel)}</p>
+                )}
                 {panel.notes && <p className="mt-2 max-w-xl text-sm text-ink-muted">{panel.notes}</p>}
               </div>
             </div>
             <div className="flex flex-none items-center gap-4 md:flex-col md:items-end">
               <div className="text-right">
-                <p className="font-serif text-2xl font-semibold text-ink">{score}</p>
-                <p className="text-xs text-ink-muted">transparency pts</p>
+                <p className="font-serif text-2xl font-semibold text-ink">{formatTransparencyScore(score, max)}</p>
+                <p className="text-xs text-ink-muted">transparency score</p>
               </div>
               <div className="text-right">
                 <a
@@ -207,6 +207,7 @@ export function Find() {
           </Card>
         ))}
       </div>
+      )}
 
       <div className="mt-8">
         <AffiliateDisclosure />

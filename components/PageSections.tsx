@@ -6,6 +6,7 @@ import { evaluate } from '@mdx-js/mdx'
 import * as runtime from 'react/jsx-runtime'
 import { homaContext, ranges, displayRange } from '../data/ranges'
 import type { ContentPage } from '../lib/content'
+import { isCatalogMarker } from '../data/catalogMarkers'
 import { sitePath } from '../lib/paths'
 
 function Ranges({ ids }: { ids: string[] }) {
@@ -32,7 +33,7 @@ function Ranges({ ids }: { ids: string[] }) {
               return (
                 <tr key={m.id + (m.source?.population ?? '')}>
                   <th scope="row">
-                    <a href={'/tests/' + m.id}>{m.name}</a>
+                    {isCatalogMarker(m.id) ? <a href={'/tests/' + m.id}>{m.name}</a> : m.name}
                     <small>{m.source?.population}</small>
                   </th>
                   <td>

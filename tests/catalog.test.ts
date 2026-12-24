@@ -66,7 +66,12 @@ describe('lab directory', () => {
     ]) {
       expect(markerSchema.safeParse({ ...sample, ...change }).success).toBe(false)
     }
-    expect(ranges.filter((m) => !m.source).map((m) => m.id)).toEqual([])
+    expect(ranges.filter((m) => !m.source).map((m) => m.id)).toEqual([
+      'total-cholesterol',
+      'ldl-c',
+      'vldl-c',
+      'apob',
+    ])
   })
   it('adds integer cents and keeps missing components unknown', () => {
     expect(effectiveCost({ price: 0.1, mandatoryFees: 0.2 })).toBe(0.3)

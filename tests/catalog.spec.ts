@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { catalogPaths, readCatalog, bundles } from '../lib/catalog'
 import { getOffer, offers, displayTotal, offerUrl } from '../data/offers'
 import { displayRange, ranges } from '../data/ranges'
-import { MARKERS } from '../data/glossary'
+import { CATALOG_MARKER_IDS, isCatalogMarker } from '../data/catalogMarkers'
 
 for (const path of catalogPaths) {
   test(path + ' has a mobile decision, attributable links and sourced intervals', async ({ page }) => {
@@ -65,10 +65,10 @@ for (const path of catalogPaths) {
       const links = await page
         .locator('.panel-inventory li a')
         .evaluateAll((links) => links.map((a) => a.getAttribute('href')))
-      expect(links).toEqual(bundle.markerIds.map((id) => '/tests/' + id))
+      expect(links).toEqual(bundle.markerIds.filter(isCatalogMarker).map((id) => '/tests/' + id))
       await expect(page.locator('aside dd').last()).toHaveText(displayTotal(getOffer(slug)))
     }
-    if (path === 'tests') await expect(page.locator('.marker-groups a')).toHaveCount(MARKERS.length)
+    if (path === 'tests') await expect(page.locator('.marker-groups a')).toHaveCount(CATALOG_MARKER_IDS.length)
   })
 }
 

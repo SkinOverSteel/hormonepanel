@@ -6,7 +6,15 @@ import { MARKERS, markerName } from '../../data/markers'
 import { CONCERNS_BY_ID } from '../../data/concerns'
 import { useSeo } from '../../lib/seo'
 
-import { parseWorksheetDraft, WORKSHEET_STORAGE_KEY, type WorksheetRow } from '../../lib/worksheetStorage'
+import {
+  emptyWorksheetRow,
+  formatWorksheetResult,
+  OTHER_UNIT,
+  parseWorksheetDraft,
+  reportingUnits,
+  WORKSHEET_STORAGE_KEY,
+  type WorksheetRow,
+} from '../../lib/worksheetStorage'
 
 function loadDraft() {
   try {
@@ -36,8 +44,8 @@ export function ResultsWorksheet() {
   const [storageError, setStorageError] = useState('')
   const [rows, setRows] = useState<WorksheetRow[]>(() => {
     if (initial?.rows) return initial.rows
-    if (haveIds.length > 0) return haveIds.map((markerId) => ({ markerId, value: '', flag: '' }))
-    return [{ markerId: 'total-t', value: '', flag: '' }]
+    if (haveIds.length > 0) return haveIds.map((markerId) => emptyWorksheetRow(markerId))
+    return [emptyWorksheetRow('total-t')]
   })
   const [symptoms, setSymptoms] = useState(initial?.symptoms ?? '')
   const [goal, setGoal] = useState(initial?.goal ?? (activeConcern ? `Evaluate ${activeConcern.label.toLowerCase()}` : ''))
@@ -84,7 +92,7 @@ export function ResultsWorksheet() {
     setRemember(checked)
   }
 
-  const addRow = () => setRows((r) => [...r, { markerId: 'shbg', value: '', flag: '' }])
+  const addRow = () => setRows((r) => [...r, emptyWorksheetRow('shbg')])
   const update = (i: number, patch: Partial<WorksheetRow>) =>
     setRows((r) => r.map((row, j) => (j === i ? { ...row, ...patch } : row)))
   const remove = (i: number) => setRows((r) => r.filter((_, j) => j !== i))
@@ -150,36 +158,88 @@ export function ResultsWorksheet() {
 
         <section className="mt-6 print:hidden">
           <h2 className="mb-2 font-serif text-lg font-semibold text-ink">1. Your results</h2>
-          <div className="space-y-2">
-            {rows.map((row, i) => (
-              <div key={i} className="flex flex-wrap items-center gap-2">
-                <select
-                  value={row.markerId}
-                  onChange={(e) => update(i, { markerId: e.target.value })}
-                  className="w-full min-w-0 sm:w-auto sm:flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm"
-                >
-                  {MARKERS.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.name} {m.units ? `(${m.units})` : ''}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  value={row.value}
-                  onChange={(e) => update(i, { value: e.target.value })}
-                  placeholder="value"
-                  className="w-28 rounded-lg border border-line bg-paper px-3 py-2 text-sm"
-                />
-                <select
-                  value={row.flag}
-                  onChange={(e) => update(i, { flag: e.target.value as WorksheetRow['flag'] })}
-                  className="rounded-lg border border-line bg-paper px-2 py-2 text-sm"
-                >
-                  <option value="">flag…</option>
-                  <option value="low">Low</option>
-                  <option value="ok">In range</option>
-                  <option value="high">High</option>
-                </select>
+          <p className="mb-3 text-sm text-ink-soft">
+            Match the unit and reference range to your lab report. This worksheet does not convert
+            units or decide whether a result is low, in range, or high.
+          </p>
+          <div className="space-y-3">
+            {rows.map((row, i) => {
+              const units = reportingUnits(row.markerId)
+              return (
+              <div key={i} className="rounded-xl border border-line bg-surface p-3">
+                <div className="flex flex-wrap items-end gap-2">
+                <label className="w-full min-w-0 text-sm sm:flex-1">
+                  <span className="mb-1 block font-medium text-ink">Marker</span>
+                  <select
+                    value={row.markerId}
+                    onChange={(e) => update(i, {
+                      markerId: e.target.value,
+                      unit: '',
+                      unitOther: '',
+                      unitNeedsConfirm: false,
+                    })}
+                    className="w-full min-w-0 rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                  >
+                    {MARKERS.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="w-28 text-sm">
+                  <span className="mb-1 block font-medium text-ink">Value</span>
+                  <input
+                    value={row.value}
+                    onChange={(e) => update(i, { value: e.target.value })}
+                    className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                  />
+                </label>
+                <label className="min-w-32 flex-1 text-sm">
+                  <span className="mb-1 block font-medium text-ink">Unit</span>
+                  <select
+                    value={row.unitNeedsConfirm ? '' : row.unit}
+                    onChange={(e) => update(i, { unit: e.target.value, unitNeedsConfirm: false })}
+                    className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                  >
+                    <option value="">Match your lab report</option>
+                    {units.map((unit) => (
+                      <option key={unit} value={unit}>{unit}</option>
+                    ))}
+                    <option value={OTHER_UNIT}>Other</option>
+                  </select>
+                </label>
+                {row.unit === OTHER_UNIT && !row.unitNeedsConfirm && (
+                  <label className="min-w-28 flex-1 text-sm">
+                    <span className="mb-1 block font-medium text-ink">Other unit</span>
+                    <input
+                      value={row.unitOther}
+                      onChange={(e) => update(i, { unitOther: e.target.value })}
+                      className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                    />
+                  </label>
+                )}
+                <label className="min-w-36 flex-1 text-sm">
+                  <span className="mb-1 block font-medium text-ink">Lab reference range (optional)</span>
+                  <input
+                    value={row.range}
+                    onChange={(e) => update(i, { range: e.target.value })}
+                    className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm"
+                  />
+                </label>
+                <label className="text-sm">
+                  <span className="mb-1 block font-medium text-ink">Flag</span>
+                  <select
+                    value={row.flag}
+                    onChange={(e) => update(i, { flag: e.target.value as WorksheetRow['flag'] })}
+                    className="rounded-lg border border-line bg-paper px-2 py-2 text-sm"
+                  >
+                    <option value="">flag…</option>
+                    <option value="low">Low</option>
+                    <option value="ok">In range</option>
+                    <option value="high">High</option>
+                  </select>
+                </label>
                 <button
                   onClick={() => remove(i)}
                   className="rounded-lg border border-line px-2 py-2 text-sm text-ink-muted hover:text-garnet-dark"
@@ -187,8 +247,13 @@ export function ResultsWorksheet() {
                 >
                   ✕
                 </button>
+                </div>
+                {row.unitNeedsConfirm && (
+                  <p className="mt-2 text-sm text-ink-muted">Unit: please confirm</p>
+                )}
               </div>
-            ))}
+              )
+            })}
           </div>
           <button
             onClick={addRow}
@@ -246,9 +311,7 @@ export function ResultsWorksheet() {
                   return (
                     <tr key={i} className="border-b border-line last:border-0">
                       <td className="py-1.5 pr-3 font-medium text-ink">{m?.name}</td>
-                      <td className="py-1.5 pr-3 text-ink-soft">
-                        {r.value} {m?.units ?? ''}
-                      </td>
+                      <td className="py-1.5 pr-3 text-ink-soft">{formatWorksheetResult(r)}</td>
                       <td className="py-1.5 text-ink-muted">{r.flag && r.flag !== 'ok' ? r.flag : ''}</td>
                     </tr>
                   )
