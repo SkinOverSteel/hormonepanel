@@ -106,10 +106,14 @@ test('out-of-state draws require a travel choice and never override a purchase e
   await page.click('#match [type=submit]')
   await expect(page).toHaveURL(/panels\/labcorp-comprehensive-t$/)
   await expect(page.locator('#decision .availability')).toContainText('Travel from HI, ME, ND')
-  await answer(page, ['estradiol', 'prolactin', 'lab', 'known', 'HI'])
+  // Only panels that cannot be sold to HI residents name both markers, so travel must not be offered.
+  await answer(page, ['total-t', 'psa', 'lab', 'known', 'HI'])
   await expect(page.locator('#none')).toBeVisible()
   await page.click('#back')
   await expect(travel).toBeHidden()
+  await page.selectOption('#q4', 'CA')
+  await page.click('#match [type=submit]')
+  await expect(page.locator('#email')).toBeVisible()
 })
 
 test('calculation input matches open a real two-test panel after the gate', async ({ page }) => {
