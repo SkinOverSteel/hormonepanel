@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { reviewers } from '../data/reviewers'
 import { catalogFrontmatter, reviewDate, splitContent } from './content'
 
-export const infoPages = ['about', 'reviewers', 'methodology', 'disclosures']
+export const infoPages = ['about', 'reviewers', 'methodology', 'disclosures', 'genetic-testing']
 export function sitePage(slug: string) {
   if (slug !== 'home' && !infoPages.includes(slug)) throw Error('Unknown site page')
   const file = slug === 'home' ? 'content/home/index.mdx' : 'content/site/' + slug + '.mdx'

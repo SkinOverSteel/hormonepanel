@@ -64,6 +64,56 @@ export const SOURCES = {
     title: 'Adrenal Fatigue',
     url: 'https://www.endocrine.org/patient-engagement/endocrine-library/adrenal-fatigue',
   },
+  'genetics-overview': {
+    publisher: 'MedlinePlus Genetics · U.S. National Library of Medicine',
+    title: 'What is genetic testing?',
+    url: 'https://medlineplus.gov/genetics/understanding/testing/genetictesting/',
+  },
+  'genetics-test-types': {
+    publisher: 'MedlinePlus Genetics · U.S. National Library of Medicine',
+    title: 'What are the different types of genetic tests?',
+    url: 'https://medlineplus.gov/genetics/understanding/testing/types/',
+  },
+  'genetics-results': {
+    publisher: 'MedlinePlus Genetics · U.S. National Library of Medicine',
+    title: 'What do the results of genetic tests mean?',
+    url: 'https://medlineplus.gov/genetics/understanding/testing/interpretingresults/',
+  },
+  'genetics-validity': {
+    publisher: 'MedlinePlus Genetics · U.S. National Library of Medicine',
+    title: 'How can I be sure a genetic test is valid and useful?',
+    url: 'https://medlineplus.gov/genetics/understanding/testing/validtest/',
+  },
+  'genetics-dtc': {
+    publisher: 'MedlinePlus Genetics · U.S. National Library of Medicine',
+    title: 'What is direct-to-consumer genetic testing?',
+    url: 'https://medlineplus.gov/genetics/understanding/dtcgenetictesting/directtoconsumer/',
+  },
+  'genetics-dtc-results': {
+    publisher: 'MedlinePlus Genetics · U.S. National Library of Medicine',
+    title: 'What do the results of direct-to-consumer genetic testing mean?',
+    url: 'https://medlineplus.gov/genetics/understanding/dtcgenetictesting/dtcresults/',
+  },
+  'genetics-dtc-pros-cons': {
+    publisher: 'MedlinePlus Genetics · U.S. National Library of Medicine',
+    title: 'What are the pros and cons of direct-to-consumer genetic testing?',
+    url: 'https://medlineplus.gov/genetics/understanding/dtcgenetictesting/dtcrisksbenefits/',
+  },
+  'genetics-dtc-know': {
+    publisher: 'MedlinePlus Genetics · U.S. National Library of Medicine',
+    title: 'What should I know before proceeding with direct-to-consumer genetic testing?',
+    url: 'https://medlineplus.gov/genetics/understanding/dtcgenetictesting/dtcknow/',
+  },
+  'genetics-mthfr': {
+    publisher: 'MedlinePlus Genetics · U.S. National Library of Medicine',
+    title: 'MTHFR gene',
+    url: 'https://medlineplus.gov/genetics/gene/mthfr/',
+  },
+  'fda-dtc': {
+    publisher: 'U.S. Food and Drug Administration',
+    title: 'Direct-to-Consumer Tests',
+    url: 'https://www.fda.gov/medical-devices/in-vitro-diagnostics/direct-consumer-tests',
+  },
 } as const
 
 export type SourceId = keyof typeof SOURCES

@@ -21,7 +21,7 @@ export default async function Info({ params }: Props) {
         heading={
           <div className="catalog-heading">
             <h1>
-              <span className="eyebrow">{year} editorial standards</span>
+              <span className="eyebrow">{year} {info === 'genetic-testing' ? 'report guide' : 'editorial standards'}</span>
               {page.data.heading}
             </h1>
           </div>

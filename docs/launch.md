@@ -52,3 +52,9 @@ For rollback, switch the proxy to the previous site, stop collection and preserv
 With the service's HP_EMAIL_DB, HP_METRICS_DB and approved HP_RETENTION_DAYS set, run `pnpm backup /absolute/private/path/new-snapshot`. The parent must already exist outside the repository with mode 0700 on encrypted storage. The command requires a new destination, copies each live database through SQLite's online backup API and checks the resulting tables and database integrity. The two stores are copied independently. Use only a completed snapshot with a successful exit status. Files are private, but SQLite does not encrypt them. Apply the approved backup expiration and deletion policy separately.
 
 To rehearse recovery, set HP_EMAIL_DB and HP_METRICS_DB for the command to the snapshot's email.sqlite and metrics.sqlite. Run the same command into a fresh private recovery directory. Keep the original service files intact. With collection stopped, reconcile erasures and retention on the recovered copy, verify aggregate totals and point the service at the recovered files. Check a restart with synthetic records on staging before repeating this procedure on a production volume.
+
+## Genetic report guide
+
+`/genetic-testing` has five modules with proposed grades: report contents (B), variants a test can miss (A), clinical context (A), MTHFR (C) and reading a report beside hormone results (C). The live page stays indexable, as before, and says that clinical review is pending. The same text is a noindex draft in `content/site/genetic-testing.mdx`, so it carries a clinical fingerprint.
+
+Ask the clinical reviewer to confirm each grade, the CLIA and MTHFR wording, and the grade C claim about combining a genetic report with hormone results. We found no guideline that covers the combination, and the page says so. The sources are MedlinePlus and FDA pages read on December 24, 2026. The CDC page on MTHFR refused automated access and is not cited.

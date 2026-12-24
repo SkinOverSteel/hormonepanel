@@ -74,6 +74,6 @@ Three local simulated mobile runs per route gave median performance 100, accessi
 
 ### Follow-up priorities
 
-1. Track signed-off pages against 55 and unresolved fee records against four. Reconfirm dates at the source and review current-year metadata before the calendar changes.
+1. Track signed-off pages against 57 and unresolved fee records against four. Reconfirm dates at the source and review current-year metadata before the calendar changes.
 2. Rehearse all 22 legacy paths on the proxy. Require zero lost URLs, broken fragments, draft leaks or sensitive request payloads. Test the five tools with synthetic data and confirm privacy and retention approvals.
 3. After launch, compare indexed canonical counts, non-branded clicks and CTR by query and landing page over matched 28-day windows. Prioritize improvements to existing answers where impressions are high and CTR is low. Track aggregate outbound clicks per 1,000 sessions separately from editorial ordering.
