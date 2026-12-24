@@ -19,7 +19,7 @@ const server = createServer((req, res) => {
     return
   }
   const legacy = rollback || path === '/tools' || path.startsWith('/tools/') ||
-    ['/find', '/understand', '/metabolic'].includes(path)
+    ['/find', '/understand', '/metabolic', '/genetic-testing'].includes(path)
   return serve(req, res, { public: legacy ? 'dist' : 'out', directoryListing: false })
 })
 server.listen(0, '127.0.0.1')

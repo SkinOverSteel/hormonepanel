@@ -1,5 +1,5 @@
 // Freeze the production URL contract independently of both route generators.
-export const retained = ['/understand', '/find', '/metabolic', '/tools', '/tools/bioavailable-testosterone',
+export const retained = ['/understand', '/find', '/metabolic', '/genetic-testing', '/tools', '/tools/bioavailable-testosterone',
   '/tools/panel-completeness', '/tools/timing-prep', '/tools/results-worksheet', '/tools/metabolic-context']
 
 export const shared = ['/', '/compare', '/methodology', ...[

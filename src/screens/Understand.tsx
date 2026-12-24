@@ -98,9 +98,9 @@ export function Understand() {
               artwork={{ slot: 'genetic-report-reading', height: 675 }}
               sizes="(min-width: 72rem) 504px, (min-width: 48rem) 44vw, calc(100vw - 4.5rem)"
             />
-            <a href="https://medlineplus.gov/genetics/understanding/testing/interpretingresults/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4">
-              Read the MedlinePlus guide to results
-            </a>
+            <Link to="/genetic-testing" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4">
+              Read the genetic testing overview
+            </Link>
           </Card>
         </div>
       </section>
