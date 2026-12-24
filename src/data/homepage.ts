@@ -152,7 +152,7 @@ function previewFromSeed(seed: HomePanelSeed): HomePanelPreview {
     priceNote:
       panel.requiredFeeUsd && panel.requiredFeeUsd > 0
         ? `Includes $${panel.requiredFeeUsd} required fee`
-        : panel.priceNote ?? 'Required fees as listed by the seller',
+        : panel.priceNote ?? (panel.requiredFeeUsd === null ? 'Required fees unconfirmed' : 'Required fees included'),
     lastChecked: seed.lastChecked,
     listingUrl: panel.sourceUrl,
     affiliate: panel.affiliate,

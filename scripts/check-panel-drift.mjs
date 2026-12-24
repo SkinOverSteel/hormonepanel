@@ -42,7 +42,10 @@ function daysSince(dateStr) {
   return Math.floor((Date.now() - then.getTime()) / (1000 * 60 * 60 * 24))
 }
 
+// Sellers may wrap products in @graph or list them as variants of one product.
 function findVariant(html, url) {
+  const [base, query] = url.split('?')
+  const sku = new URLSearchParams(query).get('variant') + '-test'
   for (const match of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
     let data
     try {
@@ -50,8 +53,12 @@ function findVariant(html, url) {
     } catch {
       continue
     }
-    for (const product of data?.hasVariant ?? [data]) {
-      if (product?.offers?.url === url) return product.offers
+    for (const item of data?.['@graph'] ?? [data]) {
+      for (const product of item?.hasVariant ?? [item]) {
+        // A page's default variant can omit the query. Require its SKU to name that variant.
+        const isDefault = product?.offers?.url === base && product.sku === sku
+        if (product?.offers?.url === url || isDefault) return product.offers
+      }
     }
   }
 }
@@ -67,6 +74,7 @@ async function checkPanel(panel) {
     lastVerified: panel.lastVerified,
     ageDays,
     stale,
+    feeVerified: panel.feeVerified,
     httpStatus: null,
     priceStatus: skipNetwork ? 'skipped' : 'unknown',
     notes: [],
@@ -74,6 +82,11 @@ async function checkPanel(panel) {
 
   if (stale) {
     entry.notes.push(`Stale: lastVerified ${panel.lastVerified} (${ageDays ?? '?'}d ago > ${maxAgeDays}d)`)
+  }
+
+  const feeAge = panel.feeVerified && daysSince(panel.feeVerified)
+  if (panel.feeVerified && (feeAge === null || feeAge > maxAgeDays)) {
+    entry.notes.push(`Stale: required fee last verified ${panel.feeVerified} (${feeAge ?? '?'}d ago > ${maxAgeDays}d)`)
   }
 
   if (skipNetwork) return entry
@@ -153,7 +166,7 @@ if (jsonMode) {
   console.log(`Checked ${results.length} panels (maxAgeDays=${maxAgeDays}): ${flagged.length} flagged`)
   for (const r of results) {
     const icon = r.notes.length ? '!' : '✓'
-    console.log(`  [${icon}] ${r.id} (${r.priceStatus}, ${r.ageDays ?? '?'}d) ${r.notes.join(' | ')}`)
+    console.log(`  [${icon}] ${r.id} (${r.priceStatus}, ${r.ageDays ?? '?'}d, fee ${r.feeVerified ?? 'unconfirmed'}) ${r.notes.join(' | ')}`)
   }
 }
 

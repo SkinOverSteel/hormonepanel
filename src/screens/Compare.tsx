@@ -14,6 +14,7 @@ import { analyzePanelForConcern } from '../lib/completeness'
 import { AssayBadge } from '../components/AssayBadge'
 import { useSeo } from '../lib/seo'
 import { panelPriceLabel, panelTotalUsd } from '../lib/panelPrice'
+import { WORKSHEET_HREF, WORKSHEET_LABEL } from '../../lib/fees'
 
 type Panel = (typeof PANELS)[number]
 
@@ -22,6 +23,11 @@ function Price({ panel }: { panel: Panel }) {
     <>
       <p className="font-semibold text-ink">{panelPriceLabel(panel)}</p>
       {panel.priceNote && <p className="mt-1 text-ink-muted">{panel.priceNote}</p>}
+      {panelTotalUsd(panel) === null && (
+        <Link to={WORKSHEET_HREF} className="mt-1 inline-block py-1 text-brand-dark underline">
+          {WORKSHEET_LABEL}
+        </Link>
+      )}
     </>
   )
 }
@@ -269,7 +275,7 @@ export function Compare() {
           name: 'Do listed prices include required physician or draw fees?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Totals include confirmed required testing fees. When a fee is unconfirmed, we show the list price and omit cost-per-marker estimates.',
+            text: 'Totals include confirmed required testing fees. When a fee is unconfirmed, we mark the total unknown, label the list price and omit cost-per-marker estimates.',
           },
         },
       ],

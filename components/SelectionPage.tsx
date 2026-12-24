@@ -25,7 +25,7 @@ function Table({ page }: { page: ReturnType<typeof selection> }) {
         {sides.some((s) => s.offer.affiliate)
           ? 'We may earn a commission on paid links.'
           : 'Unpaid links. We earn no commission.'}{' '}
-        Totals include mandatory fees. A dash means we could not confirm a value.
+        Totals include mandatory fees. “Unknown” means we could not confirm a value.
       </p>
       <table>
         <thead>

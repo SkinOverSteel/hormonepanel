@@ -17,7 +17,7 @@ function PriceCell({ panel }: { panel: HomePanelPreview }) {
   return (
     <div>
       <p className="font-semibold text-ink" title={feeHint}>
-        {panel.totalUsd == null ? 'Check seller' : `$${panel.totalUsd}`}
+        {panel.totalUsd == null ? 'Total unknown' : `$${panel.totalUsd}`}
       </p>
       <p className="text-xs text-ink-muted">{panel.priceNote}</p>
     </div>

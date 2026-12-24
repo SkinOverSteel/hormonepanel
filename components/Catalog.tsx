@@ -8,6 +8,8 @@ import { displayTotal, dollars } from '../lib/money'
 import { year } from '../lib/content'
 import { bundles, matchingPanels, readCatalog } from '../lib/catalog'
 import { ClinicalPage } from './ClinicalPage'
+import { WORKSHEET_HREF, WORKSHEET_LABEL } from '../lib/fees'
+import { sitePath } from '../lib/paths'
 import { Availability } from './Decision'
 
 const sections = { panels: 'Hormone panels', tests: 'Lab tests', cost: 'Testing costs' }
@@ -44,7 +46,7 @@ function ListingTable({ items, slug }: { items: Panel[]; slug: string }) {
         {items.some((item) => getOffer(item.id).affiliate)
           ? 'We may earn a commission on paid links.'
           : 'Unpaid links. We earn no commission.'}{' '}
-        Totals cover the full listing. A dash means the price or a required fee is unconfirmed.
+        Totals cover the full listing. “Unknown” means the price or a required fee is unconfirmed.
       </p>
       {slug === 'cost' && (
         <p className="disclosure">
@@ -88,12 +90,14 @@ function ListingTable({ items, slug }: { items: Panel[]; slug: string }) {
               <div className="row-total">
                 <b>{displayTotal(offer)}</b>
                 <small>
-                  {item.effectiveCost() === null
-                    ? 'Total unknown'
-                    : dollars(offer.price) +
-                      ' + ' +
-                      dollars(offer.mandatoryFees) +
-                      (offer.variableDraw ? ' standard draw' : ' fees')}
+                  {item.effectiveCost() === null ? (
+                    <a href={sitePath(WORKSHEET_HREF)}>{WORKSHEET_LABEL}</a>
+                  ) : (
+                    dollars(offer.price) +
+                    ' + ' +
+                    dollars(offer.mandatoryFees) +
+                    (offer.variableDraw ? ' standard draw' : ' fees')
+                  )}
                 </small>
               </div>
               <a
@@ -204,7 +208,7 @@ function PanelContents({ id }: { id: string }) {
         </dl>
         <p>
           {total === null
-            ? 'We cannot confirm the full amount. Check the required fees before paying.'
+            ? 'We cannot confirm the full amount. ' + offer.feeNote
             : offer.mandatoryFees === 0 || offer.variableDraw
               ? listing.priceNote
               : 'The total includes mandatory fees. Optional services are excluded.'}

@@ -51,7 +51,8 @@ function verifiedLabel(offer: Offer) {
 
 export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: string; label: string }) {
   const panel = getPanel(offer.id)
-  const unknown = incompleteTotal(offer)
+  // The quiz card is an example. The calculator toggles its own worksheet link.
+  const worksheet = incompleteTotal(offer) && slug !== 'quiz' && slug !== 'cost'
   return (
     <>
       {slug === 'quiz' && (
@@ -81,7 +82,7 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
         <Availability offer={offer} />
       </div>
       <div className="actions">
-        {unknown && slug !== 'quiz' ? (
+        {worksheet ? (
           <a className="button" href={sitePath(WORKSHEET_HREF)}>
             {WORKSHEET_LABEL}
             <ArrowRight aria-hidden size={17} />
@@ -103,7 +104,7 @@ export function OfferDetails({ offer, slug, label }: { offer: Offer; slug: strin
             <ArrowUpRight aria-hidden size={18} />
           </a>
         )}
-        {unknown && slug !== 'quiz' ? (
+        {worksheet ? (
           <a
             className="secondary"
             data-offer={offer.id}
@@ -191,6 +192,10 @@ function CostAction({ initial, label }: { initial: Offer; label: string }) {
           Compare listed totals <ArrowRight size={17} aria-hidden />
         </a>
       </div>
+      <p id="unknown-total" hidden={!incompleteTotal(initial)}>
+        We can’t total this until every required fee is known.{' '}
+        <a href={sitePath(WORKSHEET_HREF)}>{WORKSHEET_LABEL}</a>
+      </p>
       <noscript>Use the table below for the full cost breakdown.</noscript>
       <script defer src="/cost-cta.js" />
     </div>

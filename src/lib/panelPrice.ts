@@ -10,5 +10,5 @@ export function panelTotalUsd({ priceUsd, requiredFeeUsd }: PanelPrice): number 
 export function panelPriceLabel(panel: PanelPrice): string {
   if (panel.priceUsd === null) return 'Check seller for price'
   const total = panelTotalUsd(panel)
-  return total === null ? `$${panel.priceUsd} list price · required fees unconfirmed` : `$${total}`
+  return total === null ? `Total unknown · $${panel.priceUsd} list price, required fees unconfirmed` : `$${total}`
 }

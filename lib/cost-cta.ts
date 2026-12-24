@@ -7,6 +7,7 @@ const base = calculator.querySelector<HTMLInputElement>('#base')!
 const fees = calculator.querySelector<HTMLInputElement>('#fees')!
 const help = calculator.querySelector<HTMLElement>('#quote-help')!
 const output = calculator.querySelector('output')!
+const unknown = calculator.querySelector<HTMLElement>('#unknown-total')!
 const instructions = help.textContent
 
 function amount(field: HTMLInputElement) {
@@ -17,6 +18,7 @@ function amount(field: HTMLInputElement) {
 }
 function calculate() {
   output.value = displayTotal({ price: amount(base), mandatoryFees: amount(fees) })
+  unknown.hidden = output.value !== 'unknown'
   help.textContent = calculator.querySelector('[aria-invalid=true]')
     ? 'Use positive amounts or zero, with up to two decimal places.'
     : instructions
@@ -30,8 +32,9 @@ function choose() {
   custom.hidden = id !== 'custom'
   quote.hidden = !custom.hidden
   if (!custom.hidden) return calculate()
-  if (quote.dataset.quote === id) return
   const row = document.getElementById(id)!
+  unknown.hidden = row.querySelector('.row-total b')!.textContent !== 'unknown'
+  if (quote.dataset.quote === id) return
   const fields = selector.selectedOptions[0]!.dataset
   const source = row.querySelector<HTMLAnchorElement>('a[data-offer]')!
   const link = quote.querySelector<HTMLAnchorElement>('a[data-offer]')!
