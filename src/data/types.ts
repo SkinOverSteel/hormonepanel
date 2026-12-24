@@ -20,7 +20,7 @@ export const GRADE_META: Record<EvidenceGrade, GradeMeta> = {
     grade: 'A',
     label: 'Strong',
     blurb:
-      'Consistent, high-quality evidence and broad clinical-guideline agreement. Safe to rely on.',
+      'Consistent, high-quality evidence and broad clinical-guideline agreement. Well supported for most people. Your situation may differ.',
   },
   B: {
     grade: 'B',

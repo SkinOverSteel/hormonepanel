@@ -67,7 +67,7 @@ export const ARTICLES: Article[] = [
     entryPoint: 'Considering a full panel — is it worth it?',
     summary:
       'Broad "comprehensive" panels sound responsible and often are not. When more markers help, when they just add cost and false alarms, and how to decide.',
-    grade: 'B',
+    grade: 'C',
     readMinutes: 6,
     updated: '2026-11-23',
     relatedMarkers: ['free-t3', 'cortisol', 'amh', 'dhea-s'],
@@ -166,7 +166,7 @@ export const ARTICLES: Article[] = [
     entryPoint: 'Cycle changes or perimenopause',
     summary:
       'How cycle stage affects testing, when labs can help assess menopause, and what AMH can tell you.',
-    grade: 'B',
+    grade: 'C',
     readMinutes: 7,
     updated: '2026-11-23',
     relatedMarkers: ['fsh', 'lh', 'estradiol', 'progesterone', 'amh', 'tsh'],
@@ -291,7 +291,7 @@ export const ARTICLES: Article[] = [
     entryPoint: 'Cycle timing & fertility markers',
     summary:
       'Why a "low" progesterone or "high" FSH is often just a timing error — when each marker is actually meaningful across the menstrual cycle, and when AMH is cycle-independent.',
-    grade: 'A',
+    grade: 'D',
     readMinutes: 6,
     updated: '2026-11-24',
     relatedMarkers: ['progesterone', 'amh', 'fsh', 'lh', 'estradiol'],
@@ -341,7 +341,7 @@ export const ARTICLES: Article[] = [
     entryPoint: 'Irregular cycles, acne, or unwanted hair growth',
     summary:
       'What a focused androgen-excess workup actually includes — total and free testosterone, SHBG, DHEA-S, and ruling out thyroid or prolactin mimics — versus commonly over-ordered add-ons.',
-    grade: 'B',
+    grade: 'C',
     readMinutes: 6,
     updated: '2026-11-24',
     relatedMarkers: ['total-t', 'free-t', 'shbg', 'dhea-s', 'tsh', 'prolactin'],
@@ -383,7 +383,7 @@ export const ARTICLES: Article[] = [
     entryPoint: 'Fatigue, stress, or "adrenal" symptoms',
     summary:
       'Cortisol follows a steep daily curve, so a single afternoon draw is mostly noise. When morning serum cortisol and DHEA-S are useful, and why "adrenal fatigue" panels oversell.',
-    grade: 'B',
+    grade: 'D',
     readMinutes: 5,
     updated: '2026-11-24',
     relatedMarkers: ['cortisol', 'dhea-s', 'tsh'],
@@ -424,7 +424,7 @@ export const ARTICLES: Article[] = [
     entryPoint: 'Starting or adjusting therapy',
     summary:
       'Practical checklists of what clinicians commonly review before starting TRT or a GLP-1 — and which follow-up labs actually track safety and response without over-testing.',
-    grade: 'A',
+    grade: 'B',
     readMinutes: 6,
     updated: '2026-11-24',
     relatedMarkers: ['total-t', 'free-t', 'shbg', 'estradiol', 'tsh'],

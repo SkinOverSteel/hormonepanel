@@ -20,6 +20,7 @@ export function GradeBadge({
   return (
     <span
       title={`Evidence grade ${grade} — ${meta.label}: ${meta.blurb}`}
+      aria-label={`Evidence grade ${grade} — ${meta.label}: ${meta.blurb}`}
       className={`inline-flex items-center gap-1.5 rounded-full border font-medium ${STYLES[grade]} ${
         size === 'md' ? 'px-3 py-1 text-sm' : 'px-2 py-0.5 text-xs'
       }`}
