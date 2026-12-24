@@ -42,8 +42,11 @@ export const MARKERS: Marker[] = [
     why: 'Some androgen panels report this percentage alongside total and free testosterone.',
     caveat:
       'A percentage is not the same result as a free testosterone concentration. Compare reports only when the method and units match.',
+    grade: 'B',
     relevantFor: 'any',
     group: 'androgens',
+    typicalRange: '1.5–3.2% adult men · 0.8–1.4% adult women (equilibrium dialysis, lab-dependent)',
+    units: '%',
   },
   {
     id: 'shbg',
@@ -165,8 +168,11 @@ export const MARKERS: Marker[] = [
     why: 'Some thyroid and women’s health panels report TPO antibodies alongside TSH or free T4.',
     caveat:
       'An antibody result is not a thyroid hormone level. Read it with the range printed on your own report.',
+    grade: 'B',
     relevantFor: 'any',
     group: 'thyroid',
+    typicalRange: '0–34 IU/mL (adults over 19, lab-dependent)',
+    units: 'IU/mL',
   },
   {
     id: 'cortisol',
@@ -223,8 +229,11 @@ export const MARKERS: Marker[] = [
     why: 'Some androgen-excess panels include it to help separate look-alike causes of similar symptoms.',
     caveat:
       'This is not the same measurement as progesterone. Read the exact name, timing, and range on your own report.',
+    grade: 'B',
     relevantFor: 'any',
     group: 'adrenal',
+    typicalRange: '25–212 ng/dL men · 16–227 ng/dL women (ages 20–40, LC-MS/MS, lab-dependent)',
+    units: 'ng/dL',
   },
   {
     id: 'amh',
@@ -343,8 +352,11 @@ export const MARKERS: Marker[] = [
     why: 'A standard lipid-panel result, reported with HDL, LDL, triglycerides, and sometimes VLDL.',
     caveat:
       'A total can look ordinary while the separate lipid results differ. Read it with the rest of the panel and the range on your own report.',
+    grade: 'A',
     relevantFor: 'any',
     group: 'metabolic',
+    typicalRange: '<200 mg/dL acceptable (adults over 19, lab-dependent)',
+    units: 'mg/dL',
   },
   {
     id: 'ldl-c',
@@ -355,8 +367,10 @@ export const MARKERS: Marker[] = [
     why: 'A standard lipid-panel result, reported with total cholesterol, HDL, and triglycerides.',
     caveat:
       'LDL cholesterol is one lipid result. Labs may calculate or measure it, so compare reports only when the method is the same.',
+    grade: 'A',
     relevantFor: 'any',
     group: 'metabolic',
+    units: 'mg/dL',
   },
   {
     id: 'vldl-c',
@@ -369,6 +383,7 @@ export const MARKERS: Marker[] = [
       'VLDL is a separate line on some reports and absent from others. Use the range printed on your own report.',
     relevantFor: 'any',
     group: 'metabolic',
+    units: 'mg/dL',
   },
   {
     id: 'apob',
@@ -379,8 +394,11 @@ export const MARKERS: Marker[] = [
     why: 'Some broader panels report ApoB with the standard lipid results.',
     caveat:
       'ApoB is a separate measurement from LDL cholesterol. Use the range printed on your own report.',
+    grade: 'B',
     relevantFor: 'any',
     group: 'metabolic',
+    typicalRange: '<90 mg/dL desirable (lab-dependent)',
+    units: 'mg/dL',
   },
 ]
 

@@ -67,14 +67,9 @@ describe('lab directory', () => {
       expect(markerSchema.safeParse({ ...sample, ...change }).success).toBe(false)
     }
     expect(ranges.filter((m) => !m.source).map((m) => m.id)).toEqual([
-      'free-t-percent',
-      'tpo-ab',
       'dhea-saliva',
-      'ohp-17',
-      'total-cholesterol',
       'ldl-c',
       'vldl-c',
-      'apob',
     ])
   })
   it('adds integer cents and keeps missing components unknown', () => {

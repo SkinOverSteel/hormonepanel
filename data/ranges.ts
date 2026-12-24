@@ -36,7 +36,8 @@ export const markerSchema = z
 export type Marker = z.infer<typeof markerSchema>
 
 // Selected examples transcribed from the linked Labcorp test directory on
-// 2026-12-16. The linked assay may differ from a seller's bundled test.
+// 2026-12-16 and rechecked on 2026-12-24. The linked assay may differ from a
+// seller's bundled test.
 type Row =
   | [population: string, low: number, high: number]
   | [population: string, limit: '<' | '>', bound: number]
@@ -142,6 +143,25 @@ const intervals: Record<string, ReturnType<typeof example>> = {
     '>',
     39,
   ]),
+  'free-t-percent': example(
+    '500726/testosterone-free-mass-spectrometry-equilibrium-dialysis-endocrine-sciences',
+    '%',
+    ['Adult male, equilibrium dialysis', 1.5, 3.2],
+    ['Adult female, equilibrium dialysis', 0.8, 1.4],
+  ),
+  'tpo-ab': example('006676/thyroid-peroxidase-tpo-antibodies', 'IU/mL', ['Over 19 years', 0, 34]),
+  'ohp-17': example(
+    '005134/17-oh-progesterone-by-ionify-lc-ms-ms',
+    'ng/dL',
+    ['Male, 20–40 years, LC-MS/MS', 25, 212],
+    ['Female, 20–40 years, LC-MS/MS', 16, 227],
+  ),
+  'total-cholesterol': example('001065/cholesterol-total', 'mg/dL', [
+    'Adults over 19 years, acceptable category',
+    '<',
+    200,
+  ]),
+  apob: example('167015/apolipoprotein-b', 'mg/dL', ['Desirable category', '<', 90]),
   'homa-ir': [
     {
       unit: 'unitless',
