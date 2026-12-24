@@ -15,6 +15,8 @@ export const CONCERN_PANEL_IDS = {
     'marek-comprehensive',
     'marek-base',
   ],
+  // No current catalog listing is sold as a PCOS or androgen-excess test.
+  // Marker overlap is not enough to place a menopause or wellness panel here.
   'androgen-excess-women': [],
   perimenopause: [
     'quest-menopause',

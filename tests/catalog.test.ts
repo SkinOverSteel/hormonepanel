@@ -67,6 +67,8 @@ describe('lab directory', () => {
       expect(markerSchema.safeParse({ ...sample, ...change }).success).toBe(false)
     }
     expect(ranges.filter((m) => !m.source).map((m) => m.id)).toEqual([
+      'tpo-ab',
+      'dhea-saliva',
       'total-cholesterol',
       'ldl-c',
       'vldl-c',

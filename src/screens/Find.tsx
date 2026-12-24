@@ -129,8 +129,22 @@ export function Find() {
 
       {ranked.length === 0 ? (
         <p className="mt-4 rounded-xl border border-line p-5 text-ink-muted">
-          No listed panels are mapped to this concern. Choose All concerns to see the full directory,
-          or pick another concern.
+          {concernId === 'androgen-excess-women' ? (
+            <>
+              No current listing is sold as a PCOS or androgen-excess test. A panel is listed here
+              only when the seller markets it for that concern. Choose All concerns to see the full
+              directory, or read the{' '}
+              <Link to="/understand/pcos-androgen-excess-evaluation" className="underline">
+                PCOS and androgen-excess guide
+              </Link>
+              .
+            </>
+          ) : (
+            <>
+              No listed panels are mapped to this concern. Choose All concerns to see the full
+              directory, or pick another concern.
+            </>
+          )}
         </p>
       ) : (
       <div className="mt-6 space-y-4">

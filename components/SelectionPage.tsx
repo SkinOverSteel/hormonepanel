@@ -3,6 +3,7 @@ import { comparisons } from '../data/comparisons'
 import { getPanel } from '../data/panels'
 import { displayTotal, getOffer, offerUrl } from '../data/offers'
 import { catalogListings } from '../data/listings'
+import { isCatalogMarker } from '../data/catalogMarkers'
 import { MARKERS_BY_ID } from '../data/glossary'
 import { selection } from '../lib/selection'
 import { year } from '../lib/content'
@@ -89,7 +90,11 @@ function Table({ page }: { page: ReturnType<typeof selection> }) {
           {page.data.markerIds.map((id) => (
             <tr key={id}>
               <th scope="row">
-                <a href={'/tests/' + id}>{MARKERS_BY_ID[id]!.short}</a>
+                {isCatalogMarker(id) ? (
+                  <a href={'/tests/' + id}>{MARKERS_BY_ID[id]!.short}</a>
+                ) : (
+                  MARKERS_BY_ID[id]!.short
+                )}
               </th>
               {sides.map(({ panel }) => (
                 <td key={panel.id}>{panel.markerIds.includes(id) ? 'Listed' : 'Not listed'}</td>

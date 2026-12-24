@@ -36,7 +36,7 @@ describe('markers dataset', () => {
   })
 
   it('leaves new lipid and ApoB markers ungraded until a review supplies a grade', () => {
-    for (const id of ['total-cholesterol', 'ldl-c', 'vldl-c', 'apob']) {
+    for (const id of ['total-cholesterol', 'ldl-c', 'vldl-c', 'apob', 'dhea-saliva', 'tpo-ab']) {
       expect(MARKERS_BY_ID[id], id).toBeDefined()
       expect(MARKERS_BY_ID[id]?.grade, id).toBeUndefined()
     }

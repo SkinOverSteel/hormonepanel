@@ -58,7 +58,8 @@ describe('concern-to-panel mapping', () => {
     expect(ids).not.toContain('labcorp-lipids')
   })
 
-  it('returns no panels for androgen excess until a listing is mapped', () => {
+  it('returns no panels for androgen excess until a listing is sold for that concern', () => {
     expect(panelsForConcern(PANELS, 'androgen-excess-women')).toEqual([])
+    expect(PANELS.some((panel) => panel.marketedFor.includes('androgen-excess-women'))).toBe(false)
   })
 })
