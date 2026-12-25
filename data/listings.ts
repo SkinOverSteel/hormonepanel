@@ -128,7 +128,7 @@ export const PANELS: Panel[] = [
     marketedFor: ['low-t-men'],
     affiliate: false,
     sourceUrl: 'https://www.everlywell.com/products/mens-health-test/?variant=testosterone',
-    lastVerified: '2026-12-16',
+    lastVerified: '2026-12-25',
     notes:
       'Single-marker total testosterone from one at-home morning finger-prick. No SHBG, so no calculated free T. Convenient, but a single at-home total is a screen, not a confirmation.',
   },

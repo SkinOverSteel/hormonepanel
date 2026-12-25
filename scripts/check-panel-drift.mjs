@@ -9,6 +9,7 @@
 import { buildSync } from 'esbuild'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { findVariant } from './seller-page.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
@@ -40,27 +41,6 @@ function daysSince(dateStr) {
   const then = new Date(`${dateStr}T00:00:00Z`)
   if (Number.isNaN(then.getTime())) return null
   return Math.floor((Date.now() - then.getTime()) / (1000 * 60 * 60 * 24))
-}
-
-// Sellers may wrap products in @graph or list them as variants of one product.
-function findVariant(html, url) {
-  const [base, query] = url.split('?')
-  const sku = new URLSearchParams(query).get('variant') + '-test'
-  for (const match of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
-    let data
-    try {
-      data = JSON.parse(match[1])
-    } catch {
-      continue
-    }
-    for (const item of data?.['@graph'] ?? [data]) {
-      for (const product of item?.hasVariant ?? [item]) {
-        // A page's default variant can omit the query. Require its SKU to name that variant.
-        const isDefault = product?.offers?.url === base && product.sku === sku
-        if (product?.offers?.url === url || isDefault) return product.offers
-      }
-    }
-  }
 }
 
 async function checkPanel(panel) {
@@ -119,7 +99,7 @@ async function checkPanel(panel) {
       const actual = findVariant(html, panel.sourceUrl)
       if (!actual || actual.priceCurrency !== 'USD' || Number(actual.price) !== expected.price) {
         entry.priceStatus = 'price_not_found'
-        entry.notes.push('Check product metadata for the expected variant and price')
+        entry.notes.push('Check the seller page for the expected variant and price')
       } else {
         entry.priceStatus = 'matched'
       }
