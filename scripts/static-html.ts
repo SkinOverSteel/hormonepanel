@@ -1,6 +1,6 @@
 import { socialCard, writeDiscovery, xml, type Entry } from './discovery'
 import { origin } from '../lib/paths'
-import { globSync, readFileSync, writeFileSync } from 'node:fs'
+import { globSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { parse, serialize, type DefaultTreeAdapterMap } from 'parse5'
 
 // Plain links and server components need no App Router hydration. Strip the
@@ -26,6 +26,17 @@ function clean(node: DefaultTreeAdapterMap['parentNode']) {
     return true
   })
 }
+// Relative asset URLs resolve against the page once a stylesheet is inlined.
+const inlineCss = (src: string) =>
+  readFileSync('out' + src, 'utf8').replace(
+    /url\((["']?)(\.{1,2}\/[^"')]+)\1\)/g,
+    (_, quote, path) => 'url(' + quote + new URL(path, origin + src).pathname + quote + ')',
+  )
+
+// Next.js exports its internal not-found route alongside 404.html. Hosts only need the latter.
+for (const path of ['out/_not-found', 'out/_not-found.html', 'out/_not-found.txt'])
+  rmSync(path, { recursive: true, force: true })
+
 const entries: Entry[] = []
 for (const file of globSync('out/**/*.html')) {
   const doc = parse(readFileSync(file, 'utf8'))
@@ -73,9 +84,11 @@ for (const file of globSync('out/**/*.html')) {
     )
     // The small per-route styles can render immediately, ahead of local fonts.
     html = html.replace(
-      /<link rel="stylesheet" href="(\/_next\/static\/css\/[a-f0-9]+\.css)"[^>]*>/g,
-      (_, src) => '<style>' + readFileSync('out' + src, 'utf8') + '</style>',
+      /<link rel="stylesheet" href="(\/_next\/static\/[^"?]+\.css)"[^>]*>/g,
+      (_, src) => '<style>' + inlineCss(src) + '</style>',
     )
+    if (!html.includes('<style>') || html.includes('rel="stylesheet"'))
+      throw Error('Stylesheet not inlined on ' + route)
   }
   writeFileSync(file, html)
 }

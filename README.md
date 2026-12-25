@@ -14,7 +14,7 @@ Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --fro
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm dev` | Start the Next.js 15 App Router development server |
+| `pnpm dev` | Start the Next.js 16 App Router development server |
 | `pnpm build` | Check MDX, generate static pages, and remove framework scripts from the HTML in `out/` |
 | `pnpm clinical:fingerprint content/tests/total-t.mdx` | Print the current clinical input digest. This cannot grant approval. |
 | `pnpm rehearse` | Check staged and rollback routing over loopback after building both sites |
