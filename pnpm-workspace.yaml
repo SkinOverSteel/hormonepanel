@@ -2,17 +2,17 @@ allowBuilds:
   esbuild: true
   sharp: true
 minimumReleaseAgeExclude:
-  - '@next/env@15.5.31'
-  - '@next/swc-darwin-arm64@15.5.31'
-  - '@next/swc-darwin-x64@15.5.31'
-  - '@next/swc-linux-arm64-gnu@15.5.31'
-  - '@next/swc-linux-arm64-musl@15.5.31'
-  - '@next/swc-linux-x64-gnu@15.5.31'
-  - '@next/swc-linux-x64-musl@15.5.31'
-  - '@next/swc-win32-arm64-msvc@15.5.31'
-  - '@next/swc-win32-x64-msvc@15.5.31'
-  - next@15.5.31
+  - '@next/env@16.5.3'
+  - '@next/swc-darwin-arm64@16.5.3'
+  - '@next/swc-darwin-x64@16.5.3'
+  - '@next/swc-linux-arm64-gnu@16.5.3'
+  - '@next/swc-linux-arm64-musl@16.5.3'
+  - '@next/swc-linux-x64-gnu@16.5.3'
+  - '@next/swc-linux-x64-musl@16.5.3'
+  - '@next/swc-win32-arm64-msvc@16.5.3'
+  - '@next/swc-win32-x64-msvc@16.5.3'
+  - next@16.5.3
 
 # Use the patched compiler already locked for the site stylesheet pipeline.
 overrides:
-  'next@15.5.31>postcss': 8.5.35
+  'next@16.5.3>postcss': 8.5.35

@@ -7,6 +7,7 @@ export default {
   }),
   poweredByHeader: false,
   devIndicators: false,
-  // Run the repository's flat ESLint config with the pinned CLI in CI.
-  eslint: { ignoreDuringBuilds: true },
+  // Keep the dev server from writing AGENTS.md into the checkout.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 }
