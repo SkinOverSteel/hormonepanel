@@ -13,6 +13,22 @@ function renderComparison(query: string) {
 }
 
 describe('comparison links', () => {
+  it('compares four distinct panels with partial overlap and known methods', () => {
+    const html = renderComparison('panel=bad&panel=quest-total-t&panel=quest-total-t&panel=labcorp-comprehensive-t&panel=marek-base&panel=everlywell-testosterone&panel=quest-menopause')
+    const table = html.match(/<table[\s\S]*?<\/table>/)?.[0] ?? ''
+    expect(table.match(/from comparison/g)).toHaveLength(4)
+    expect(table).toContain('Calculated')
+    expect(table).toContain('Measured · equilibrium dialysis')
+    const unique = table.split('Markers listed for this panel only')[1]?.split('</tr>')[0]
+    expect(unique).not.toContain('Free Testosterone')
+    expect(unique).toContain('Estradiol')
+    expect(table).toContain('2 of 4')
+    expect(table).toContain('4 of 4')
+    expect(table).toContain('Total unknown')
+    expect(table).not.toContain('Perimenopause Assessment')
+    expect(html).toContain('Price history')
+  })
+
   it('links the featured comparison to the matching side-by-side panels', () => {
     const feature = renderComparison('').match(/<section id="perimenopause-comparison"[\s\S]*?<\/section>/)?.[0]
     expect(feature).toContain('panel=quest-menopause&amp;panel=labcorp-menopause#side-by-side')

@@ -2,6 +2,7 @@ import { renderToString } from 'react-dom/server'
 import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router-dom'
 import { ARTICLES_BY_SLUG } from './data/articles'
 import { SeoContext, SITE } from './lib/seo'
+import { atlas, atlasPath } from '../data/atlas'
 import { routes } from './router'
 
 const handler = createStaticHandler(routes)
@@ -11,6 +12,7 @@ export const siteUrl = SITE.url
 export const paths = [
   '/',
   ...children.flatMap(({ path }) => path && !/[:*]/.test(path) ? [`/${path}`] : []),
+  ...atlas.map(({ id }) => atlasPath(id)),
   ...Object.keys(ARTICLES_BY_SLUG).map((slug) => `/understand/${slug}`),
 ]
 

@@ -1,5 +1,9 @@
 // Freeze the production URL contract independently of both route generators.
-export const retained = ['/understand', '/find', '/metabolic', '/genetic-testing', '/tools', '/tools/bioavailable-testosterone',
+const atlasRoutes = ['/markers', ...[
+  'total-t', 'free-t', 'shbg', 'estradiol', 'dhea-s', 'tsh', 'free-t4', 'free-t3',
+  'tpo-ab', 'tg-ab', 'fasting-insulin', 'hba1c', 'apob', 'fasting-glucose', 'homa-ir',
+].map(id => '/markers/' + id)]
+export const retained = [...atlasRoutes, '/understand', '/find', '/metabolic', '/genetic-testing', '/tools', '/tools/bioavailable-testosterone',
   '/tools/panel-completeness', '/tools/timing-prep', '/tools/results-worksheet', '/tools/metabolic-context']
 
 export const shared = ['/', '/compare', '/methodology', ...[

@@ -3,7 +3,7 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { readFileSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
-import { legacyRoutes, shared } from './routes'
+import { legacyRoutes, retained, shared } from './routes'
 import { inspect } from './export-audit'
 import { origin } from '../lib/paths'
 
@@ -18,8 +18,7 @@ const server = createServer((req, res) => {
     res.writeHead(404).end()
     return
   }
-  const legacy = rollback || path === '/tools' || path.startsWith('/tools/') ||
-    ['/find', '/understand', '/metabolic', '/genetic-testing'].includes(path)
+  const legacy = rollback || retained.includes(path)
   return serve(req, res, { public: legacy ? 'dist' : 'out', directoryListing: false })
 })
 server.listen(0, '127.0.0.1')
