@@ -4,6 +4,8 @@ A high-trust, evidence-graded educational companion for understanding hormone pa
 versus marketing, how collection and timing change results, and compares popular options honestly.
 It sells nothing of its own, discloses every referral fee, and ranks nothing by who pays.
 
+See [panel history and atlas maintenance](docs/panel-history.md) for price observations, availability checks and comparison testing.
+
 ## Launch review
 
 See the [publication audit and migration checklist](docs/publication.md). From a clean checkout with full history, run `pnpm build && pnpm legacy:build && pnpm readiness`. The local `readiness.json` separates draft quality from release blockers. For publication use `pnpm release:build` in a separate fresh checkout. Only a validated build can produce the manifest required by the optional production server.
@@ -22,7 +24,7 @@ Use Node 24 and the pnpm version pinned in package.json. Run `pnpm install --fro
 | `pnpm release:verify` | Verify both exports against the trusted manifest digest and rerun publication checks |
 | `pnpm preview` | Serve the finished static export locally |
 | `pnpm lint`, `pnpm typecheck`, `pnpm test` | Run ESLint, strict TypeScript and Vitest across both apps |
-| `pnpm test:browser` | Check the export with Playwright after building. Install Chromium with `pnpm exec playwright install chromium` if needed. |
+| `pnpm test:browser` | Check both exports with Playwright after `pnpm legacy:build` and `pnpm build`. Install Chromium with `pnpm exec playwright install chromium` if needed. |
 | `pnpm legacy:dev`, `pnpm legacy:build` | Run or prerender the existing Vite site to `dist/` |
 
 The new homepage, ten guides, 35 catalog pages, four comparison pages, quiz, cost page, genetic report guide and four editorial policy pages are noindex review drafts. Vercel and Netlify still target the existing site in `dist/`. Links to routes awaiting migration point to the live domain through `lib/paths.ts`.
