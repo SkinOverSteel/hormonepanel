@@ -3,25 +3,8 @@ import { catalogListings as listings } from './listings'
 import { PROVIDERS, isProviderListing } from './providers'
 import { assertCatalogFees, assertFeeRecord } from '../lib/fees'
 
-// A seller exclusion follows the resident. Collection limits can allow travel.
-export const locationSources = {
-  ulta: 'https://www.ultalabtests.com/how-it-works',
-  quest: 'https://www.questhealth.com/help-center.html',
-  labcorp:
-    'https://support.ondemand.labcorp.com/hc/en-us/articles/360044223353-Where-do-I-go-for-testing',
-}
-const labcorpTravel = ['HI', 'ME', 'ND']
-const exclusions: Record<string, string[]> = {
-  'ulta-homa-inputs': ['HI', 'NY', 'NJ', 'RI'],
-  'quest-total-t': ['AZ', 'HI', 'PR'],
-  'quest-menopause': ['AZ', 'HI', 'PR'],
-  'marek-base': ['NY', 'NJ', 'RI', 'HI'],
-  'marek-comprehensive': ['NY', 'NJ', 'RI', 'HI'],
-  'everlywell-womens-health': ['NY'],
-  'everlywell-womens-fertility': ['NY'],
-  'everlywell-testosterone': ['NY'],
-  'everlywell-mens-health': ['NY'],
-}
+import { restrictions, stock } from './availability'
+export { locationSources } from './availability'
 
 export const feeSources = {
   ulta: 'https://www.ultalabtests.com/faq',
@@ -59,22 +42,17 @@ assertCatalogFees()
 export const offers = listings.map((row) => {
   if (!isProviderListing(row.providerId, row.sourceUrl)) throw Error('Invalid seller URL for ' + row.id)
   assertFeeRecord(row)
-  const unavailable = exclusions[row.id]
   return offerSchema.parse({
     id: row.id,
     partner: PROVIDERS[row.providerId].name,
     url: row.sourceUrl,
     price: row.priceUsd,
-    outOfStock: row.id === 'everlywell-womens-fertility',
+    outOfStock: stock(row.id) !== 'unconfirmed',
     mandatoryFees: row.requiredFeeUsd,
     feeNote: row.feeNote,
     feeVerified: row.feeVerified,
     variableDraw: row.variableDraw ?? false,
-    states: unavailable
-      ? { kind: 'excluded', regions: unavailable }
-      : row.providerId === 'labcorp' && row.collection === 'lab blood draw'
-        ? { kind: 'travel', regions: labcorpTravel }
-        : null,
+    states: restrictions(row),
     lastVerified: row.lastVerified,
     affiliate: row.affiliate,
   })

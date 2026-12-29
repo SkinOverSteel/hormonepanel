@@ -27,7 +27,7 @@ const START_PATHS = [
   {
     to: '/compare',
     title: 'I’m comparing tests',
-    body: 'Compare two panels by markers, collection method, and listed price including required fees.',
+    body: 'Compare up to four panels by markers, collection method, and listed price including required fees.',
     cta: 'Compare hormone panels',
     tool: { to: '/tools/panel-completeness', label: 'Check which markers a panel covers' },
   },
@@ -38,7 +38,7 @@ const START_PATHS = [
     cta: 'Open the timing and prep checklist',
   },
   {
-    to: '/understand#marker-reference',
+    to: '/markers',
     title: 'I want to look up a marker',
     body: 'Find plain-language descriptions of common hormone markers and what can affect their results.',
     cta: 'Browse the marker reference',

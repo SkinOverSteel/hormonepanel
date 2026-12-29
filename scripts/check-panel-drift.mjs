@@ -9,6 +9,7 @@
 import { buildSync } from 'esbuild'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { containsPrice, listingSignals } from './listing-signals.mjs'
 import { findVariant } from './seller-page.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -55,6 +56,10 @@ async function checkPanel(panel) {
     ageDays,
     stale,
     feeVerified: panel.feeVerified,
+    priceUsd: panel.priceUsd,
+    requiredFeeUsd: panel.requiredFeeUsd,
+    assay: panel.assay ?? null,
+    outOfStock: getOffer(panel.id).outOfStock,
     httpStatus: null,
     priceStatus: skipNetwork ? 'skipped' : 'unknown',
     notes: [],
@@ -88,14 +93,17 @@ async function checkPanel(panel) {
 
     if (!res.ok) {
       entry.priceStatus = res.status === 403 || res.status === 429 ? 'blocked' : 'http_error'
+      if ([404, 410].includes(res.status)) entry.notes.push('Review removed or discontinued listing')
       entry.notes.push(`HTTP ${res.status}`)
       return entry
     }
 
     const html = await res.text()
+    const expectedOffer = getOffer(panel.id)
+    entry.notes.push(...listingSignals(html, panel, expectedOffer))
     if (panel.providerId === 'everlywell' || panel.providerId === 'ulta') {
       // A page may include several products. Match the exact variant URL.
-      const expected = getOffer(panel.id)
+      const expected = expectedOffer
       const actual = findVariant(html, panel.sourceUrl)
       if (!actual || actual.priceCurrency !== 'USD' || Number(actual.price) !== expected.price) {
         entry.priceStatus = 'price_not_found'
@@ -109,7 +117,7 @@ async function checkPanel(panel) {
       }
     } else if (panel.priceUsd !== null) {
       const expected = `$${panel.priceUsd}`
-      if (html.includes(expected)) {
+      if (containsPrice(html, panel.priceUsd)) {
         entry.priceStatus = 'matched'
       } else {
         entry.priceStatus = 'price_not_found'

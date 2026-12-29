@@ -5,6 +5,7 @@ import { GradeBadge } from '../components/GradeBadge'
 import { MedicalDisclaimer } from '../components/Disclosure'
 import { ARTICLES_BY_SLUG } from '../data/articles'
 import { GENETIC_MODULES } from '../data/genetics'
+import { atlas, atlasPath } from '../../data/atlas'
 import { MARKERS } from '../data/markers'
 import { useSeo } from '../lib/seo'
 
@@ -141,6 +142,7 @@ export function Understand() {
 
       <section id="marker-reference" className="mt-16 scroll-mt-24">
         <h2 className="mb-2 text-2xl font-semibold text-ink">Marker reference</h2>
+        <Link className="mb-3 inline-block font-medium text-brand-dark underline" to="/markers">Browse the biomarker atlas</Link>
         <p className="mb-6 max-w-reading text-ink-soft">
           A plain-language glossary of the markers that show up on hormone panels — what each measures,
           why you might test it, and the most common way it is misread. Grades reflect how useful the
@@ -178,6 +180,9 @@ export function Understand() {
                         <span className="font-medium text-ink">Watch out: </span>
                         {m.caveat}
                       </p>
+                    )}
+                    {atlas.some(entry => entry.id === m.id) && (
+                      <Link to={atlasPath(m.id)} className="mt-3 inline-block font-medium text-brand-dark underline">View methods and panels</Link>
                     )}
                     {m.typicalRange && (
                       <p className="mt-2 text-xs text-ink-muted">
