@@ -19,6 +19,9 @@ describe('comparison links', () => {
     expect(table.match(/from comparison/g)).toHaveLength(4)
     expect(table).toContain('Calculated')
     expect(table).toContain('Measured · equilibrium dialysis')
+    const unique = table.split('Markers listed for this panel only')[1]?.split('</tr>')[0]
+    expect(unique).not.toContain('Free Testosterone')
+    expect(unique).toContain('Estradiol')
     expect(table).toContain('2 of 4')
     expect(table).toContain('4 of 4')
     expect(table).toContain('Total unknown')

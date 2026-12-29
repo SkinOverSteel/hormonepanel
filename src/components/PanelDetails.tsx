@@ -29,7 +29,7 @@ export function ShareComparison({ panels }: { panels: Panel[] }) {
       <button type="button" onClick={copy} className="min-h-11 rounded-lg border border-line bg-surface px-3 font-medium text-ink-soft">
         Copy comparison link
       </button>
-      <p className="mt-1 text-xs text-ink-muted">Shares panels only. Filters stay private.</p>
+      <p className="mt-1 text-xs text-ink-muted">Only panel IDs are shared. Filters are omitted.</p>
       <div role="status">
         {result.startsWith('http')
           ? <input aria-label="Copy this comparison URL" className="w-full border bg-surface p-2" readOnly value={result} onFocus={e => e.target.select()} />

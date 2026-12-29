@@ -99,7 +99,7 @@ function PerimenopauseComparison() {
               <h3 className="font-semibold text-ink">{PROVIDERS[panel.providerId].name} · {panelPriceLabel(panel)}</h3>
               {panel.requiredFeeUsd ? <p className="mt-1 text-ink-muted">Includes a ${panel.requiredFeeUsd} physician fee.</p> : null}
               <p className="mt-1 text-ink-soft">
-                Also lists {markers.filter(m => m.count === 1 && panel.markers.includes(m.id)).map(m => markerName(m.id)).join(', ')}.
+                Also lists {panel.markers.filter((marker) => !shared.includes(marker)).map(markerName).join(', ')}.
               </p>
               <p className="mt-1 text-ink-muted">Last checked <time dateTime={panel.lastVerified}>{panel.lastVerified}</time></p>
               <SellerLink panel={panel} />
@@ -174,7 +174,7 @@ function SideBySide({
     { label: 'Last checked', render: (panel: Panel) => <time dateTime={panel.lastVerified}>{panel.lastVerified}</time> },
     {
       label: 'Markers listed for this panel only',
-      render: (panel: Panel) => panel.markers.filter((marker) => !shared.includes(marker)).map(markerName).join(', ') || 'None shown',
+      render: (panel: Panel) => markers.filter(m => m.count === 1 && panel.markers.includes(m.id)).map(m => markerName(m.id)).join(', ') || 'None shown',
     },
     {
       label: 'Seller listing',
