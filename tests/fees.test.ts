@@ -103,7 +103,8 @@ describe('incomplete-fee catalog and quiz behavior', () => {
     expect(recommend(items, ['cortisol', 'any', 'home', 'known', 'CA'])).toBeUndefined()
     expect(recommend(items, ['cortisol', 'any', 'home', 'any', 'CA'])).toBe('everlywell-mens-health')
     expect(recommend(items, ['total-t', 'any', 'home', 'any', 'CA'])).toBe('everlywell-mens-health')
-    expect(recommend(items, ['estradiol', 'prolactin', 'lab', 'known', 'CA'])).toBe('quest-menopause')
+    expect(items.some((item) => item.id === 'quest-menopause')).toBe(false)
+    expect(recommend(items, ['estradiol', 'prolactin', 'lab', 'known', 'CA'])).toBe('labcorp-pcos')
 
     const incomplete = {
       id: 'kit',

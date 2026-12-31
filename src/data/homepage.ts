@@ -5,7 +5,7 @@ import { PROVIDERS } from './providers'
 import { panelTotalUsd } from '../lib/panelPrice'
 import type { CollectionMethod } from './types'
 
-/** Homepage copy and listings. Edit lastChecked dates and marker notes here. */
+/** Homepage copy and listings. Freshness comes from each listing’s lastVerified date. */
 
 export const HOME_HERO_IMAGE_ALT =
   'Patient comparing hormone panel lab reference ranges and fees before ordering'
@@ -108,7 +108,6 @@ export interface HomePanelPreview {
 interface HomePanelSeed {
   id: string
   categories: HomePanelCategory[]
-  lastChecked: string
 }
 
 /**
@@ -116,10 +115,10 @@ interface HomePanelSeed {
  * Quest Health Testosterone Test is seeded at $75 total, including the $6 required fee.
  */
 const HOME_PANEL_SEEDS: HomePanelSeed[] = [
-  { id: 'quest-total-t', categories: ['total-t'], lastChecked: '2026-11-23' },
-  { id: 'labcorp-comprehensive-t', categories: ['comprehensive'], lastChecked: '2026-12-16' },
-  { id: 'marek-comprehensive', categories: ['comprehensive', 'thyroid-hormones'], lastChecked: '2026-12-24' },
-  { id: 'quest-menopause', categories: ['thyroid-hormones'], lastChecked: '2026-12-24' },
+  { id: 'quest-total-t', categories: ['total-t'] },
+  { id: 'labcorp-comprehensive-t', categories: ['comprehensive'] },
+  { id: 'marek-comprehensive', categories: ['comprehensive', 'thyroid-hormones'] },
+  { id: 'quest-menopause', categories: ['thyroid-hormones'] },
 ]
 
 function collectionLabel(collection: CollectionMethod): string {
@@ -153,7 +152,7 @@ function previewFromSeed(seed: HomePanelSeed): HomePanelPreview {
       panel.requiredFeeUsd && panel.requiredFeeUsd > 0
         ? `Includes $${panel.requiredFeeUsd} required fee`
         : panel.priceNote ?? (panel.requiredFeeUsd === null ? 'Required fees unconfirmed' : 'Required fees included'),
-    lastChecked: seed.lastChecked,
+    lastChecked: panel.lastVerified,
     listingUrl: panel.sourceUrl,
     affiliate: panel.affiliate,
   }

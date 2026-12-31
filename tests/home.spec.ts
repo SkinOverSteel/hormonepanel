@@ -28,6 +28,7 @@ test('mobile decision rows and complete 48px offer CTA fit the first viewport', 
 test('offer attribution, restrictions, schema and draft safety', async ({ page }) => {
   await page.goto('/')
   await checkPublication(page, sitePage('home'))
+  await expect(page.locator('#decision .availability')).toContainText('Out of stock')
   await expect(page.locator('#decision .availability')).toContainText('AZ, HI, PR')
   const links = page.locator('[data-offer]')
   await expect(links).toHaveCount(4)

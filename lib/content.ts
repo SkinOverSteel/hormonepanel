@@ -6,7 +6,10 @@ import { offers } from '../data/offers'
 import { ranges } from '../data/ranges'
 import { reviewers } from '../data/reviewers'
 
-export const year = new Date().getUTCFullYear()
+const utcNow = new Date()
+// December pages may already use next year so titles stay current across New Year.
+export const year =
+  utcNow.getUTCMonth() === 11 ? utcNow.getUTCFullYear() + 1 : utcNow.getUTCFullYear()
 const text = z.string().trim().min(1)
 const link = z.strictObject({
   label: text,

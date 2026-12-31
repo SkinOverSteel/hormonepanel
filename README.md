@@ -49,9 +49,9 @@ Set HP_METRICS_DB to an absolute private file path outside the checkout for both
 
 The comparison hub at `/compare` links to three editorial pairs in `data/comparisons.ts`. Their MDX supplies a verdict for each side. The build checks the combined marker inventory and both seller dates. Each table links to both panel pages and original seller listings.
 
-Run `pnpm build` and then `pnpm preview` on Node 24 for the full quiz, including the email endpoint. Select estradiol, prolactin, lab collection, confirmed fees and CA. Submit a synthetic address such as reader@example.com. The expected result is `/panels/quest-menopause`. Changing CA to HI excludes both possible lab bundles with complete prices. No match means no email prompt.
+Run `pnpm build` and then `pnpm preview` on Node 24 for the full quiz, including the email endpoint. Select estradiol, prolactin, lab collection, confirmed fees and CA. Submit a synthetic address such as reader@example.com. The expected result is `/panels/labcorp-pcos`. Changing CA to HI excludes the remaining lab bundles with complete prices. No match means no email prompt.
 
-The five questions filter the nine eligible bundles on the device. A tenth bundle was marked out of stock. Fewer extra markers rank first, followed by verified totals and then catalog order. Travel for a blood draw requires opting in on the state question. A purchase exclusion always removes the listing. The quiz matches the requested items and cannot assess medical eligibility. The result is an ordinary panel URL with no answers, email or tracking parameters. Each panel retains its existing publication gate.
+The five questions filter the in-stock bundles on the device. Out-of-stock listings stay off the match list. Fewer extra markers rank first, followed by verified totals and then catalog order. Travel for a blood draw requires opting in on the state question. A purchase exclusion always removes the listing. The quiz matches the requested items and cannot assess medical eligibility. The result is an ordinary panel URL with no answers, email or tracking parameters. Each panel retains its existing publication gate.
 
 The loopback review server accepts only a same-origin JSON POST to `/api/quiz-email` with a single email field. It validates and deduplicates addresses in SQLite, acknowledges success with HTTP 204 and sends no email. By default, access records disappear at shutdown. For persistent local tests, set `HP_EMAIL_DB` to an absolute private database path outside the checkout. Keep real addresses out of review sessions. The static export and Next development server alone cannot collect addresses. Before launch, configure a durable same-origin endpoint with approved retention, deletion, access controls and rate limits. The access gate grants no marketing permission.
 
@@ -92,8 +92,9 @@ Record a clinical reviewer in `data/reviewers.ts` after verifying their name and
 - Check the accuracy of the new buying guidance and planning notes separately from the verbatim article bodies.
 - Obtain clinical reviewer credentials and sign-off. No reviewer is attributed in the draft.
 - Review the 35 Labcorp examples covering 21 markers. Each applies only to its cited test and group. Also review the cited population and method of the HOMA-IR research interval. The dedicated panel supplies two inputs only. Confirm whether the seller also supplies a calculated result before making that claim.
-- Confirm required provider fees for the four Everlywell listings. A null component suppresses the entire total. Zero means a verified inclusion.
+- Confirm required provider fees for the four Everlywell listings. A null component suppresses the entire total. Zero means a verified inclusion. Rechecked on 2026-12-31: listings still omit whether clinician review is included, and the terms still mention charges collected for labs or medical practices.
 - All 15 listings have documented location restrictions. See the launch notes for the distinction between purchase and collection limits. Recheck all seller terms and referral status before launch.
+- Quest Health listed both the testosterone test and the menopause panel as out of stock on 2026-12-31. Recheck those product pages before treating either listing as purchasable.
 
 ## Existing production site
 
