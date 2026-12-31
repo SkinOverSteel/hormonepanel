@@ -48,9 +48,9 @@ test('five answers, results gate, email-only capture and real panel URL', async 
   expect(posts).toEqual([])
   await page.fill('#email', 'reader@example.com')
   await page.locator('#match [type=submit]').click()
-  await expect(page).toHaveURL(/\/panels\/quest-menopause$/)
+  await expect(page).toHaveURL(/\/panels\/labcorp-pcos$/)
   expect(posts).toEqual([JSON.stringify({ email: 'reader@example.com' })])
-  await expect(page.locator('#decision [data-offer]')).toHaveAttribute('data-offer', 'quest-menopause')
+  await expect(page.locator('#decision [data-offer]')).toHaveAttribute('data-offer', 'labcorp-pcos')
 })
 test('location exclusion, correcting a response and failed capture', async ({ page }) => {
   await answer(page, ['estradiol', 'prolactin', 'lab', 'known', 'HI'])

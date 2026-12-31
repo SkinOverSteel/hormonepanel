@@ -34,6 +34,22 @@ export const observations: Observation[] = [
   { id: 'labcorp-lipids', date: '2026-12-24', price: 59, fee: 0, feeDate: '2026-12-24' },
   { id: 'labcorp-pcos', date: '2026-12-24', price: 589, fee: 0, feeDate: '2026-12-24' },
   { id: 'ulta-homa-inputs', date: '2026-12-16', price: 32.9, fee: 12.95, feeDate: '2026-12-24' },
+  { id: 'quest-total-t', date: '2026-12-31', price: 69, fee: 6, feeDate: '2026-12-31' },
+  { id: 'labcorp-total-t', date: '2026-12-31', price: 69, fee: 0, feeDate: '2026-12-31' },
+  { id: 'labcorp-comprehensive-t', date: '2026-12-31', price: 159, fee: 0, feeDate: '2026-12-31' },
+  { id: 'everlywell-mens-health', date: '2026-12-31', price: 249, fee: null, feeDate: null },
+  { id: 'everlywell-testosterone', date: '2026-12-31', price: 69, fee: null, feeDate: null },
+  { id: 'marek-comprehensive', date: '2026-12-31', price: 495, fee: 0, feeDate: '2026-12-31' },
+  { id: 'marek-base', date: '2026-12-31', price: 250, fee: 0, feeDate: '2026-12-31' },
+  { id: 'quest-menopause', date: '2026-12-31', price: 155, fee: 6, feeDate: '2026-12-31' },
+  { id: 'labcorp-menopause', date: '2026-12-31', price: 139, fee: 0, feeDate: '2026-12-31' },
+  { id: 'everlywell-womens-health', date: '2026-12-31', price: 249, fee: null, feeDate: null },
+  { id: 'everlywell-womens-fertility', date: '2026-12-31', price: 149, fee: null, feeDate: null },
+  { id: 'labcorp-amh', date: '2026-12-31', price: 139, fee: 0, feeDate: '2026-12-31' },
+  { id: 'labcorp-fasting-glucose', date: '2026-12-31', price: 39, fee: 0, feeDate: '2026-12-31' },
+  { id: 'labcorp-lipids', date: '2026-12-31', price: 59, fee: 0, feeDate: '2026-12-31' },
+  { id: 'labcorp-pcos', date: '2026-12-31', price: 589, fee: 0, feeDate: '2026-12-31' },
+  { id: 'ulta-homa-inputs', date: '2026-12-31', price: 32.9, fee: 12.95, feeDate: '2026-12-31' },
 ]
 
 export function historyFor(id: string) {

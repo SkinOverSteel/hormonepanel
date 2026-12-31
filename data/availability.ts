@@ -30,8 +30,10 @@ export function restrictions(row: Listing) {
   return null
 }
 
+const outOfStock = new Set(['everlywell-womens-fertility', 'quest-total-t', 'quest-menopause'])
+
 export function stock(id: string): 'out' | 'discontinued' | 'unconfirmed' {
-  return id === 'everlywell-womens-fertility' ? 'out' : 'unconfirmed'
+  return outOfStock.has(id) ? 'out' : 'unconfirmed'
 }
 
 export const regions = ('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY').split(' ')

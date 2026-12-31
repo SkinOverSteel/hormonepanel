@@ -20,6 +20,8 @@ describe('panel catalog', () => {
     expect(status('quest-total-t', 'HI')).toBe('excluded')
     expect(status('marek-base', 'NY')).toBe('excluded')
     expect(status('everlywell-womens-fertility', 'TX')).toBe('out')
+    expect(status('quest-total-t', 'TX')).toBe('out')
+    expect(status('quest-menopause', 'TX')).toBe('out')
     expect(status('marek-base', 'TX')).toBe('unconfirmed')
   })
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { PANELS } from './panels'
 import { HOME_FAQ, HOME_PANELS, MARKER_PREVIEWS } from './homepage'
 
 describe('homepage config', () => {
@@ -17,8 +18,14 @@ describe('homepage config', () => {
       name: 'Testosterone Test',
       totalUsd: 75,
       requiredFeeUsd: 6,
-      lastChecked: '2026-11-23',
+      lastChecked: PANELS.find((panel) => panel.id === 'quest-total-t')?.lastVerified,
     })
+  })
+
+  it('uses each listing verification date for homepage freshness', () => {
+    for (const preview of HOME_PANELS) {
+      expect(preview.lastChecked).toBe(PANELS.find((panel) => panel.id === preview.id)?.lastVerified)
+    }
   })
 
   it('covers the homepage FAQ topics used in structured data', () => {
